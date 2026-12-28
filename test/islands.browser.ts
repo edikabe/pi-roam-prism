@@ -18,7 +18,7 @@ const shape = `(()=>{
  const aside=q('[data-coding-view]')?.closest('section[data-pane-group]');
  const rows=[...rail.querySelectorAll('button,a,[data-tuning-group],[data-coding-row]')].map(e=>{
  const [l,,w,h]=rect(e);return [e.textContent,e.getAttribute('aria-expanded'),l-x,w,h]});
- return {rail:rect(rail),rows,mode:!q('[data-prism-islands]')?null:q('[data-prism-seam]')?'duo':'archipelago',
+ return {rail:rect(rail),rows,mode:!q('[data-prism-islands]')?null:q('[data-prism-seam]')?'split':'archipelago',
  chat:rect(group),side:aside?rect(aside):null,filter:getComputedStyle(group,'::before').backdropFilter,
  other:aside?getComputedStyle(aside,'::before').backdropFilter:null,
  draft:q('[data-message]').textContent,same:window.probes.every(e=>e.isConnected),url:location.href}
@@ -65,6 +65,22 @@ for (const grouped of [false, true])
 					await b.wait(`!document.querySelector('[data-prism-panel]')`);
 					await b.settled("[data-message]");
 				};
+				const checkAlignment = async (paired: boolean) => {
+					const bands = await b.evaluate<
+						{ right: number; gap: number; duplicate: boolean; attached: number | null }[]
+					>(`[...document.querySelectorAll('[data-pane-tabs]')].filter(band=>band.querySelector('[data-prism-focus]')).map(band=>{
+                        const rect=s=>band.querySelector(s)?.getBoundingClientRect();
+                        const focus=rect('[data-prism-focus]'), arrow=rect('[data-prism-focus-level]'), menu=rect('[data-pane-group-menu]');
+                        const compose=rect('[data-prism-compose]'),add=rect('[data-coding-add]');
+                        return {right:(menu?.left??band.getBoundingClientRect().right)-(arrow??focus).right,gap:focus.left-compose.right,duplicate:!!add?.width,attached:arrow?arrow.left-focus.right:null};
+                    })`);
+					assert.ok(bands.length);
+					for (const band of bands) {
+						assert.ok(band.right >= 0 && band.right <= 12, JSON.stringify(band));
+						assert.ok(band.gap >= 0 && !band.duplicate, JSON.stringify(band));
+						assert.equal(band.attached, paired ? 0 : null);
+					}
+				};
 				const read = async () => {
 					await b.settled("[data-message]");
 					return b.evaluate<Snapshot>(shape);
@@ -80,6 +96,7 @@ for (const grouped of [false, true])
 				assert.equal(first.filter, "blur(20px)");
 				assert.ok(first.rail[0] > 0);
 				assert.ok(first.same);
+				await checkAlignment(false);
 				await shot(page, `single-${grouped}`);
 				await b.click("[data-account]");
 				await b.click('[data-me-section="prism"]');
@@ -100,8 +117,8 @@ for (const grouped of [false, true])
 				await shot(page, `islands-settings-${grouped}`);
 				await b.click("[data-me-close]");
 				await b.wait(`!document.querySelector('[data-prism-panel]')`);
-				await b.click("[data-coding-add]");
-				await b.click('[data-coding-add-item="edikabe.nested.witness"]');
+				await b.click("[data-prism-compose]");
+				await b.click('[data-prism-add="edikabe.nested.witness"]');
 				await b.wait(shown("[data-inner]"));
 				assert.equal((await read()).mode, "archipelago");
 				// Pi replaces the single group bar when it splits the tree. Track the new buttons
@@ -114,6 +131,7 @@ for (const grouped of [false, true])
 				const before = await read();
 				assert.ok(before.same);
 				assert.equal(before.mode, null);
+				assert.ok(await b.evaluate(shown("[data-coding-add]")));
 				const check = async (mode: string, sharp: boolean) => {
 					const s = await read();
 					assert.equal(s.mode, mode);
@@ -129,7 +147,7 @@ for (const grouped of [false, true])
 					assert.ok(s.side);
 					assert.equal(s.chat[1], s.side[1]);
 					const gap = s.side[0] - s.chat[0] - s.chat[2];
-					assert.ok(mode === "duo" ? gap <= 2 : gap >= 8);
+					assert.ok(mode === "split" ? gap <= 2 : gap >= 8);
 					assert.equal(
 						await b.evaluate(
 							`getComputedStyle(document.querySelector('[data-inner]').closest('section'),'::before').content`,
@@ -147,23 +165,29 @@ for (const grouped of [false, true])
 				await b.click("[data-prism-compose]");
 				await b.click('[data-prism-join="right"]');
 				await b.wait(shown("[data-prism-compose]"));
-				await check("duo", false);
-				await shot(page, `duo-${grouped}`);
+				await check("split", false);
+				await checkAlignment(true);
+				await shot(page, `split-${grouped}`);
 				await configure(clear);
-				await check("duo", true);
+				await check("split", true);
 				await b.click("[data-prism-focus]");
 				await b.wait(shown('[data-prism-focus="on"]'));
 				assert.equal((await read()).mode, null);
+				assert.ok(await b.evaluate(shown("[data-coding-add]")));
+				await b.click("[data-coding-add]");
+				await b.wait(shown("[data-coding-add-new]"));
+				await b.escape();
+				await b.wait(`!document.querySelector('[data-coding-add-menu]')`);
 				await b.click("[data-prism-focus]");
 				await b.wait(shown('[data-prism-focus="off"]'));
-				await check("duo", true);
+				await check("split", true);
 				await configure(toggle);
-				await check("duo", true);
+				await check("split", true);
 				assert.equal(await b.evaluate(`!!document.querySelector('[data-prism]')`), false);
 				await configure(toggle, '[data-prism-theme="kyoto"]');
 				await pref(page, "theme", "light");
 				await b.wait(`document.documentElement.dataset.colorScheme==='light'`);
-				await check("duo", true);
+				await check("split", true);
 				await shot(page, `kyoto-${grouped}`);
 				await b.click("[data-prism-compose]");
 				await b.click("[data-prism-unpair]");

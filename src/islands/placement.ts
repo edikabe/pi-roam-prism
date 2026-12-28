@@ -12,7 +12,28 @@ import type { Dock } from "../mosaic/geometry.ts";
 import { outside } from "./frames.ts";
 import { neighbours, type Pair, touches } from "./pairs.ts";
 export type Placement = "island" | "right" | "bottom" | "tab" | Dock;
-export type Request = { tree: PaneNode; from: PaneGroupId; placement: Placement; kind: "thing" | "part" };
+export type Request = {
+	tree: PaneNode;
+	from: PaneGroupId;
+	placement: Placement;
+	kind: "thing" | "part";
+	createdFrom?: PaneId;
+};
+// On return from AddThing the history step that focuses the created view may
+// trail the grid update. Only in that commit, with focus still unchanged, use
+// the single added thing. Never arm a later navigation or infer a private id.
+export function openedPane(
+	request: Request,
+	tree: PaneNode,
+	focused: PaneId | undefined,
+	views: readonly { pane: PaneId; kind: string }[],
+) {
+	const candidate =
+		request.createdFrom && request.createdFrom === focused && request.kind === "thing"
+			? views.find((view) => !groupOf(request.tree, view.pane))?.pane
+			: focused;
+	return newPane(request, tree, candidate, views.find((view) => view.pane === candidate)?.kind);
+}
 export function newPane(request: Request, tree: PaneNode, focused: PaneId | undefined, kind: string | undefined) {
 	const previous = panesOf(request.tree),
 		now = panesOf(tree);

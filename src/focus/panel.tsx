@@ -15,12 +15,13 @@ import { messages } from "../messages.ts";
 import { isDelegate } from "./grid.tsx";
 import styles from "./lens.module.css";
 import { useSettingsStore } from "./settings.ts";
-import { toggleFocus } from "./shortcut.ts";
+import { toggleFocus, toggleIsland } from "./shortcut.ts";
 export function LayoutPanel() {
 	const settings = useSettingsStore();
 	const { t } = useMessages(messages);
 	const state = useSyncExternalStore(settings.subscribe, settings.snapshot);
-	const keys = useCommandKeys(toggleFocus);
+	const keys = useCommandKeys(toggleFocus),
+		islandKeys = useCommandKeys(toggleIsland);
 	const provider = useRegistry(Components)?.get(PaneLayout.name);
 	const narrow = useNarrowViewport();
 	const enabled = isDelegate(provider?.value.component) && CSS.supports("selector(:has(*))");
@@ -28,7 +29,16 @@ export function LayoutPanel() {
 		<section className={styles.layout} data-prism-layout="" aria-label={t("layout")}>
 			<div className={styles.heading}>
 				<h3>{t("layout")}</h3>
-				{enabled && !narrow && keys && <kbd>{keys}</kbd>}
+				{enabled && !narrow && keys && (
+					<kbd>
+						{t("paneOnly")} · {keys}
+					</kbd>
+				)}
+				{enabled && !narrow && islandKeys && (
+					<kbd>
+						{t("wholeIsland")} · {islandKeys}
+					</kbd>
+				)}
 			</div>
 			<p>{narrow ? t("wideOnly") : !enabled ? t("unavailable") : t("layoutHint")}</p>
 			{enabled && !narrow && (

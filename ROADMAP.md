@@ -2,7 +2,7 @@
 
 ## Shipped
 
-- [0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) · 2026-12-28 — Eight themes, Focus, frosted Islands, nested Duos and Mosaic placement.
+- [0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) · 2026-12-28 — Eight themes, Focus, frosted Islands, nested splits and Mosaic placement.
 
 ## 0.1.0 — initial scope
 
@@ -10,7 +10,7 @@
 - [x] Leave sidebar contents, layout, actions and Tuning choices intact, including when both plugins are active.
 - [x] First controls: three intensity levels, adaptive icon tint and a glass preview. No animation required.
 - [x] Check English and French, simulated desktop and tablet, with and without Tuning.
-- [x] Check Focus, Islands, nested Duos and Mosaic controls in isolated macOS WebKit sessions.
+- [x] Check Focus, Islands, nested splits and Mosaic controls in isolated macOS WebKit sessions.
 - [x] Exercise keyboard navigation, long replies and draft continuity in isolated browser tests.
 
 ## Implementation history
@@ -23,7 +23,7 @@
 - [x] Julien tested and approved the eight themes and their integration in his personal Pi Roam instance with Tuning. Additional landscapes are deferred by request.
 - [x] Align the package and plugin descriptions with the initial release scope. A folder install needs rechecking when the manifest changes.
 
-### Layout — Focus, Islands, nested Duos and Mosaic
+### Layout — Focus, Islands, nested splits and Mosaic
 
 - [x] Validate the standalone hybrid workspace concept with Julien. Compare Coding with an unlisted app using real session panes in isolated instances; see the [study in French](docs/dispositions.md).
 - [x] Experiment with temporary full-width focus and two live pane contents in tiled, scrolling and floating positions.
@@ -33,25 +33,36 @@
 - [x] Add an independent Focus button, configurable command and temporary sidebar/tab bar controls. Defer Escape to Pi, including Stop. No change to saved layouts.
 - [x] Verify an existing and a newly loaded layout replacement, nested grids, ambiguous navigation, a long answer, session changes and leaving during a reply with a local simulated provider. Guard against attaching late to an already painted grid.
 - [x] Julien tested and approved Focus in his personal Pi Roam instance, including the button, keyboard shortcut, pane restoration and both visibility options.
-- [x] Compare three isolated workspace prototypes. Julien chose Archipelago first, optional Duo and a shared sharp/frosted landscape switch. Exclude Panorama.
+- [x] Compare three isolated workspace prototypes. Julien chose Archipelago first, optional in-island splits and a shared sharp/frosted landscape switch. Exclude Panorama.
 - [x] Local build: opt-in Islands on the native Coding grid. Verify Tuning, nested groups, native resizing, collapsed navigation, Focus suspension, accessibility fallbacks and live English/French labels.
-- [x] Reproduce the missing switch in macOS WKWebView with grouped Tuning. Separate unsupported media features from explicit preferences and verify Archipelago, Duo and the landscape toggle on WebKit.
+- [x] Reproduce the missing switch in macOS WKWebView with grouped Tuning. Separate unsupported media features from explicit preferences and verify Archipelago, Split and the landscape toggle on WebKit.
 - [x] Handle a retired Layout contribution during an in-place Prism update. Check three consecutive script replacements with a live conversation, its draft and the Islands controls.
-- [x] Julien clarified the design: no global Duo mode. Add a per-group placement picker alongside the native +, local horizontal or vertical pairs, tab extraction and separate islands. Check two simultaneous pairs, tab and draft continuity, and macOS WebKit with Tuning.
+- [x] Julien clarified the design: no global split mode. Add a per-group placement picker alongside the native +, local horizontal or vertical pairs, tab extraction and separate islands. Check two simultaneous pairs, tab and draft continuity, and macOS WebKit with Tuning.
 - [x] Isolate pending Admin decisions from the landscape. Verify the native request in a disposable session, both color schemes across eight themes, WebKit and review dismissal.
 - [x] Julien confirmed the Admin card now stands out and the current Islands layout suits him for now. No claim of exhaustive gesture or device testing.
-- [x] First Mosaic pass: preview a new view in half an unpaired island, choose the longer axis automatically or specify an edge, and drag from the picker across eligible islands. Keep native tab drags, existing Duos and sidebar controls. Check the keyboard path, cancellation and nested splits in isolation.
-- [x] Julien prioritized nested Duos before testing Mosaic. Repeat right/below from any member of an island. Recompute shared sides across T-junctions and flat splits, keep native resizing and allow individual detachment. Check in isolated Chromium and macOS WebKit with Tuning.
+- [x] First Mosaic pass: preview a new view in half an unpaired island, choose the longer axis automatically or specify an edge, and drag from the picker across eligible islands. Keep native tab drags, existing shared islands and sidebar controls. Check the keyboard path, cancellation and nested splits in isolation.
+- [x] Julien prioritized nested splits before testing Mosaic. Repeat right/below from any member of an island. Recompute shared sides across T-junctions and flat splits, keep native resizing and allow individual detachment. Check in isolated Chromium and macOS WebKit with Tuning.
 - [x] Start with Sharp landscape off for frosted glass. Keep the existing switch and rendering modes.
 - [x] Julien approved the initial release and deferred physical iPad, VoiceOver and Pulse checks.
 
-## In progress — follow-up validation
+## In progress — universal Focus and a single island picker (suggested target: 0.2.0, not released)
+
+- [x] Local build of Julien’s variant B: replace the composer button with a pane action in every top-level Coding tab bar. Offer a level picker only in shared islands. Keep pane Focus independent of themes and Islands.
+- [x] Project a whole island with its nested splits and shares. Preserve the host tree, zoom, links, sidebar, content mounts and logical visibility. Allow direct switching, repeat to restore, and keep an exit with single-tab bars hidden.
+- [x] Keep the configurable pane binding and add an island binding. Defer Escape to menus, text composition and Stop.
+- [x] Exercise English/French labels, nested geometry, the keyboard, return focus, a native terminal, an embedded test document and Pulse sidebar visibility in isolated Chromium sessions.
+- [x] Align the Focus button and attached arrow at the right of each tab bar, keeping the add action beside the tabs.
+- [x] Combine Arrange and the native + while composition is available. Preserve unopened items and their indicator, permissions, native creation, cancellation and placement. Restore the native + on suspension.
+- [x] Julien confirmed the single picker works. Use Split for repeatable in-island divisions and Detach this pane for any shared island, regardless of pane count.
+- [x] Julien validated Split and Detach this pane, including nested splits.
 
 - [x] Local build: restore the active landscape, intensity and icon tint per person in this browser on reload. Turning the theme off clears the saved look.
 - [x] Julien confirmed theme persistence. Save both Focus switches and both Islands switches independently of the theme.
 - [x] Julien verified that all four layout settings survive a reload.
 
-- [ ] Check physical iPad and touch interactions, VoiceOver, and Pulse shortcuts and reading reminders on Focus exit. Check small windows and real-world embedded views. Fix confirmed regressions as needed.
+## Follow-up validation
+
+- [ ] Check physical iPad and touch interactions, VoiceOver, and Pulse shortcuts and reading reminders on Focus exit. Repeat the two-level workflow in macOS WebKit. Check small windows and real-world embedded views. Fix confirmed regressions as needed.
 
 ## Planned — version targets to decide with Julien
 

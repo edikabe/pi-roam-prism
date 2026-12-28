@@ -2,7 +2,7 @@
 	"name": "edikabe.prism",
 	"version": "0.1.0",
 	"title": "Prism",
-	"description": "Customize Pi Roam with eight landscape themes, conversation Focus and resizable islands with nested Duos and Mosaic.",
+	"description": "Customize Pi Roam with eight landscape themes, pane and island Focus and resizable islands with nested splits and Mosaic.",
 	"icon": "auto_awesome",
 	"requires": ["pi.preferences", "pi.chrome"]
 }

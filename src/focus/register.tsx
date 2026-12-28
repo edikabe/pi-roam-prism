@@ -16,14 +16,12 @@ import {
 	useRegistry,
 } from "@earendil-works/pi-roam/v1/web";
 import { PaneLayout } from "@earendil-works/pi-roam/v1/web/layout";
-import { composerPart } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useLayoutEffect, useRef } from "react";
 import { prism } from "../plugin.ts";
-import { Focus } from "./button.tsx";
 import { decorate, isDelegate } from "./grid.tsx";
 import { nativeProvider, registration } from "./policy.ts";
 import { publishLayout } from "./publish.ts";
-import { toggleFocus } from "./shortcut.ts";
+import { toggleFocus, toggleIsland } from "./shortcut.ts";
 
 type Entries = readonly ReturnType<typeof componentOf>[];
 const scripts = ["scripts"] as const;
@@ -64,9 +62,5 @@ export function registerFocus(host: FacetHost<PiRoamPrincipal>, self: FacetSelf)
 		pageHold(live, () => <Gate out={out} />);
 	});
 	command(self, toggleFocus);
-	composerPart(self, {
-		slot: "controls",
-		part: prism.id("focus"),
-		component: Focus,
-	});
+	command(self, toggleIsland);
 }

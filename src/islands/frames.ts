@@ -3,7 +3,7 @@ import { includes, type Pair, side, touches } from "./pairs.ts";
 
 // A link records membership, not a fixed cut. When Pi flattens A | B into
 // A | C | B, or splits B vertically, A, B and C still share a frame.
-function members(links: readonly Pair[], start: PaneGroupId) {
+export function members(links: readonly Pair[], start: PaneGroupId) {
 	const reached = new Set([start]);
 	for (const id of reached) {
 		for (const link of links) {
@@ -73,7 +73,7 @@ export function frameAt(links: readonly Pair[], id: PaneGroupId) {
 	const edges = links.filter((link) => includes(link, id));
 	if (!edges.length) return;
 	const seams = new Set(edges.map((edge) => side(edge, id)));
-	return { seams: [...seams].join(" "), multiple: members(links, id).size > 2 };
+	return { seams: [...seams].join(" ") };
 }
 export function detach(links: readonly Pair[], id: PaneGroupId) {
 	return links.filter((link) => !includes(link, id));

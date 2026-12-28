@@ -4,15 +4,17 @@ import { useSessionTabs } from "@earendil-works/pi-roam/v1/web/coding";
 import { useHostedView } from "@earendil-works/pi-roam/v1/web/kit";
 import { groupOf, type PaneId, type PaneLayoutProps } from "@earendil-works/pi-roam/v1/web/layout";
 import { useSyncExternalStore } from "react";
+import { sessionPlace } from "./creation.ts";
 import { useIslandEnvironment } from "./environment.ts";
 import styles from "./islands.module.css";
 import { IslandMenu } from "./menu.tsx";
 import { showIslands } from "./policy.ts";
 import { useIslandsStore } from "./settings.ts";
 import { useComposition } from "./use-composition.ts";
+import { useCreation } from "./use-creation.tsx";
 
 // Use the public groupEnd slot to tag only our bands. Never wrap, move or recreate a pane's content.
-export function useIslands(props: PaneLayoutProps, chat: PaneId | undefined, focus: boolean) {
+export function useIslands(props: PaneLayoutProps, chat: PaneId | undefined) {
 	const store = useIslandsStore();
 	const settings = useSyncExternalStore(store.subscribe, store.snapshot);
 	const page = usePageView(),
@@ -21,20 +23,20 @@ export function useIslands(props: PaneLayoutProps, chat: PaneId | undefined, foc
 	const enabled = showIslands(settings, {
 		...env,
 		session: chat !== undefined,
-		focus,
 		coding: page.kind === "app" && page.app.id === CodingApp,
 		hosted: !!hosted,
 	});
 	const tabs = useSessionTabs();
-	const { controls, panes } = useComposition(props, tabs, enabled);
-	if (!enabled || chat === undefined) return { props, spacer: null };
+	const { controls, panes, pairs } = useComposition(props, tabs, enabled);
+	const workspace = page.kind === "app" && page.app.id === CodingApp ? sessionPlace(page.path.at(-1)) : undefined;
+	const { create, sheet } = useCreation(workspace, tabs, controls);
+	if (!enabled || chat === undefined) return { panes, sheet, spacer: null, pairs: [], extras: undefined };
 	const group = groupOf(props.tree, chat);
-	const groupEnd: NonNullable<PaneLayoutProps["groupEnd"]> = (id) => {
+	const extras: NonNullable<PaneLayoutProps["groupEnd"]> = (id) => {
 		const menu = controls(id);
 		return (
 			<>
-				{props.groupEnd?.(id)}
-				{tabs && menu && <IslandMenu controls={menu} tabs={tabs} />}
+				{tabs && menu && <IslandMenu controls={menu} tabs={tabs} create={create} />}
 				<span
 					hidden
 					className={styles.flag}
@@ -48,7 +50,10 @@ export function useIslands(props: PaneLayoutProps, chat: PaneId | undefined, foc
 	// Reserve the shared title strip even if the sidebar landmarks are ambiguous. Give Pi its
 	// title-bar placement back on exit. The native grid stays at the same React position throughout.
 	return {
-		props: { ...props, panes, extendIntoTitleBar: undefined, groupEnd },
+		sheet,
+		pairs,
+		panes,
+		extras,
 		spacer: (
 			<span
 				aria-hidden="true"

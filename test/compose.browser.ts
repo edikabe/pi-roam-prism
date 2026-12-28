@@ -56,10 +56,18 @@ test(
 			await shot(page, "compose");
 			await pref(page, "language", "en");
 			await b.wait(shown('[data-prism-compose][aria-label="Arrange this island"]'));
-			await b.wait(`document.querySelector('[data-prism-composer]').textContent.includes('Duo · below')`);
+			await b.wait(`document.querySelector('[data-prism-place="bottom"]').textContent==='Split below'`);
+			assert.equal(
+				await b.evaluate(`document.querySelector('[data-prism-place="right"]').textContent`),
+				"Split right",
+			);
 			await pref(page, "language", "fr");
 			await b.wait(shown('[data-prism-compose][aria-label="Composer cet îlot"]'));
-			await b.wait(`document.querySelector('[data-prism-composer]').textContent.includes('Duo · dessous')`);
+			await b.wait(`document.querySelector('[data-prism-place="bottom"]').textContent==='Split · dessous'`);
+			assert.equal(
+				await b.evaluate(`document.querySelector('[data-prism-place="right"]').textContent`),
+				"Split · à droite",
+			);
 			await b.click("[data-prism-compose]");
 			await open(chat, "island", "map");
 			await check(0);
@@ -77,11 +85,19 @@ test(
 			assert.ok((await gap(book, map)) >= 8);
 			await shot(page, "multi");
 			await menu(pic);
+			await b.wait(`document.querySelector('[data-prism-unpair]').textContent==='Détacher ce panneau'`);
+			await pref(page, "language", "en");
+			await b.wait(`document.querySelector('[data-prism-unpair]').textContent==='Detach this pane'`);
+			await pref(page, "language", "fr");
+			await b.wait(`document.querySelector('[data-prism-unpair]').textContent==='Détacher ce panneau'`);
 			await b.click("[data-prism-unpair]");
 			await check(1);
 			assert.ok((await gap(map, pic, true)) >= 8);
 			assert.ok((await gap(chat, book)) <= 2);
 			await menu(map);
+			await b.wait(
+				`document.querySelector('[data-prism-join="bottom"]').textContent==='Associer au panneau du dessous'`,
+			);
 			await b.click('[data-prism-join="bottom"]');
 			await check(2);
 			await menu(book);

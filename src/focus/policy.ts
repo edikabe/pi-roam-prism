@@ -2,11 +2,10 @@ export function allowsFocus(state: {
 	coding: boolean;
 	hosted: boolean;
 	narrow: boolean;
-	conversation: boolean;
-	selected: boolean;
+	session: boolean;
 	supported: boolean;
 }) {
-	return state.coding && !state.hosted && !state.narrow && state.conversation && state.selected && state.supported;
+	return state.coding && !state.hosted && !state.narrow && state.session && state.supported;
 }
 export function dismiss(
 	e: Pick<

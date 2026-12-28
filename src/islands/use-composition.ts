@@ -8,9 +8,10 @@ import {
 	zoomedGroup,
 } from "@earendil-works/pi-roam/v1/web/layout";
 import { useLayoutEffect, useMemo, useState } from "react";
+import { acceptsDock } from "../mosaic/use-mosaic.ts";
 import { connections, detach, frameAt, outside } from "./frames.ts";
 import { available, neighbours, type Pair, side, touches } from "./pairs.ts";
-import { newPane, type Placement, plan, type Request } from "./placement.ts";
+import { openedPane, type Placement, plan, type Request } from "./placement.ts";
 
 // Bound to this native grid, never to the global theme or a saved layout.
 export function useComposition(props: PaneLayoutProps, tabs: SessionTabs | undefined, enabled: boolean) {
@@ -21,10 +22,7 @@ export function useComposition(props: PaneLayoutProps, tabs: SessionTabs | undef
 	const edges = useMemo(() => (enabled || links.length ? neighbours(tree) : []), [enabled, links, tree]);
 	const canArrange = enabled && !!tabs && !zoomedGroup(tree);
 	const pairs = useMemo(() => connections(tree, links), [links, tree]);
-	const pane =
-		pending && canArrange
-			? newPane(pending, tree, focused, tabs.views.find((view) => view.pane === focused)?.kind)
-			: undefined;
+	const pane = pending && canArrange ? openedPane(pending, tree, focused, tabs.views) : undefined;
 	useLayoutEffect(() => {
 		if (!pending) {
 			if (pairs !== links) setLinks(pairs);
@@ -60,6 +58,8 @@ export function useComposition(props: PaneLayoutProps, tabs: SessionTabs | undef
 		if (!group || !tabs || !canArrange) return;
 		const frame = frameAt(pairs, id);
 		const active = group.active;
+		const accepts = (placement: Placement) =>
+			typeof placement !== "object" || (!touches(pairs, placement.paneGroup) && acceptsDock(targets, placement));
 		return {
 			id,
 			targets,
@@ -73,11 +73,18 @@ export function useComposition(props: PaneLayoutProps, tabs: SessionTabs | undef
 				active && group.tabs.length > 1
 					? () => onChange({ kind: "split", pane: active, ...outside(tree, pairs, id) })
 					: undefined,
-			open(placement: Placement, pick: SessionTabPick) {
+			accepts,
+			open(placement: Placement, pick: SessionTabPick, source?: "created") {
 				const from = typeof placement === "object" ? placement.paneGroup : id;
-				if (typeof placement === "object" && (!targets.has(from) || touches(pairs, from))) return;
+				if (!accepts(placement)) return;
 				tabs.open(pick);
-				setPending({ tree, from, placement, kind: pick.kind });
+				setPending({
+					tree,
+					from,
+					placement,
+					kind: pick.kind,
+					createdFrom: source === "created" ? focused : undefined,
+				});
 			},
 		};
 	}
@@ -91,6 +98,6 @@ export function useComposition(props: PaneLayoutProps, tabs: SessionTabs | undef
 			? props.panes.map((item) => (keep.has(item.pane) ? { ...item, keepMounted: true } : item))
 			: props.panes;
 	}, [chat, tree, props.panes, pending]);
-	return { controls, panes };
+	return { controls, panes, pairs };
 }
 export type Controls = NonNullable<ReturnType<ReturnType<typeof useComposition>["controls"]>>;

@@ -4,6 +4,11 @@
 
 - Remember the active theme, intensity, icon tint, Focus options and Islands switches per person in this browser across reloads.
 
+- Rename Duo to Split for both directions and use “Detach this pane” for any shared island. Existing pane layouts and placement behaviour are unchanged.
+- Combine Arrange and Pi’s + while Islands are available. Show unopened session items and offer New… where permitted, with Pi’s creation dialog and the selected placement.
+- Move Focus from the composer to every Coding pane’s tab bar. Keep the existing pane shortcut and add a separate configurable shortcut for shared islands.
+- Switch between one pane and its whole island without rebuilding the grid. Preserve nested proportions, pane visibility and an accessible exit with tabs hidden.
+
 ## [0.1.0] - 2026-12-28 — Initial release
 
 - Add eight optional, tab-local landscape themes with three intensity levels, a glass preview and an adaptive icon tint.

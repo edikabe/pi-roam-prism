@@ -6,6 +6,13 @@ import { SessionParts, sidePart } from "@earendil-works/pi-roam/v1/web/transcrip
 const nested = plugin("edikabe.nested");
 const messages = nested.messages({ en: { title: "Witness" }, fr: { title: "Témoin" } });
 const pane = "inner" as PaneId;
+function Inner() {
+	return (
+		<button type="button" data-inner={String(usePaneShown())}>
+			Prism
+		</button>
+	);
+}
 function Witness() {
 	return (
 		<div data-shown={String(usePaneShown())} style={{ display: "flex", flex: 1 }}>
@@ -17,11 +24,7 @@ function Witness() {
 						pane,
 						title: "Prism",
 						closable: false,
-						content: (
-							<button type="button" data-inner="">
-								Prism
-							</button>
-						),
+						content: <Inner />,
 					},
 				]}
 				onFocus={() => {}}
@@ -40,9 +43,12 @@ export default defineFacet((_host, self) => {
 				title: messages.message("title"),
 				icon: InfoIcon,
 				component: () => (
-					<button type="button" data-witness={name}>
-						{name}
-					</button>
+					<>
+						<button type="button" data-witness={name} data-visible={String(usePaneShown())}>
+							{name}
+						</button>
+						{name === "pic" && <iframe data-live="" title="Prism" srcDoc="<input>" style={{ width: "90%" }} />}
+					</>
 				),
 			}),
 		),

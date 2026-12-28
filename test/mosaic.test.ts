@@ -70,7 +70,7 @@ test("Dropping requires the very same group and side as the last preview", () =>
 	assert.equal(dropped(dock, { ...dock, paneGroup: b }), undefined);
 	assert.deepEqual(dropped(dock, { ...dock }), dock);
 });
-test("Mosaic uses one native split on any side, respecting an already placed view and protecting Duos", () => {
+test("Mosaic uses one native split on any side, respecting an already placed view and protecting shared islands", () => {
 	for (const edge of ["left", "right", "top", "bottom"] as const) {
 		const placement = { paneGroup: a, edge };
 		const req = { tree, from: a, placement, kind: "part" } as const;
@@ -88,7 +88,7 @@ test("Mosaic uses one native split on any side, respecting an already placed vie
 		assert.deepEqual(plan(req, placed, pane, []), []);
 	}
 });
-test("The native first split can be asymmetric: only Mosaic equalizes that pair, not a Duo or a standard opening", () => {
+test("The native first split can be asymmetric: only Mosaic equalizes that pair, not an in-island split or a standard opening", () => {
 	const opened = layout("row", "a", "new", "b");
 	assert.ok(opened.kind === "split");
 	const after = { ...opened, sizes: [0.3, 0.2, 0.5] };

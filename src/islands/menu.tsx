@@ -8,13 +8,16 @@ import {
 	ViewAgendaIcon,
 	ViewColumn2Icon,
 } from "@earendil-works/pi-roam/v1/web";
-import type { SessionTabPick, SessionTabs } from "@earendil-works/pi-roam/v1/web/coding";
+import type { SessionTabs } from "@earendil-works/pi-roam/v1/web/coding";
 import { useState } from "react";
 import { messages } from "../messages.ts";
 import { Chooser } from "../mosaic/chooser.tsx";
 import { useMosaic } from "../mosaic/use-mosaic.ts";
+import { type Choice, menuState } from "./creation.ts";
 import styles from "./menu.module.css";
+import type { Placement } from "./placement.ts";
 import type { Controls } from "./use-composition.ts";
+import type { useCreation } from "./use-creation.tsx";
 
 function TileIcon() {
 	return (
@@ -32,20 +35,37 @@ const choices = [
 	["mosaic", TileIcon],
 ] as const;
 const joinKeys = { left: "joinLeft", right: "joinRight", top: "joinTop", bottom: "joinBottom" } as const;
-export function IslandMenu({ controls, tabs }: { controls: Controls; tabs: SessionTabs }) {
+export function IslandMenu({
+	controls,
+	tabs,
+	create,
+}: {
+	controls: Controls;
+	tabs: SessionTabs;
+	create: ReturnType<typeof useCreation>["create"];
+}) {
 	const popup = usePopup(),
 		{ t } = useMessages(messages);
 	const [placement, setPlacement] = useState<(typeof choices)[number][0]>("island");
 	const iconOf = useKindIcon();
 	const { things, entries } = tabs;
+	const { unopened, empty, mayMake } = menuState(things, entries.length, tabs.make);
+	const label = t(unopened ? "composeUnopened" : "compose");
 	const destination = controls.frame && placement === "mosaic" ? "island" : placement;
 	const mosaic = useMosaic(controls.id, controls.targets, popup.open && destination === "mosaic", (dock, pick) =>
-		run(() => controls.open(dock, pick)),
+		choose(dock, pick),
 	);
-	function row(pick: SessionTabPick) {
+	function choose(where: Placement, pick: Choice) {
+		run(() => {
+			if (pick.kind !== "new") controls.open(where, pick);
+			else if (create) create(controls.id, where);
+			else tabs.make?.();
+		});
+	}
+	function row(pick: Choice) {
 		if (destination === "mosaic") return mosaic.row(pick);
 		const where = destination;
-		return { onClick: () => run(() => controls.open(where, pick)) };
+		return { onClick: () => choose(where, pick) };
 	}
 	function run(action: () => void) {
 		popup.onOpenChange(false);
@@ -56,8 +76,8 @@ export function IslandMenu({ controls, tabs }: { controls: Controls; tabs: Sessi
 			{!controls.frame && <span hidden ref={mosaic.register} />}
 			<Popover.Trigger
 				className={styles.trigger}
-				aria-label={t("compose")}
-				title={t("compose")}
+				aria-label={label}
+				title={label}
 				data-prism-compose=""
 				onClick={() => setPlacement("island")}
 			>
@@ -73,6 +93,7 @@ export function IslandMenu({ controls, tabs }: { controls: Controls; tabs: Sessi
 				>
 					<path d="M16.5 8V5a2 2 0 0 0-2-2h-10a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2H10M9 3v14M15.5 11v7M12 14.5h7" />
 				</svg>
+				{unopened && <span className={styles.dot} data-prism-unopened="" aria-hidden="true" />}
 			</Popover.Trigger>
 			<Popover.Portal>
 				<Popover.Positioner align="start" sideOffset={6}>
@@ -84,7 +105,7 @@ export function IslandMenu({ controls, tabs }: { controls: Controls; tabs: Sessi
 					>
 						{controls.frame && (
 							<button type="button" data-prism-unpair="" onClick={() => run(controls.unpair)}>
-								{t(controls.frame.multiple ? "detachPane" : "detach")}
+								{t("detachPane")}
 							</button>
 						)}
 						{controls.options.map((option) => (
@@ -134,6 +155,7 @@ export function IslandMenu({ controls, tabs }: { controls: Controls; tabs: Sessi
 										<button
 											type="button"
 											key={thing}
+											title={name}
 											data-prism-thing={thing}
 											{...row({ kind: "thing", thing })}
 										>
@@ -142,8 +164,18 @@ export function IslandMenu({ controls, tabs }: { controls: Controls; tabs: Sessi
 										</button>
 									);
 								})}
-							{things.kind === "failed" && <p>{things.error}</p>}
-							{things.kind === "ready" && !entries.length && !things.rows.length && <p>{t("noViews")}</p>}
+							{things.kind === "failed" && (
+								<p aria-live="polite">
+									{t("listFailed")} {things.error}
+								</p>
+							)}
+							{empty && <p>{t("noViews")}</p>}
+							{mayMake && (
+								<button type="button" data-prism-new="" {...row({ kind: "new" })}>
+									<AddIcon />
+									{t("newThing")}
+								</button>
+							)}
 						</div>
 					</Popover.Popup>
 				</Popover.Positioner>

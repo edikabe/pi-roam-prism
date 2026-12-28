@@ -169,6 +169,10 @@ async function exercise(page: OpenedPage, variant: string, dest: string, width: 
 		`(window.nodes=['[data-pane-layout]','[data-message]','[data-coding-view]','[data-coding-sidebar]','[data-transcript-markdown]','[data-coding-view] *'].map(s=>document.querySelector(s)),true)`,
 	);
 	const enter = async () => {
+		// Wait through the native title row's ResizeObserver before measuring
+		// the click. A settled button can still move with its parent band.
+		await b.evaluate(`new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))`);
+		await b.settled("[data-prism-focus]");
 		await b.click("[data-prism-focus]");
 		await b.wait(shown('[data-prism-focus="on"]'));
 		await b.settled("[data-message]");
@@ -183,6 +187,8 @@ async function exercise(page: OpenedPage, variant: string, dest: string, width: 
 		assert.equal(state.mode, active ? "on" : "off");
 		assert.deepEqual(state.same, Array(6).fill(true));
 		if (nested)
+			assert.equal(await b.evaluate(`document.querySelector('[data-inner]')?.dataset.inner`), String(!active));
+		if (nested)
 			assert.equal(
 				await b.evaluate(`document.querySelector('[data-shown]')?.dataset.shown`),
 				String(!active),
@@ -196,7 +202,7 @@ async function exercise(page: OpenedPage, variant: string, dest: string, width: 
 	const suffix = `${nested ? "witness" : "info"}-${width}-${grouped ? "grouped" : "native"}`;
 	if (nested) {
 		await b.wait(shown("[data-inner]"));
-		assert.equal(await b.evaluate(`document.querySelectorAll('[data-prism-focus]').length`), 1);
+		assert.equal(await b.evaluate(`document.querySelectorAll('[data-prism-focus]').length`), 2);
 	}
 	// Ambiguous landmarks: do not touch the navigation or splitter.
 	await b.evaluate(
@@ -256,7 +262,7 @@ async function exercise(page: OpenedPage, variant: string, dest: string, width: 
 	// Pi Roam 1.12.0 lacks pi.keys.waitingForKey in fr. Keep the two native leader shortcuts in English.
 	const command = async (right = false) => {
 		await pref(page, "language", "en");
-		await b.wait(shown('[data-prism-focus]:is([aria-label="Focus conversation"],[aria-label="Exit focus"])'));
+		await b.wait(shown('[data-prism-focus]:is([aria-label="Focus pane"],[aria-label="Exit focus"])'));
 		await b.click("[data-message]");
 		await key(";", "Semicolon", 186, mod);
 		if (right) await key("ArrowRight", "ArrowRight", 39);
@@ -331,6 +337,7 @@ async function exercise(page: OpenedPage, variant: string, dest: string, width: 
 	await check(true);
 	await b.click("[data-prism-focus]");
 	await check(false);
+	const initialTop = (await b.box("[data-prism-focus]")).y;
 	await b.click("[data-coding-rail-collapse]");
 	await b.wait(`!document.querySelector('[data-coding-splitter]')`);
 	await b.settled(editor);
@@ -342,6 +349,7 @@ async function exercise(page: OpenedPage, variant: string, dest: string, width: 
 	assert.deepEqual((await b.evaluate<{ width: number[] }>(snapshot)).width, compact.width);
 	await b.click("[data-coding-rail-collapse]");
 	await b.wait(shown("[data-coding-splitter]"));
+	await b.wait(`document.querySelector('[data-prism-focus]').getBoundingClientRect().top===${initialTop}`);
 	await check(false);
 	// Pi Roam 1.12.0 docs/page.md:445-452. An apply that changes client scripts replaces the whole UI, unlike entering/exiting Focus.
 	const reload = async (installed: boolean) => {

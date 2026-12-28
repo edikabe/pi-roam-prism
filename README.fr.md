@@ -6,7 +6,7 @@ Prism habille Pi Roam avec huit paysages réversibles : **Aurora, Espresso Sunse
 
 ## Démarrage
 
-Utilisez la [version v0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) avec Pi Roam 1.12.0. Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Pas besoin de Tuning ni de migration de données.
+La [version v0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) pour Pi Roam 1.12.0 propose le Focus discussion à côté d’Envoyer. Les deux niveaux ci-dessous sont réservés à la version locale en développement. Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Pas besoin de Tuning ni de migration de données.
 
 ## Essayer un thème
 
@@ -14,41 +14,50 @@ Utilisez la [version v0.1.0](https://github.com/edikabe/pi-roam-prism/releases/t
 2. Utilisez **Activer** avec le nom du paysage choisi. La sélection des autres vignettes change ensuite le thème immédiatement, sans réinitialiser l’intensité ni les icônes.
 3. Désactivez le thème pour retirer ses effets et réinitialiser les réglages. L’aperçu revient à Aurora. Dans la version locale, le paysage actif, l’intensité et la teinte des icônes sont mémorisés pour votre compte dans ce navigateur et restaurés au rechargement. Désactiver le thème efface ce choix.
 
-## Isoler une discussion
+## Agrandir un panneau ou un îlot
 
-Dans une fenêtre large de Coding, cliquez dans la discussion, puis utilisez les flèches à côté d’Envoyer ou **⌘⇧F** sur Mac (**Ctrl+Maj+F** ailleurs). La combinaison se modifie dans **Raccourcis clavier**. Focus agrandit le groupe de la discussion dans la fenêtre, sans passer en plein écran système. Réutilisez le bouton ou le raccourci pour retrouver la disposition en cours, y compris le zoom préalable et l’état de repli de la barre latérale.
+Dans une fenêtre large de Coding, utilisez les **quatre coins** à droite de la barre d’onglets de n’importe quel panneau, y compris Discussion. Aucun thème ni îlot requis. Le bouton agrandit ce panneau avec ses onglets, même si vous écriviez ailleurs. Cliquez à nouveau pour revenir.
 
-**Échap** quitte Focus si Pi ne l’utilise pas d’abord. Un menu peut intercepter la touche. Pendant une réponse, si le champ est vide, Pi peut l’utiliser pour arrêter l’agent. **Pour sortir sans interrompre une réponse, utilisez les flèches ou le raccourci.** Changer de session quitte Focus.
+Quand plusieurs panneaux partagent un îlot, la flèche **▾** accolée propose **Ce panneau seul** ou **Tout l’îlot**. Le second choix conserve les divisions internes et leurs proportions. Passez directement d’un niveau à l’autre ou sélectionnez **Quitter le focus** à la place du niveau actif. À la sortie, vous retrouvez la grille, le zoom préalable, la barre latérale et les associations. Les modifications explicites, comme le déplacement d’un séparateur, restent appliquées. Changer de session quitte Focus.
 
-Dans **Vos préférences → Prism → Disposition · Focus**, vous pouvez garder la barre latérale visible ou masquer la barre d’onglets native quand la discussion est seule dans son groupe. Les deux options sont mémorisées dans ce navigateur indépendamment du thème, mais pas le panneau agrandi. Le compte reste accessible. Si un autre plugin gère la grille ou si Prism ne peut pas identifier la discussion active avec certitude, le bouton est absent et les thèmes restent disponibles. En cas de doute sur la structure de la navigation, celle-ci reste visible.
+| Commandes configurables dans Raccourcis clavier | Mac | Autres plateformes |
+| --- | --- | --- |
+| Basculer le Focus sur le panneau actif | ⌘⇧F | Ctrl+Maj+F |
+| Basculer le Focus sur son îlot partagé | ⌘⌥F | Ctrl+Alt+F |
 
-[Focus](docs/screenshots/focus-on-fr.png) · [Barre latérale visible, onglets masqués](docs/screenshots/focus-minimal-fr.png) · [Réglages](docs/screenshots/focus-settings-fr.png).
+**Échap** quitte Focus si Pi ne l’utilise pas d’abord. La touche peut fermer un menu ou arrêter une réponse si le champ de saisie est vide. **Pour laisser la réponse continuer, utilisez le bouton ou le raccourci.** Une page intégrée ou un terminal peut intercepter les touches.
+
+Dans **Vos préférences → Prism → Disposition · Focus**, gardez la barre latérale visible ou masquez les barres à un seul onglet. Les commandes de Focus et le compte restent accessibles. Les deux options sont mémorisées dans ce navigateur indépendamment du thème, mais pas le panneau agrandi. Prism laisse la navigation visible en cas de doute et s’abstient si la grille est incompatible ou déjà remplacée.
+
+[Choix du niveau](docs/screenshots/focus-levels-fr.png) · [Focus](docs/screenshots/focus-on-fr.png) · [Barre latérale visible, onglets masqués](docs/screenshots/focus-minimal-fr.png) · [Réglages](docs/screenshots/focus-settings-fr.png).
 
 ## Composer des îlots dans une session Coding
 
-Activez **Vos préférences → Prism → Disposition · Îlots → Activer les îlots**. Dans une barre d’onglets, cliquez sur **Composer cet îlot** (le rectangle divisé à côté du **+** de Pi). Choisissez d’abord une destination, puis une vue proposée par la session :
+Activez **Vos préférences → Prism → Disposition · Îlots → Activer les îlots**. Dans une barre d’onglets, cliquez sur **Composer cet îlot** (le rectangle divisé qui remplace le **+** de Pi). Choisissez d’abord une destination, puis une vue proposée par la session :
 
 - **Nouvel îlot** (par défaut) ouvre un cadre séparé dans la grille, pas une fenêtre flottante.
-- **Duo · à droite** ou **Duo · dessous** divise le panneau choisi dans le même cadre. Répétez depuis n’importe quel panneau, même s’il fait déjà partie d’un duo. Par exemple, ouvrez Fichiers à droite de la discussion, puis Infos de session sous Fichiers. Les trois panneaux partagent un seul contour et les séparateurs restent redimensionnables.
+- **Split · à droite** ou **Split · dessous** ouvre la vue à côté du panneau choisi dans le même îlot. Répétez l’opération depuis n’importe quel panneau pour imbriquer les divisions. Par exemple, ouvrez Fichiers à droite de la discussion, puis Infos de session sous Fichiers. Les trois panneaux partagent un seul contour et les séparateurs restent redimensionnables.
 - **Nouvel onglet** ouvre la vue dans ce groupe. Utilisez **Détacher l’onglet actif dans un nouvel îlot** pour l’en extraire.
 
-À deux panneaux, **Séparer les deux panneaux** rétablit l’espace entre eux. À partir de trois, **Détacher ce panneau de l’îlot** isole le panneau choisi avec tous ses onglets, sans le déplacer. Les panneaux qui restent en contact gardent leur cadre commun. [Exemple à trois panneaux](docs/screenshots/duo-nested-fr.png).
+Un [point sur le bouton](docs/screenshots/unopened-fr.png) signale les éléments de la session qui ne sont pas ouverts. Ils figurent sous les vues. Si vous avez le droit de créer un élément, **＋ Nouveau…** ouvre la fenêtre de création de Pi. Le nouvel élément s’ouvre à la destination choisie, y compris en **Mosaïque**. Annuler ne modifie pas la disposition. Si la destination disparaît, Pi choisit où ouvrir l’élément.
 
-Vous pouvez aussi associer deux voisins libres qui partagent un bord entier dans la même rangée ou colonne. Le **+** de Pi conserve son menu natif, y compris la création si elle est disponible. Pi gère les glissements, redimensionnements, ouvertures et déplacements d’onglets. Ces changements restent en place à la désactivation des îlots. Prism ne garde les associations que tant que la grille reste affichée et les panneaux voisins compatibles. Focus suspend les îlots puis les rétablit à la sortie. Le zoom natif masque le bouton de composition.
+**Détacher ce panneau** donne au panneau choisi et à tous ses onglets leur propre cadre, sans les déplacer. Les panneaux qui restent en contact gardent leur cadre commun. [Exemple à trois panneaux](docs/screenshots/split-nested-fr.png).
+
+Pour réunir deux îlots à un seul panneau qui partagent un bord entier, choisissez **Associer au panneau** dans la direction du voisin. Pi gère les glissements, redimensionnements, ouvertures et déplacements d’onglets. Ces changements restent en place à la désactivation des îlots. Prism ne garde les associations que tant que la grille reste affichée et les panneaux voisins compatibles. Focus suspend l’habillage et les commandes de composition, mais conserve les associations. Quand la composition est désactivée ou suspendue (Focus ou zoom natif, par exemple), le **+** de Pi reprend sa place dans les barres visibles.
 
 **Paysage net** est désactivé par défaut pour un effet de verre dépoli. Activez-le pour voir le paysage net derrière la discussion. Sans thème, les îlots reprennent les couleurs de Pi. Les deux options sont mémorisées dans ce navigateur. Désactiver les îlots conserve le choix de netteté.
 
 Les marges extérieures réduisent la hauteur disponible pour la navigation, mais conservent sa largeur et ses commandes. Les îlots nécessitent une grille et des onglets natifs, au moins 48rem de largeur et 36rem de hauteur de fenêtre. Les couleurs forcées et le contraste renforcé suspendent les îlots. Quand le navigateur signale une réduction de transparence, les îlots restent disponibles avec des fonds opaques et conservent le choix de netteté. Une préférence non reconnue ne bloque pas les commandes.
 
-[Composer cet îlot](docs/screenshots/composer-fr.png) · [Duo et Fichiers séparé](docs/screenshots/mixed-fr.png) · [Îlots séparés · paysage net](docs/screenshots/archipelago-fr.png) · [Duo · verre dépoli](docs/screenshots/duo-fr.png) · [Réglages](docs/screenshots/islands-settings-fr.png). Captures de test avec Tuning et un carnet de démonstration non fourni avec Prism.
+[Composer cet îlot](docs/screenshots/composer-fr.png) · [Split et Fichiers dans un îlot séparé](docs/screenshots/mixed-fr.png) · [Îlots séparés · paysage net](docs/screenshots/archipelago-fr.png) · [Split · verre dépoli](docs/screenshots/split-fr.png) · [Réglages](docs/screenshots/islands-settings-fr.png). Captures de test avec Tuning et un carnet de démonstration non fourni avec Prism.
 
 ### Mosaïque : prévisualiser une division
 
 Dans **Composer cet îlot → Mosaïque**, **Auto** propose la moitié droite d’un îlot large ou la moitié basse d’un îlot haut. Les flèches permettent de changer de côté. Le cadre coloré indique l’emplacement proposé. Choisissez ensuite une nouvelle vue, à la souris ou avec Tab et Entrée. Les côtés trop étroits sont désactivés.
 
-À la souris, vous pouvez aussi **glisser une vue depuis la liste** vers n’importe quel îlot hors duo de la même grille. Visez le centre pour le choix automatique, ou un bord pour imposer le côté. Relâchez sur la zone colorée pour ouvrir la vue. Sans zone colorée, rien ne s’ouvre. Répétez sur l’une des nouvelles tuiles pour subdiviser uniquement celle-ci.
+À la souris, vous pouvez aussi **glisser une vue depuis la liste** vers un îlot à un seul panneau de la même grille. Visez le centre pour le choix automatique, ou un bord pour imposer le côté. Relâchez sur la zone colorée pour ouvrir la vue. Sans zone colorée, rien ne s’ouvre. Répétez sur l’une des nouvelles tuiles pour subdiviser uniquement celle-ci.
 
-Pour utiliser Mosaïque sur un panneau déjà associé, détachez-le d’abord. Pour rester dans le même cadre, utilisez de nouveau Duo. Si la vue est déjà ouverte, Pi peut simplement l’activer. Pour déplacer un onglet existant, utilisez le glisser-déposer de Pi. Mosaïque ne réorganise pas les autres panneaux en continu.
+Pour utiliser Mosaïque sur un panneau déjà associé, choisissez d’abord **Détacher ce panneau**. Pour rester dans le même cadre, utilisez plutôt **Split · à droite** ou **Split · dessous**. Si la vue est déjà ouverte, Pi peut simplement l’activer. Pour déplacer un onglet existant, utilisez le glisser-déposer de Pi. Mosaïque ne réorganise pas les autres panneaux en continu.
 
 [Choix du côté](docs/screenshots/mosaic-fr.png) · [Ancrage dans un autre îlot](docs/screenshots/docking-fr.png) · [Résultat](docs/screenshots/tiled-fr.png).
 
@@ -66,4 +75,4 @@ Captures de sessions de test : [galerie](docs/screenshots/preferences-fr.png) ·
 
 ## Développement local
 
-Avec une version récente de Node.js compatible avec Pi Roam, exécutez `npm ci`, `npm test`, `npm run check` et `npm run test:page` (Chrome ou Chromium). Pour inclure les tests facultatifs de coexistence, indiquez dans `PRISM_TUNING` le chemin d’une copie locale de confiance de Tuning avec regroupement. Pour les captures, indiquez dans `PRISM_SHOTS` un dossier de sortie existant. Les tests utilisent des instances isolées et non votre profil personnel.
+Avec une version récente de Node.js compatible avec Pi Roam, exécutez `npm ci`, `npm test`, `npm run check` et `npm run test:page` (Chrome ou Chromium). Pour inclure les tests facultatifs de coexistence, indiquez dans `PRISM_TUNING` le chemin d’une copie locale de confiance de Tuning avec regroupement. Pour vérifier la section de Pulse, indiquez le chemin de sa copie locale de confiance dans `PRISM_PULSE`. Pour les captures, indiquez dans `PRISM_SHOTS` un dossier de sortie existant. Les tests utilisent des instances isolées et non votre profil personnel.

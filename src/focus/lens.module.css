@@ -1,35 +1,112 @@
-.lens {
-	display: grid;
-	place-items: center;
-	inline-size: 2rem;
-	block-size: 2rem;
-	border-radius: 50%;
-	border: 0;
-	background: transparent;
-	color: var(--semantic-color-icon-secondary);
-	cursor: pointer;
+.controls,
+.lens,
+.arrow,
+.menu button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	--app-region: no-drag;
 }
-.lens:hover,
-.lens[data-prism-focus="on"] {
+/* The fallback stays mounted but is neither visible nor focusable while
+   Prism contributes its own picker. Preserve a composite slot if the host adds other controls. */
+.nativeAdd {
+	display: contents;
+}
+.nativeAdd:has(> button:only-child):has(~ [data-prism-compose]) {
+	display: none;
+}
+/* Fill only the spare space after the tabs. Keep + or Arrange beside them,
+   and the native overflow menu after the complete Focus control. */
+[data-pane-tabs] > :has(> .controls) {
+	flex-grow: 1;
+}
+.controls {
+	margin-inline: auto 0.375rem;
+	border-radius: 0.5rem;
+	color: var(--semantic-color-icon-secondary);
+}
+.lens,
+.arrow,
+.menu button {
+	background: transparent;
+	color: inherit;
+	border: 0;
+	border-radius: 0.45rem;
+	cursor: pointer;
+	padding: 0;
+	block-size: 1.75rem;
+	inline-size: 1.75rem;
+}
+.lens svg {
+	inline-size: 1.1rem;
+	block-size: 1.1rem;
+}
+.arrow {
+	inline-size: 1.5rem;
+}
+.controls:has(.arrow) {
+	box-shadow: inset 0 0 0 1px var(--semantic-color-border-secondary);
+}
+.controls button:is(:hover, [aria-expanded="true"], [data-prism-focus="on"], [data-prism-focus-level="island"]),
+.menu button:hover {
 	background: var(--semantic-color-background-fill-secondary-hover);
 	color: var(--semantic-color-icon-primary);
 }
-/* Only an unambiguous navigation landmark immediately beside the active conversation. */
+.controls button:focus-visible,
+.menu button:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+.menu {
+	padding: 0.375rem;
+	display: grid;
+	max-height: var(--available-height, 65vh);
+	overflow: auto;
+	border-radius: 0.75rem;
+}
+.menu button {
+	gap: 0.6rem;
+	padding: 0.5rem;
+	inline-size: 100%;
+	block-size: auto;
+	justify-content: flex-start;
+	font: var(--semantic-typography-ui-primary);
+	color: var(--semantic-color-text-primary);
+}
+.menu button svg {
+	width: 1.1rem;
+	height: 1.1rem;
+}
+.menu kbd {
+	margin-inline-start: auto;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+/* Only split siblings containing our markers. A split can contain both
+   kinds, and a nested grid contains neither. Keep internal dividers live. */
+main:has(.inside) :has(> [role="separator"]) > :has(.outside):not(:has(.inside)),
+main:has(.inside) :has(.outside):not(:has(.inside)) + [role="separator"],
+main:has(.inside) [role="separator"]:has(+ * .outside):not(:has(+ * .inside)) {
+	display: none;
+}
+/* Keep only Prism controls in the public band when it has just one tab.
+   No overlay: the title row and the native body keep their own space. */
+[data-pane-tabs]:has(.controls[data-hide-band]) > :not(:has(.controls)),
+[data-pane-tabs]:has(.controls[data-hide-band]) > :has(.controls) > :not(.controls) {
+	display: none;
+}
+.controls[data-hide-band] button {
+	block-size: 1.5rem;
+}
+/* Only an unambiguous navigation landmark immediately beside the active grid. */
 aside[aria-label]:only-of-type:has(nav):has(
-		+ [role="separator"][aria-orientation="vertical"] + main:only-of-type .lens[data-hide-rail]
+		+ [role="separator"][aria-orientation="vertical"] + main:only-of-type .controls[data-hide-rail]
 	),
 aside[aria-label]:only-of-type:has(nav)
-	+ [role="separator"][aria-orientation="vertical"]:has(+ main:only-of-type .lens[data-hide-rail]),
-aside[aria-label]:only-of-type:has(nav):has(+ main:only-of-type .lens[data-hide-rail]) {
+	+ [role="separator"][aria-orientation="vertical"]:has(+ main:only-of-type .controls[data-hide-rail]),
+aside[aria-label]:only-of-type:has(nav):has(+ main:only-of-type .controls[data-hide-rail]) {
 	display: none;
-}
-/* PaneTabBarProps.band is the public direct-child marker. Do not select any of the band's contents. */
-:has(> :not([data-pane-tabs]) .lens[data-hide-band]) > [data-pane-tabs] {
-	display: none;
-}
-.lens:focus-visible {
-	outline: 2px solid var(--semantic-color-focus-ring);
-	outline-offset: 1px;
 }
 .layout {
 	display: grid;

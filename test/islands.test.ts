@@ -6,7 +6,7 @@ import { defaults } from "../src/islands/settings.ts";
 import { optionStore } from "../src/options.ts";
 import { memorySlot } from "./memory-slot.ts";
 
-const ready = { session: true, coding: true, hosted: false, nativeTabs: true, room: true, focus: false };
+const ready = { session: true, coding: true, hosted: false, nativeTabs: true, room: true };
 test("Islands start off. The first activation chooses Archipelago and frosted glass", () => {
 	const a = optionStore(memorySlot(defaults));
 	assert.equal(showIslands(a.snapshot(), ready), false);
@@ -34,7 +34,7 @@ test("Disabling and suspending islands preserve the landscape choice", () => {
 	assert.equal(store.snapshot().clear, true);
 	assert.equal(changes, 4);
 });
-test("Focus, unsupported tabs, viewport, accessibility or host suspend islands without changing the selection", () => {
+test("Unsupported tabs, viewport, accessibility or host suspend islands without changing the selection", () => {
 	for (const clear of [false, true]) {
 		const settings = { ...defaults, enabled: true, clear };
 		for (const [key, value] of Object.entries(ready))

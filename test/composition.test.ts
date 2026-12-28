@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { groupsOf, type PaneNode, parsePaneTree } from "@earendil-works/pi-roam/v1/web/layout";
 import { connections, detach, frameAt, outside } from "../src/islands/frames.ts";
 import { available, neighbours, side, touches } from "../src/islands/pairs.ts";
-import { newPane, plan, type Request } from "../src/islands/placement.ts";
+import { newPane, openedPane, plan, type Request } from "../src/islands/placement.ts";
 
 function group(id: string, ...tabs: string[]) {
 	return { kind: "group", paneGroup: id, tabs: tabs.length ? tabs : [id], active: tabs.at(-1) ?? id };
@@ -91,22 +91,22 @@ test("Splitting either branch creates a T inside one frame, even when Pi flatten
 	const t = tree(split("row", group("a"), split("column", group("b"), group("c"))));
 	const links = connections(t, [neighbours(row)[0], ...neighbours(t)]);
 	assert.equal(links.length, 3);
-	assert.deepEqual(frameAt(links, a), { seams: "right", multiple: true });
-	assert.deepEqual(frameAt(links, b), { seams: "left bottom", multiple: true });
-	assert.deepEqual(frameAt(links, c), { seams: "left top", multiple: true });
+	assert.deepEqual(frameAt(links, a), { seams: "right" });
+	assert.deepEqual(frameAt(links, b), { seams: "left bottom" });
+	assert.deepEqual(frameAt(links, c), { seams: "left top" });
 	const four = tree(split("row", group("a"), group("d"), split("column", group("b"), group("c"))));
 	const d = groupsOf(four)[1].paneGroup;
 	const extended = connections(four, [...links, neighbours(four)[0]]);
 	assert.equal(extended.length, 4);
-	assert.deepEqual(frameAt(extended, d), { seams: "left right", multiple: true });
-	assert.deepEqual(frameAt(extended, c), { seams: "left top", multiple: true });
+	assert.deepEqual(frameAt(extended, d), { seams: "left right" });
+	assert.deepEqual(frameAt(extended, c), { seams: "left top" });
 	assert.equal(connections(four, extended), extended);
 	assert.equal(outside(four, extended, a).paneGroup, c);
 	assert.deepEqual(connections(t, extended), links);
 	const rest = detach(extended, a);
 	assert.equal(frameAt(rest, a), undefined);
-	assert.deepEqual(frameAt(rest, d), { seams: "right", multiple: true });
-	assert.deepEqual(frameAt(detach(rest, c), d), { seams: "right", multiple: false });
+	assert.deepEqual(frameAt(rest, d), { seams: "right" });
+	assert.deepEqual(frameAt(detach(rest, c), d), { seams: "right" });
 });
 test("Two stacked branches share only actual sides: no corner link, and a resize adds the overlapping edge", () => {
 	const grid = (weight: number) =>
@@ -136,4 +136,27 @@ test("A removed middle pane reconnects its neighbours, but detaching or insertin
 	assert.deepEqual(connections(separate, links), [links[1]]);
 	assert.deepEqual(outside(row, links, a), { paneGroup: c, edge: "right" });
 	assert.deepEqual(outside(row, [], a), { paneGroup: a, edge: "right" });
+});
+
+test("Only creation tolerates a delayed focus on the single new thing in the same commit", () => {
+	const after = tree(split("row", group("a"), group("b", "b", "new"), group("c")));
+	const previous = groupsOf(row)[0].active;
+	const other = groupsOf(row)[1].active;
+	assert.ok(previous && other);
+	const pane = pick(after);
+	const created: Request = { ...request, kind: "thing", createdFrom: previous };
+	const views = [
+		{ pane: previous, kind: "transcript" },
+		{ pane: other, kind: "thing" },
+		{ pane, kind: "thing" },
+	];
+	assert.equal(openedPane(created, after, previous, views), pane);
+	assert.equal(openedPane(created, after, pane, views), pane);
+	assert.equal(openedPane({ ...created, createdFrom: undefined }, after, previous, views), undefined);
+	assert.equal(openedPane(created, after, other, views), undefined);
+	assert.equal(openedPane(created, after, undefined, views), undefined);
+	assert.equal(openedPane(created, after, previous, [{ pane, kind: "part" }]), undefined);
+	assert.equal(openedPane(created, row, previous, views), undefined);
+	const ambiguous = tree(split("row", group("a"), group("b", "b", "new", "second"), group("c")));
+	assert.equal(openedPane(created, ambiguous, previous, views), undefined);
 });

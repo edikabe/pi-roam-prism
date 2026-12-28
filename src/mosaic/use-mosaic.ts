@@ -1,6 +1,6 @@
-import type { SessionTabPick } from "@earendil-works/pi-roam/v1/web/coding";
 import type { PaneGroupId } from "@earendil-works/pi-roam/v1/web/layout";
 import { type PointerEvent, useCallback, useLayoutEffect, useRef, useState } from "react";
+import type { Choice } from "../islands/creation.ts";
 import { type Box, type Dock, direction, hit, sameDock, type Zone } from "./geometry.ts";
 
 import { begin, dropped, moved, type Press } from "./gesture.ts";
@@ -8,10 +8,14 @@ import { begin, dropped, moved, type Press } from "./gesture.ts";
 type Targets = Map<PaneGroupId, HTMLElement>;
 
 // The public band's direct parent is the group. Register only our own marker,
-// never another layout's bands, the sidebar, or either member of a Duo.
+// never another layout's bands, the sidebar, or a pane in a shared island.
 function frame(marker: HTMLElement | undefined) {
 	const group = marker?.closest("[data-pane-tabs]")?.parentElement;
 	return group?.matches("section") && group.isConnected ? group : undefined;
+}
+export function acceptsDock(targets: Targets, dock: Dock) {
+	const box = frame(targets.get(dock.paneGroup))?.getBoundingClientRect();
+	return !!box && direction(box, dock.edge) === dock.edge;
 }
 function at(targets: Targets, x: number, y: number): Dock | undefined {
 	for (const [paneGroup, marker] of targets) {
@@ -24,7 +28,7 @@ export function useMosaic(
 	id: PaneGroupId,
 	targets: Targets,
 	active: boolean,
-	place: (dock: Dock, pick: SessionTabPick) => void,
+	place: (dock: Dock, pick: Choice) => void,
 ) {
 	const register = useCallback(
 		(marker: HTMLSpanElement | null) => {
@@ -76,7 +80,7 @@ export function useMosaic(
 			delete marker.dataset.prismPreview;
 		};
 	}, [active, group, side, targets]);
-	function row(pick: SessionTabPick) {
+	function row(pick: Choice) {
 		function cancel(e: PointerEvent) {
 			if (press.current?.pointerId === e.pointerId) {
 				press.current = undefined;

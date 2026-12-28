@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"author": "Edikabe",
 	"private": true,
-	"description": "Customize Pi Roam with eight landscape themes, conversation Focus and resizable islands with nested Duos and Mosaic.",
+	"description": "Customize Pi Roam with eight landscape themes, pane and island Focus and resizable islands with nested splits and Mosaic.",
 	"keywords": [
 		"pi-roam-plugin"
 	],

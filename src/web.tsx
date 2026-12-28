@@ -15,7 +15,8 @@ export default defineFacet((host, self) => {
 			locale: "fr",
 			plugins: {
 				"edikabe.prism": {
-					description: "Applique le thème réversible Aurora à Pi Roam sans réorganiser la barre latérale.",
+					description:
+						"Personnalisez Pi Roam avec huit paysages, le Focus par panneau ou par îlot, les divisions imbriquées avec Split et la Mosaïque.",
 				},
 			},
 		},

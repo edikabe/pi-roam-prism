@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { type PaneEdit, parsePaneTree, zoomedGroup, zoomPane } from "@earendil-works/pi-roam/v1/web/layout";
 import { allowsFocus, dismiss, nativeProvider, presentation, registration, sessionGrid } from "../src/focus/policy.ts";
@@ -7,8 +8,8 @@ import { defaults } from "../src/focus/settings.ts";
 import { optionStore } from "../src/options.ts";
 import { memorySlot } from "./memory-slot.ts";
 
-const eligible = { coding: true, narrow: false, hosted: false, supported: true, conversation: true, selected: true };
-test("Focus only applies to the selected desktop conversation in Coding", () => {
+const eligible = { coding: true, narrow: false, hosted: false, supported: true, session: true };
+test("Focus only applies to the desktop session in Coding", () => {
 	assert.ok(allowsFocus(eligible));
 	for (const [key, value] of Object.entries(eligible))
 		assert.equal(allowsFocus({ ...eligible, [key]: !value }), false, key);
@@ -162,4 +163,19 @@ test("Installation is one-shot and fails closed on late startup, rechecks and co
 	assert.equal(registration("v1", "v2", true, false, true), "withdraw");
 	assert.equal(registration("v1", "v2", false, false, true), "skip");
 	assert.equal(registration("v1", "v2", false, true, false), "skip");
+});
+
+test("The existing pane binding keeps its id; the island has an independent command", async () => {
+	const { toggleFocus, toggleIsland } = await import("../src/focus/shortcut.ts");
+	assert.equal(toggleFocus.id, "edikabe.prism.toggle-focus");
+	assert.deepEqual(toggleFocus.keys, ["mod+shift+f"]);
+	assert.notEqual(toggleIsland.id, toggleFocus.id);
+	assert.deepEqual(toggleIsland.keys, ["mod+alt+f"]);
+});
+
+test("Focus alignment uses the public band and pushes only the complete control to the end", () => {
+	const css = readFileSync(new URL("../src/focus/lens.module.css", import.meta.url), "utf8");
+	assert.match(css, /\[data-pane-tabs\] > :has\(> \.controls\)\s*\{[^}]*flex-grow:\s*1;/);
+	assert.match(css, /\n\.controls\s*\{[^}]*margin-inline:\s*auto\s+[\d.]+rem;/);
+	assert.doesNotMatch(css, /data-pane-group-(end|menu)/);
 });
