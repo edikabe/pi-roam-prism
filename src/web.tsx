@@ -3,13 +3,15 @@ import { PluginTexts, pageHold } from "@earendil-works/pi-roam/v1/web";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { registerFocus } from "./focus/register.tsx";
 import { PrismIcon } from "./icon.tsx";
+import { createIslands } from "./islands/settings.ts";
 import { Marker } from "./marker.tsx";
 import { messages } from "./messages.ts";
 import { Panel } from "./panel.tsx";
 import { createStore } from "./store.ts";
 
 export default defineFacet((host, self) => {
-	const settings = registerFocus(host, self);
+	const islands = createIslands();
+	const settings = registerFocus(host, self, islands);
 	const store = createStore();
 	self.contribute(Translations, messages.translations);
 	self.contribute(PluginTexts, [
@@ -26,7 +28,7 @@ export default defineFacet((host, self) => {
 		name: "prism",
 		title: messages.message("title"),
 		icon: PrismIcon,
-		component: () => <Panel store={store} settings={settings} />,
+		component: () => <Panel islands={islands} store={store} settings={settings} />,
 	});
 	pageHold(self, () => <Marker store={store} />);
 });

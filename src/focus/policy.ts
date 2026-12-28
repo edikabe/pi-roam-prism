@@ -28,7 +28,7 @@ export function nativeProvider(
 }
 
 // A nested layout inherits Coding's context. Match the top grid and all its pane ids, never the translated tab name.
-export function ownsGrid(
+export function sessionGrid(
 	nested: boolean,
 	top: boolean | undefined,
 	focused: string | undefined,
@@ -42,7 +42,7 @@ export function ownsGrid(
 		views.every((v) => ids.delete(v.pane)) &&
 		views.filter((v) => v.kind === "transcript").length === 1 &&
 		views.filter((v) => v.shown).length === 1 &&
-		views.some((v) => v.kind === "transcript" && v.shown && v.pane === focused)
+		views.some((v) => v.shown && v.pane === focused)
 	);
 }
 

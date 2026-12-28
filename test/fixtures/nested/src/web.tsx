@@ -34,6 +34,18 @@ function Witness() {
 export default defineFacet((_host, self) => {
 	self.contribute(Translations, messages.translations);
 	self.contribute(SessionParts, [
+		...["map", "book", "pic"].map((name) =>
+			sidePart({
+				token: nested.sidePart<undefined>(name),
+				title: messages.message("title"),
+				icon: InfoIcon,
+				component: () => (
+					<button type="button" data-witness={name}>
+						{name}
+					</button>
+				),
+			}),
+		),
 		sidePart({
 			token: nested.sidePart<undefined>("witness"),
 			title: messages.message("title"),

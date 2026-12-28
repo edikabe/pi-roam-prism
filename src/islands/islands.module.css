@@ -1,0 +1,160 @@
+/* No privately named host nodes. The spacer is beside the native renderer; only groupEnd
+   markers under the public PaneTabBarProps.band participate, never a contained layout. */
+.spacer {
+	flex: none;
+	block-size: var(--title-row-block-size, 0px);
+	--app-region: drag;
+}
+:has(> aside[aria-label]:only-of-type nav):has(
+		> aside + [role="separator"][aria-orientation="vertical"] + main:only-of-type .spacer,
+		> aside + main:only-of-type .spacer
+	) {
+	--isle-gap: clamp(8px, 1.15vw, 14px);
+	--isle-half: calc(var(--isle-gap) / 2);
+	--isle-radius: calc(var(--isle-half) + 12px);
+	--isle-top: calc(var(--title-row-block-size, 0px) + var(--isle-half));
+	--isle-base: var(--prism-base, var(--semantic-color-background-canvas));
+	--isle-panel: var(--prism-panel, var(--semantic-color-background-surface));
+	--isle-ink: var(--prism-ink, var(--semantic-color-text-primary));
+	--isle-edge: color-mix(in srgb, var(--prism-glow, var(--semantic-color-text-secondary)) 35%, transparent);
+	--isle-coat: color-mix(in srgb, var(--isle-base) var(--prism-veil, 94%), transparent);
+	--isle-shadow: 0 10px 24px light-dark(#10213820, #02071848), 0 0 0 1px var(--isle-edge);
+	--isle-glass:
+		linear-gradient(155deg, color-mix(in srgb, var(--isle-panel) 51%, transparent), transparent 82%), var(--isle-coat);
+	--isle-sky:
+		linear-gradient(var(--isle-coat), transparent 8%), var(--prism-image, none) center / cover no-repeat
+		var(--isle-base);
+	background: var(--isle-sky);
+	> aside[aria-label] {
+		margin: var(--isle-top) var(--isle-half) var(--isle-gap) var(--isle-gap);
+		border-radius: var(--isle-radius);
+		border-color: transparent;
+		background: var(--isle-glass);
+		box-shadow: var(--isle-shadow);
+		backdrop-filter: blur(20px);
+	}
+	> [role="separator"][aria-orientation="vertical"]:has(+ main) {
+		margin-block-end: var(--isle-gap);
+	}
+	> [role="separator"][aria-orientation="vertical"]:has(+ main):not(:hover, :focus-visible) {
+		background: linear-gradient(var(--isle-edge), var(--isle-edge)) center / 100% 44px no-repeat;
+	}
+	> main {
+		background: none;
+		margin-block-start: var(--title-row-block-size, 0px);
+		margin-inline-end: var(--isle-half);
+		margin-block-end: var(--isle-half);
+		.spacer {
+			display: none;
+		}
+		section:has(> [data-pane-tabs] .flag) {
+			--isle-frame: var(--isle-shadow);
+			--isle-fill: var(--isle-glass);
+			--isle-filter: blur(20px);
+			margin: var(--isle-half);
+			border-radius: var(--isle-radius);
+			box-shadow: var(--isle-frame);
+			position: relative;
+			isolation: isolate;
+			/* Every shared side loses its gutter, including both arms of a T. */
+			&:has(> [data-pane-tabs] .flag[data-prism-seam]) {
+				--isle-frame: 0 0 0 1px var(--isle-edge);
+			}
+			&:has(> [data-pane-tabs] .flag[data-prism-seam~="right"]) {
+				margin-right: 0;
+				border-top-right-radius: 0;
+				border-bottom-right-radius: 0;
+			}
+			&:has(> [data-pane-tabs] .flag[data-prism-seam~="left"]) {
+				margin-left: 0;
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+				--isle-tab: 0px;
+			}
+			&:has(> [data-pane-tabs] .flag[data-prism-seam~="bottom"]) {
+				margin-bottom: 0;
+				border-bottom-left-radius: 0;
+				border-bottom-right-radius: 0;
+			}
+			&:has(> [data-pane-tabs] .flag[data-prism-seam~="top"]) {
+				margin-top: 0;
+				border-top-left-radius: 0;
+				border-top-right-radius: 0;
+				--isle-tab: 0px;
+			}
+			/* Put the filter on an inert layer, not a containing block for tools, popovers or drag previews. */
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				z-index: -1;
+				border-radius: inherit;
+				background: var(--isle-fill);
+				backdrop-filter: var(--isle-filter);
+			}
+			&:has(> [data-pane-tabs] .flag[data-conversation][data-clear]) {
+				--isle-filter: none;
+				--isle-fill: linear-gradient(
+					180deg,
+					var(--isle-coat),
+					color-mix(in srgb, var(--isle-base) calc(var(--prism-veil, 94%) - 17%), transparent) 58%,
+					var(--isle-coat)
+				);
+			}
+			&:focus-within {
+				--isle-frame: 0 0 0 1px color-mix(in srgb, var(--isle-ink) 66%, transparent), 0 10px 24px #0002;
+			}
+			> [data-pane-tabs] {
+				background: color-mix(in srgb, var(--isle-base) 70%, transparent);
+				border-start-start-radius: inherit;
+				border-start-end-radius: inherit;
+			}
+			> [data-pane-tabs] [data-pane-tab]:first-child,
+			> [data-pane-tabs] [data-pane-tab]:first-child::before {
+				border-start-start-radius: var(--isle-tab, var(--isle-radius));
+			}
+			&:focus-within > [data-pane-tabs] [role="tab"][aria-selected="true"] {
+				color: var(--isle-ink);
+			}
+			> [data-pane-tabs] [data-pane-tab]:has([role="tab"][aria-selected="true"]) {
+				background: color-mix(in srgb, var(--isle-panel) 66%, transparent);
+			}
+			/* Only the native, multiline message field in the current transcript group. */
+			&:has(> [data-pane-tabs] .flag[data-conversation])
+				div:has(> [role="presentation"] [role="textbox"][aria-multiline="true"][contenteditable="true"]) {
+				border-radius: 1rem;
+				background-color: color-mix(in srgb, var(--isle-panel) 74%, var(--isle-base));
+				border-color: var(--isle-edge);
+			}
+			> [tabindex="-1"]:last-child {
+				border-end-start-radius: inherit;
+				border-end-end-radius: inherit;
+			}
+		}
+	}
+	/* Style only split grips between cells with our markers. Keep native hover and keyboard focus. */
+	&:has(> main .spacer[data-prism-islands])
+		> main
+		:has(> [role="separator"] + * [data-pane-tabs] .flag)
+		> [role="separator"][aria-orientation="vertical"]:not(:hover, :focus-visible) {
+		background: linear-gradient(var(--isle-edge), var(--isle-edge)) center / 100% 44px no-repeat;
+	}
+	/* Preserve the arrangement but remove all glass and landscape behind the panes. */
+	&:has(> main .spacer[data-opaque]) {
+		background: var(--isle-base);
+		> aside[aria-label] {
+			background: var(--isle-panel);
+			backdrop-filter: none;
+		}
+		> main section:has(> [data-pane-tabs] .flag) {
+			&::before {
+				background: var(--isle-base);
+				backdrop-filter: none;
+			}
+			> [data-pane-tabs] {
+				background: var(--isle-panel);
+			}
+		}
+	}
+}

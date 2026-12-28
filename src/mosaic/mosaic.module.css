@@ -1,0 +1,71 @@
+.chooser {
+	display: grid;
+	grid-template-columns: 1.7fr repeat(4, 1fr);
+	gap: 0.3rem;
+	border: 0;
+	padding: 0.25rem;
+	margin: 0;
+	min-width: 0;
+	& legend {
+		color: var(--semantic-color-text-secondary);
+		font: var(--semantic-typography-ui-secondary);
+	}
+	& output {
+		color: var(--semantic-color-text-secondary);
+		font: var(--semantic-typography-ui-secondary);
+		padding: 0.25rem 0;
+		grid-column: 1 / -1;
+		margin: 0;
+	}
+	& button[data-prism-zone] {
+		justify-content: center;
+		padding: 0.3rem;
+		min-height: 2rem;
+		font-size: 1.05rem;
+		background: var(--semantic-color-background-fill-secondary);
+	}
+	& button[data-prism-zone="auto"] {
+		font: var(--semantic-typography-ui-secondary);
+	}
+	& button[aria-pressed="true"] {
+		box-shadow: inset 0 0 0 1.5px var(--semantic-color-focus-ring);
+	}
+	& button:disabled {
+		opacity: 0.42;
+		cursor: not-allowed;
+	}
+}
+/* The band's marker belongs to Prism. The inert half-tile never changes layout or catches a pointer. */
+section:has(> [data-pane-tabs] [data-prism-preview]) {
+	position: relative;
+	--dock-line: light-dark(#08695f, #96f6da);
+	&::after {
+		content: "";
+		position: absolute;
+		z-index: 10;
+		pointer-events: none;
+		inset: 5px;
+		border-radius: 14px;
+		border: 2px solid var(--dock-line);
+		background: linear-gradient(
+			145deg,
+			color-mix(in srgb, var(--dock-line) 28%, transparent),
+			color-mix(in srgb, var(--dock-line) 12%, transparent)
+		);
+		box-shadow:
+			inset 0 0 0 1px #0002,
+			inset 0 0 38px color-mix(in srgb, var(--dock-line) 22%, transparent);
+	}
+	&:has(> [data-pane-tabs] [data-prism-preview="left"])::after {
+		right: calc(50% + 4px);
+	}
+	&:has(> [data-pane-tabs] [data-prism-preview="right"])::after {
+		left: calc(50% + 4px);
+	}
+	&:has(> [data-pane-tabs] [data-prism-preview="top"])::after {
+		bottom: calc(50% + 4px);
+	}
+	&:has(> [data-pane-tabs] [data-prism-preview="bottom"])::after {
+		top: calc(50% + 4px);
+	}
+}

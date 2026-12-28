@@ -1,9 +1,16 @@
 # Changelog
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-28 — Initial release
 
 - Add eight optional, tab-local landscape themes with three intensity levels, a glass preview and an adaptive icon tint.
 - Preview before activation and switch live without resetting controls or changing the native pane layout.
 - Follow light and dark modes, preserve sidebar layout and Tuning choices, and clear the theme on deactivation.
 - Add opt-in conversation Focus in wide Coding windows, with a composer button, remappable shortcut, unconsumed Escape and temporary visibility controls. Delegate to the native grid without saving a new layout or replacing navigation.
+- Add opt-in Islands for Coding: open a separate island, a tab or a local Duo to the right or below. Pair and separate existing neighbours independently, with a shared sharp/frosted landscape setting. Preserve native resizing and suspend during Focus or when display preferences require it.
+- Start with Sharp landscape off (frosted glass).
+- Repeat Duo splits inside a shared island, including stacked and side-by-side branches. Separate one pane with its tabs while keeping its connected neighbours together.
+- Preview new Mosaic tiles in unpaired islands. Select a side or use automatic placement, with keyboard controls and drag-to-dock from the view picker.
+- Fix Islands availability on WebKit when reduced transparency is unknown. Use solid backgrounds when explicitly requested and explain individual availability constraints.
+- Avoid a stale Layout registration error when Pi replaces Prism in place.
+- Keep the pending Admin card legible over landscapes and frosted surfaces without changing the native decision controls.
 - Provide English and French settings, documentation and isolated browser checks.

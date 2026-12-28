@@ -1,0 +1,91 @@
+.trigger,
+.menu button {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	border: 0;
+	border-radius: 0.55rem;
+	font: var(--semantic-typography-ui-primary);
+	color: var(--semantic-color-text-primary);
+	background: transparent;
+	cursor: pointer;
+	text-align: start;
+}
+.trigger {
+	color: var(--semantic-color-icon-secondary);
+	justify-content: center;
+	inline-size: 1.9rem;
+	block-size: 1.9rem;
+	padding: 0;
+	flex: none;
+}
+.trigger:hover,
+.trigger[aria-expanded="true"],
+.menu button:hover {
+	background: var(--semantic-color-background-fill-secondary-hover);
+	color: var(--semantic-color-text-primary);
+}
+.trigger:focus-visible,
+.menu button:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+.menu {
+	border-radius: 1rem;
+	width: min(22rem, 90vw);
+	max-height: min(65vh, var(--available-height, 65vh));
+	overflow: auto;
+	padding: 0.6rem;
+	overscroll-behavior: contain;
+}
+.menu button {
+	width: 100%;
+	padding: 0.55rem;
+	overflow-wrap: anywhere;
+}
+.menu svg {
+	flex: none;
+	width: 1.2rem;
+	height: 1.2rem;
+}
+.placements {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.3rem;
+	min-width: 0;
+	margin: 0.5rem 0;
+	border: none;
+	padding: 0.25rem;
+}
+.placements legend,
+.menu p {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	padding: 0.25rem;
+}
+.placements button {
+	font: var(--semantic-typography-ui-secondary);
+	background: var(--semantic-color-background-fill-secondary);
+}
+.placements button[aria-pressed="true"] {
+	box-shadow: inset 0 0 0 1.5px var(--semantic-color-focus-ring);
+	background: color-mix(in srgb, var(--semantic-color-focus-ring) 12%, transparent);
+}
+.list {
+	border-top: 1px solid var(--semantic-color-border-secondary);
+	padding-top: 0.4rem;
+}
+.placements button[data-prism-place="mosaic"] {
+	grid-column: 1 / -1;
+	justify-content: center;
+}
+.list[data-prism-views="mosaic"] button {
+	cursor: grab;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.menu[data-prism-dragging] {
+	opacity: 0;
+	pointer-events: none;
+	transition: none;
+}

@@ -158,3 +158,27 @@
 		}
 	}
 }
+
+/* Decision cards: a named conversation, a heading, a beneficiary paragraph
+   and adjacent actions. Do not bind to translated text or private attributes,
+   replace RequestCard, or change either button, hit area or focus order. */
+@media not ((forced-colors: active) or (prefers-contrast: more)) {
+	:where(body:has(.marker) main, main:has([data-prism-islands]))
+		section[aria-label]
+		div:has(> div > h3):has(> div > p:first-child):has(> div > div > button + button) {
+		--prism-attention: light-dark(#914000, #ffbf69);
+		background-color: var(--prism-canvas, var(--semantic-color-background-canvas));
+		border-color: var(--prism-attention);
+		box-shadow:
+			inset 4px 0 var(--prism-attention),
+			0 4px 18px #0002;
+		> div > p {
+			color: var(--semantic-color-text-primary);
+		}
+		> div:first-child > span,
+		> div:first-child > div > span {
+			color: var(--prism-attention);
+			font-weight: 600;
+		}
+	}
+}

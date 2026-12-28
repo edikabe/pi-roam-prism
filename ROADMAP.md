@@ -2,18 +2,18 @@
 
 ## Shipped
 
-No published releases.
+See [GitHub Releases](https://github.com/edikabe/pi-roam-prism/releases) for verified tags.
 
-## In progress — 0.1.0 (local first pass)
+## 0.1.0 — initial scope
 
 - [x] Independent Pi Roam plugin. Aurora is off by default and reversible without restoring stale preferences.
 - [x] Leave sidebar contents, layout, actions and Tuning choices intact, including when both plugins are active.
 - [x] First controls: three intensity levels, adaptive icon tint and a glass preview. No animation required.
 - [x] Check English and French, simulated desktop and tablet, with and without Tuning.
-- [ ] Confirm on a physical Mac and iPad before releasing.
-- [ ] Check live preview with Pulse, long transcripts and keyboard navigation before deciding on a release.
+- [x] Check Focus, Islands, nested Duos and Mosaic controls in isolated macOS WebKit sessions.
+- [x] Exercise keyboard navigation, long replies and draft continuity in isolated browser tests.
 
-## Parallel work (not released)
+## Implementation history
 
 ### Themes — independent of pane management
 
@@ -21,9 +21,9 @@ No published releases.
 - [x] Local build: add the eight landscapes to the plugin, with inactive previews, active switching, native light/dark surfaces, and no new dependency or stored setting.
 - [x] Check language switching, forced colors, gallery assets, Tuning geometry and draft continuity in isolated browser tests.
 - [x] Julien tested and approved the eight themes and their integration in his personal Pi Roam instance with Tuning. Additional landscapes are deferred by request.
-- [ ] Before release, confirm the remaining device and interaction checks above. Update both package descriptions together when preparing a version change; editing package.json requires the folder install to be rechecked.
+- [x] Align the package and plugin descriptions with the initial release scope. A folder install needs rechecking when the manifest changes.
 
-### Layout — Focus validated locally
+### Layout — Focus, Islands, nested Duos and Mosaic
 
 - [x] Validate the standalone hybrid workspace concept with Julien. Compare Coding with an unlisted app using real session panes in isolated instances; see the [study in French](docs/dispositions.md).
 - [x] Experiment with temporary full-width focus and two live pane contents in tiled, scrolling and floating positions.
@@ -33,8 +33,27 @@ No published releases.
 - [x] Add an independent Focus button, configurable command and temporary sidebar/tab bar controls. Defer Escape to Pi, including Stop. No change to saved layouts.
 - [x] Verify an existing and a newly loaded layout replacement, nested grids, ambiguous navigation, a long answer, session changes and leaving during a reply with a local simulated provider. Guard against attaching late to an already painted grid.
 - [x] Julien tested and approved Focus in his personal Pi Roam instance, including the button, keyboard shortcut, pane restoration and both visibility options.
-- [ ] Check VoiceOver and remaining physical devices; dynamic third-party replacements and complex embedded views remain unverified.
-- [ ] **Next:** prototype optional Islands, with explicit outer spacing and no changes inside the sidebar. Then explore Mosaic, free-floating panes, Ribbon and saved spaces in that order. Validate drag, docking, scratchpads, command routing, actual terminals and embedded views before expanding scope. Version targets are undecided.
+- [x] Compare three isolated workspace prototypes. Julien chose Archipelago first, optional Duo and a shared sharp/frosted landscape switch. Exclude Panorama.
+- [x] Local build: opt-in Islands on the native Coding grid. Verify Tuning, nested groups, native resizing, collapsed navigation, Focus suspension, accessibility fallbacks and live English/French labels.
+- [x] Reproduce the missing switch in macOS WKWebView with grouped Tuning. Separate unsupported media features from explicit preferences and verify Archipelago, Duo and the landscape toggle on WebKit.
+- [x] Handle a retired Layout contribution during an in-place Prism update. Check three consecutive script replacements with a live conversation, its draft and the Islands controls.
+- [x] Julien clarified the design: no global Duo mode. Add a per-group placement picker alongside the native +, local horizontal or vertical pairs, tab extraction and separate islands. Check two simultaneous pairs, tab and draft continuity, and macOS WebKit with Tuning.
+- [x] Isolate pending Admin decisions from the landscape. Verify the native request in a disposable session, both color schemes across eight themes, WebKit and review dismissal.
+- [x] Julien confirmed the Admin card now stands out and the current Islands layout suits him for now. No claim of exhaustive gesture or device testing.
+- [x] First Mosaic pass: preview a new view in half an unpaired island, choose the longer axis automatically or specify an edge, and drag from the picker across eligible islands. Keep native tab drags, existing Duos and sidebar controls. Check the keyboard path, cancellation and nested splits in isolation.
+- [x] Julien prioritized nested Duos before testing Mosaic. Repeat right/below from any member of an island. Recompute shared sides across T-junctions and flat splits, keep native resizing and allow individual detachment. Check in isolated Chromium and macOS WebKit with Tuning.
+- [x] Start with Sharp landscape off for frosted glass. Keep the existing switch and rendering modes.
+- [x] Julien approved the initial release and deferred physical iPad, VoiceOver and Pulse checks.
+
+## In progress — follow-up validation
+
+- [ ] Check physical iPad and touch interactions, VoiceOver, and Pulse shortcuts and reading reminders on Focus exit. Check small windows and real-world embedded views. Fix confirmed regressions as needed.
+
+## Planned — version targets to decide with Julien
+
+- [ ] Review Mosaic feedback before deciding on exchange gestures for existing panes.
+- [ ] Explore free-floating panes, docking and scratchpads. Validate command routing, actual terminals and embedded views.
+- [ ] Explore a scrolling Ribbon, then saved spaces.
 
 ## Unscheduled suggestions
 

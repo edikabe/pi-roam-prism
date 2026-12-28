@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { type PaneEdit, parsePaneTree, zoomedGroup, zoomPane } from "@earendil-works/pi-roam/v1/web/layout";
-import { allowsFocus, dismiss, nativeProvider, ownsGrid, presentation, registration } from "../src/focus/policy.ts";
+import { allowsFocus, dismiss, nativeProvider, presentation, registration, sessionGrid } from "../src/focus/policy.ts";
 import { project } from "../src/focus/projection.ts";
 import { createSettings } from "../src/focus/settings.ts";
 
@@ -37,14 +37,14 @@ test("Never delegate to another plugin or to a replacement", () => {
 	assert.ok(!nativeProvider({ plugin: "layout", value: { replaces: true } }));
 	assert.ok(!nativeProvider({ plugin: "other", value: {} }));
 });
-test("Only the complete, focused, top-level Coding grid can project", () => {
+test("Only the complete, focused, top-level Coding grid belongs to Prism", () => {
 	const views = [
 		{ pane: "a", kind: "transcript", shown: true },
 		{ pane: "b", kind: "thing", shown: false },
 	];
-	assert.ok(ownsGrid(false, true, "a", views.toReversed(), views));
+	assert.ok(sessionGrid(false, true, "a", views.toReversed(), views));
 	assert.ok(
-		!ownsGrid(
+		!sessionGrid(
 			false,
 			true,
 			"a",
@@ -53,7 +53,7 @@ test("Only the complete, focused, top-level Coding grid can project", () => {
 		),
 	);
 	assert.ok(
-		!ownsGrid(
+		!sessionGrid(
 			false,
 			true,
 			"a",
@@ -62,15 +62,15 @@ test("Only the complete, focused, top-level Coding grid can project", () => {
 		),
 	);
 	for (const panes of [[], [views[0]], [views[0], views[0]], [views[0], { pane: "c" }]])
-		assert.ok(!ownsGrid(false, true, "a", panes, views));
-	assert.ok(!ownsGrid(true, true, "a", views, views));
-	assert.ok(!ownsGrid(false, undefined, "a", views, views));
-	assert.ok(!ownsGrid(false, true, "b", views, views));
-	assert.ok(!ownsGrid(false, true, undefined, views, views));
-	assert.ok(!ownsGrid(false, true, "a", views, undefined));
-	assert.ok(!ownsGrid(false, true, "a", views, [views[0], views[0]]));
+		assert.ok(!sessionGrid(false, true, "a", panes, views));
+	assert.ok(!sessionGrid(true, true, "a", views, views));
+	assert.ok(!sessionGrid(false, undefined, "a", views, views));
+	assert.ok(!sessionGrid(false, true, "b", views, views));
+	assert.ok(!sessionGrid(false, true, undefined, views, views));
+	assert.ok(!sessionGrid(false, true, "a", views, undefined));
+	assert.ok(!sessionGrid(false, true, "a", views, [views[0], views[0]]));
 	assert.ok(
-		!ownsGrid(
+		!sessionGrid(
 			false,
 			true,
 			"a",

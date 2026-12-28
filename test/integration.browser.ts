@@ -29,6 +29,9 @@ test(
 			await b.wait(shown(toggle));
 			await b.click(toggle);
 			await b.wait(`!!document.querySelector('${marker}')`);
+			await b.click("[data-prism-island-enable]");
+
+			await b.click("[data-prism-clear]");
 			await b.click("[data-me-close]");
 			await rm(dest, { recursive: true });
 			await page.server.apply(ctx);
@@ -39,6 +42,8 @@ test(
 			await page.open(route);
 			await b.wait(shown(toggle));
 			await b.wait(clean);
+			await b.wait(shown("[data-prism-island-enable]"));
+			assert.equal(await b.evaluate(`!!document.querySelector('[data-prism-clear]')`), false);
 			assert.deepEqual(b.errors, []);
 			assert.deepEqual(page.server.errors, []);
 		} finally {
