@@ -1,39 +1,31 @@
 .panel {
+	container-type: inline-size;
 	display: grid;
-	gap: var(--semantic-dimension-space-gap-large);
+	gap: 0.8rem;
 	min-inline-size: 0;
 }
 .landscape {
-	position: relative;
-	isolation: isolate;
-	overflow: hidden;
 	border-radius: var(--semantic-dimension-radius-large);
-	background: #0b1536;
 	color: #fff;
-	padding: 1.2rem;
+	padding: 0.85rem;
 	display: flex;
 	align-items: end;
-	min-height: clamp(8rem, 22vh, 12rem);
+	min-height: clamp(4.5rem, 10vh, 7rem);
 }
-.landscape::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: center / cover url("./aurora.svg");
+.landscape[data-preview="soft"] {
+	box-shadow: inset 0 0 0 100vh #0b153648;
 }
-.landscape[data-preview="soft"]::before {
-	opacity: 0.68;
-}
-.landscape[data-preview="vivid"]::before {
-	filter: saturate(140%) brightness(1.2);
+.landscape[data-preview="vivid"] {
+	filter: saturate(130%);
 }
 .glass {
 	display: flex;
 	align-items: center;
-	gap: 1rem;
+	gap: 0.8rem;
 	font: var(--semantic-typography-ui-primary);
-	font-size: 1.25rem;
+	font-size: 1.1rem;
+	overflow-wrap: anywhere;
+	flex-wrap: wrap;
 	font-weight: 600;
 	letter-spacing: -0.03em;
 	padding: 0.6rem 0.9rem;
@@ -43,7 +35,7 @@
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
 	.glass {
-		background: #0c153669;
+		background: #091429be;
 		backdrop-filter: blur(var(--semantic-dimension-blur-backdrop));
 		-webkit-backdrop-filter: blur(var(--semantic-dimension-blur-backdrop));
 	}
@@ -56,17 +48,17 @@
 	inline-size: 0.72rem;
 	block-size: 0.72rem;
 	border-radius: 50%;
-	background: #79f7d8;
+	background: var(--prism-swatch);
 }
 .swatches i:nth-child(2) {
-	background: #81caff;
+	background: var(--prism-glow);
 }
 .swatches i:last-child {
-	background: #c2abff;
+	background: var(--prism-gleam);
 }
 .controls {
 	display: grid;
-	gap: var(--semantic-dimension-space-gap-large);
+	gap: 0.8rem;
 	min-width: 0;
 }
 .levels {

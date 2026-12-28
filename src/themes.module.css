@@ -1,0 +1,160 @@
+/* Each picture is local to the gallery, or inherited from one live marker. A preview never opts in the page. */
+:root:has(.marker[data-prism="aurora"]),
+.picture[data-scene="aurora"] {
+	--prism-image: url("./scenes/aurora.webp");
+	--prism-base: light-dark(#eff5ff, #0a1429);
+	--prism-panel: light-dark(#deebff, #19294b);
+	--prism-ink: light-dark(#08695f, #9ef9de);
+	--prism-swatch: #79f7d8;
+	--prism-glow: #81caff;
+	--prism-gleam: #c2abff;
+}
+:root:has(.marker[data-prism="espresso"]),
+.picture[data-scene="espresso"] {
+	--prism-image: url("./scenes/espresso.svg");
+	--prism-base: light-dark(#fff3e5, #20100e);
+	--prism-panel: light-dark(#fae3c9, #3e231d);
+	--prism-ink: light-dark(#994221, #ffa45d);
+	--prism-swatch: #ffa45d;
+	--prism-glow: #e98441;
+	--prism-gleam: #ffe6bf;
+}
+:root:has(.marker[data-prism="tokyo"]),
+.picture[data-scene="tokyo"] {
+	--prism-image: url("./scenes/tokyo.svg");
+	--prism-base: light-dark(#f8efff, #100c21);
+	--prism-panel: light-dark(#ecdfff, #29173f);
+	--prism-ink: light-dark(#77267d, #77ebff);
+	--prism-swatch: #77ebff;
+	--prism-glow: #f66ae3;
+	--prism-gleam: #ab79f4;
+}
+:root:has(.marker[data-prism="kyoto"]),
+.picture[data-scene="kyoto"] {
+	--prism-image: url("./scenes/kyoto.svg");
+	--prism-base: light-dark(#f5f7ea, #0c201a);
+	--prism-panel: light-dark(#e1edd6, #1d362c);
+	--prism-ink: light-dark(#386142, #c4e98d);
+	--prism-swatch: #c4e98d;
+	--prism-glow: #90bfa2;
+	--prism-gleam: #fff3c9;
+}
+:root:has(.marker[data-prism="palm"]),
+.picture[data-scene="palm"] {
+	--prism-image: url("./scenes/palm.svg");
+	--prism-base: light-dark(#fff2da, #251720);
+	--prism-panel: light-dark(#ffdfce, #3c2332);
+	--prism-ink: light-dark(#21634e, #ffbe98);
+	--prism-swatch: #ffce91;
+	--prism-glow: #ff95a6;
+	--prism-gleam: #76c9aa;
+}
+:root:has(.marker[data-prism="orbital"]),
+.picture[data-scene="orbital"] {
+	--prism-image: url("./scenes/orbital.svg");
+	--prism-base: light-dark(#eef5fb, #0a0f16);
+	--prism-panel: light-dark(#dde9f3, #202c3b);
+	--prism-ink: light-dark(#235378, #a3ddff);
+	--prism-swatch: #a3ddff;
+	--prism-glow: #7eaccb;
+	--prism-gleam: #decfff;
+}
+:root:has(.marker[data-prism="burgundy"]),
+.picture[data-scene="burgundy"] {
+	--prism-image: url("./scenes/burgundy.svg");
+	--prism-base: light-dark(#fff3f2, #190d16);
+	--prism-panel: light-dark(#f9e1e6, #411426);
+	--prism-ink: light-dark(#87324b, #f4ce97);
+	--prism-swatch: #f4ce97;
+	--prism-glow: #d45279;
+	--prism-gleam: #f0abc4;
+}
+:root:has(.marker[data-prism="riviera"]),
+.picture[data-scene="riviera"] {
+	--prism-image: url("./scenes/riviera.svg");
+	--prism-base: light-dark(#fff8ea, #091c2f);
+	--prism-panel: light-dark(#d5f3ee, #0b3145);
+	--prism-ink: light-dark(#00598a, #75e2ee);
+	--prism-swatch: #75e2ee;
+	--prism-glow: #ff954b;
+	--prism-gleam: #fff3ca;
+}
+.picture {
+	background: #111933 var(--prism-image) center / cover no-repeat;
+}
+
+/* Resolve the host colors on the parent. Never freeze a snapshot or write a Tuning setting. */
+@supports selector(:has(*)) and (color: light-dark(black, white)) and (color: color-mix(in srgb, black, white)) {
+	@media not ((forced-colors: active) or (prefers-contrast: more)) {
+		:root:has(.marker) {
+			--prism-canvas: var(--semantic-color-background-canvas);
+			--prism-surface: var(--semantic-color-background-surface);
+			--prism-icon: var(--semantic-color-icon-secondary);
+			--prism-fill: var(--semantic-color-background-fill-secondary);
+			--prism-hover: var(--semantic-color-background-fill-secondary-hover);
+			--prism-active: var(--semantic-color-background-fill-secondary-active);
+		}
+		body:has(.marker[data-light="soft"]) {
+			--prism-power: 5%;
+			--prism-depth: 46%;
+			--prism-veil: 88%;
+		}
+		body:has(.marker[data-light="balanced"]) {
+			--prism-power: 9%;
+			--prism-depth: 72%;
+			--prism-veil: 76%;
+		}
+		body:has(.marker[data-light="vivid"]) {
+			--prism-power: 13%;
+			--prism-depth: 90%;
+			--prism-veil: 65%;
+		}
+		body:has(.marker) {
+			--semantic-color-background-surface: color-mix(
+				in srgb,
+				var(--prism-panel) var(--prism-depth),
+				var(--prism-surface)
+			);
+			--semantic-color-background-canvas: color-mix(
+				in srgb,
+				var(--prism-base) var(--prism-depth),
+				var(--prism-canvas)
+			);
+			--semantic-color-background-fill-secondary: color-mix(
+				in srgb,
+				var(--prism-panel) var(--prism-depth),
+				var(--prism-fill)
+			);
+			--semantic-color-background-fill-secondary-hover: color-mix(
+				in srgb,
+				var(--prism-panel) 42%,
+				var(--prism-hover)
+			);
+			--semantic-color-background-fill-secondary-active: color-mix(
+				in srgb,
+				var(--prism-panel) 32%,
+				var(--prism-active)
+			);
+			--prism-halo: color-mix(in srgb, var(--prism-glow) var(--prism-power), transparent);
+			--prism-rim: color-mix(in srgb, var(--prism-gleam) var(--prism-power), transparent);
+			--prism-shade: color-mix(in srgb, var(--prism-base) var(--prism-veil), transparent);
+			--prism-center: color-mix(in srgb, var(--prism-base) calc(var(--prism-veil) + 10%), transparent);
+		}
+		body:has(.marker[data-icons]) {
+			--semantic-color-icon-secondary: color-mix(in srgb, var(--prism-icon) 65%, var(--prism-ink));
+		}
+		/* Leave the shell, nested tools, tabs, splitters and the rail model to their owners. */
+		:where(body:has(.marker) main:not(main main)) {
+			background-image:
+				radial-gradient(ellipse at center, var(--prism-center), var(--prism-shade) 85%), var(--prism-image);
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+		:where(body:has(.marker) aside[aria-label]:has(nav):not(aside aside)) {
+			background-image:
+				radial-gradient(ellipse 142% 63% at 0% 0%, var(--prism-rim), transparent 82%),
+				radial-gradient(ellipse 100% 58% at 26% 110%, var(--prism-halo), transparent 95%);
+		}
+	}
+}

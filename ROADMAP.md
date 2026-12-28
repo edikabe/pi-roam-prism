@@ -13,8 +13,18 @@ No published releases.
 - [ ] Confirm on a physical Mac and iPad before releasing.
 - [ ] Check live preview with Pulse, long transcripts and keyboard navigation before deciding on a release.
 
+## Parallel work (not released)
+
+### Themes — independent of pane management
+
+- [x] Prototype Aurora plus Espresso Sunset, Tokyo After Dark, Kyoto Garden, Palm Springs, Orbital, Burgundy Club and Riviera 76 in a separate interactive preview.
+- [x] Local build: add the eight landscapes to the plugin, with inactive previews, active switching, native light/dark surfaces, and no new dependency or stored setting.
+- [x] Check language switching, forced colors, gallery assets, Tuning geometry and draft continuity in isolated browser tests.
+- [x] Julien tested and approved the eight themes and their integration in his personal Pi Roam instance with Tuning. Additional landscapes are deferred by request.
+- [ ] Before release, confirm the remaining device and interaction checks above. Update both package descriptions together when preparing a version change; editing package.json requires the folder install to be rechecked.
+
 ## Unscheduled suggestions
 
-- Additional palettes after validating Aurora.
+- Further palettes: Interstellar, Zen and Liquid Glass.
 - Optional icon families where a public contract preserves every existing action and user choice.
 - Explore broader glass effects only if the host offers a suitable surface.

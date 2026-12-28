@@ -7,21 +7,29 @@ import {
 	useRegistry,
 } from "@earendil-works/pi-roam/v1/web";
 import { PreferenceSections } from "@earendil-works/pi-roam/v1/web/preferences";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { Gallery } from "./gallery.tsx";
 import { messages } from "./messages.ts";
 import styles from "./panel.module.css";
 import type { Store } from "./store.ts";
-import { levels, tuningVisible } from "./theme.ts";
+import { defaultTheme, levels, type Theme, tuningVisible } from "./theme.ts";
+import art from "./themes.module.css";
 
 export function Panel({ store }: { store: Store }) {
 	const { t } = useMessages(messages);
 	const state = useSyncExternalStore(store.subscribe, store.snapshot);
+	const [preview, setPreview] = useState<Theme>(defaultTheme);
+	const selected = state?.theme ?? preview;
 	const tuning = tuningVisible(useRegistry(PreferenceSections));
 	return (
 		<div className={styles.panel} data-prism-panel="">
-			<div className={styles.landscape} data-preview={state?.intensity ?? "balanced"}>
+			<div
+				className={`${styles.landscape} ${art.picture}`}
+				data-scene={selected}
+				data-preview={state?.intensity ?? "balanced"}
+			>
 				<div className={styles.glass}>
-					<span>{t("theme")}</span>
+					<span>{t(selected)}</span>
 					<span className={styles.swatches} aria-hidden="true">
 						<i />
 						<i />
@@ -34,12 +42,20 @@ export function Panel({ store }: { store: Store }) {
 					<SwitchRow
 						data={{ "data-prism-enable": "" }}
 						Icon={AutoAwesomeIcon}
-						label={t("enable")}
+						label={t("enable", t(selected))}
 						description={t("hint")}
 						checked={!!state}
-						onChange={(enabled) => store.dispatch({ type: "enable", enabled })}
+						onChange={(enabled) => {
+							store.dispatch({ type: "enable", enabled, theme: selected });
+							setPreview(defaultTheme);
+						}}
 					/>
 				</RowList>
+				<Gallery
+					selected={selected}
+					active={!!state}
+					select={(value) => (state ? store.dispatch({ type: "theme", value }) : setPreview(value))}
+				/>
 				{state && (
 					<>
 						<fieldset className={styles.levels}>

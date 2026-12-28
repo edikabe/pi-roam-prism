@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
-import styles from "./aurora.module.css";
 import type { Store } from "./store.ts";
+import styles from "./themes.module.css";
 
 // The marker owns every page effect. Removing it also exposes any newer Tuning choices.
 export function Marker({ store }: { store: Store }) {

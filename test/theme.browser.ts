@@ -35,7 +35,8 @@ for (const viewport of [DESKTOP, { width: 820, height: 1180, phone: true }])
 					await b.click('[data-prism-level="vivid"]');
 					await b.click("[data-prism-icons]");
 					assert.notEqual((await b.evaluate<string[]>(style))[3], active[3]);
-					await b.settled(toggle);
+					// All eight cards fit on desktop; smaller preference windows scroll to the last control.
+					await b.settled("[data-prism-icons]");
 					assert.equal(
 						await b.evaluate(
 							`document.querySelector('[data-prism-panel]').scrollWidth<=document.querySelector('[data-prism-panel]').clientWidth`,

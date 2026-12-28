@@ -6,6 +6,7 @@ import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
+import { themes } from "../src/theme.ts";
 import { pref, root, route, shot, shown, stage, toggle } from "./page.ts";
 
 const marker = '[data-prism="aurora"]';
@@ -90,6 +91,12 @@ test(
 			await b.click(toggle);
 			await b.click("[data-prism-icons]");
 			await b.click('[data-prism-level="vivid"]');
+			for (const theme of themes) {
+				await b.click(`[data-prism-theme="${theme}"]`);
+				await b.wait(`!!document.querySelector('[data-prism="${theme}"][data-light="vivid"][data-icons]')`);
+				assert.deepEqual(await b.evaluate(capture), before, theme);
+			}
+			await b.click('[data-prism-theme="aurora"]');
 			await b.settled(toggle);
 			assert.deepEqual(await b.evaluate(capture), before);
 			await shot(page, "tuning");
