@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from "react";
-import type { Store } from "./store.ts";
+import { useThemeStore } from "./store.ts";
 import styles from "./themes.module.css";
 
 // The marker owns every page effect. Removing it also exposes any newer Tuning choices.
-export function Marker({ store }: { store: Store }) {
+export function Marker() {
+	const store = useThemeStore();
 	const look = useSyncExternalStore(store.subscribe, store.snapshot);
 	return (
 		look && (

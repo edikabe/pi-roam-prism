@@ -14,8 +14,9 @@ import { messages } from "../messages.ts";
 import type { Theme } from "../theme.ts";
 import { useIslandEnvironment } from "./environment.ts";
 import styles from "./panel.module.css";
-import type { IslandStore } from "./settings.ts";
-export function IslandPanel({ store, theme }: { store: IslandStore; theme: Theme | undefined }) {
+import { useIslandsStore } from "./settings.ts";
+export function IslandPanel({ theme }: { theme: Theme | undefined }) {
+	const store = useIslandsStore();
 	const { t } = useMessages(messages),
 		state = useSyncExternalStore(store.subscribe, store.snapshot);
 	const { reason, opaque, nativeTabs } = useIslandEnvironment();

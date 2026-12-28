@@ -15,7 +15,7 @@ export const messages = prism.messages({
 	en: {
 		islands: "Layout · Islands",
 		islandEnable: "Enable islands",
-		islandHint: "In Coding sessions, until reload.",
+		islandHint: "Saved in this browser for Coding sessions.",
 		narrow: "Widen the window to use islands with desktop tabs.",
 		short: "Make the window taller to leave room for the sidebar and panels.",
 		forced: "Islands are paused while forced colors are active.",
@@ -55,7 +55,7 @@ export const messages = prism.messages({
 		layout: "Layout · Focus",
 		toggleFocus: "Prism: toggle conversation focus",
 		layoutHint:
-			"Use the arrows beside Send or the shortcut to toggle Focus. Escape exits unless Pi uses it, for example to stop a reply. Settings reset on reload.",
+			"Use the arrows beside Send or the shortcut to toggle Focus. Escape exits unless Pi uses it, for example to stop a reply. Settings are saved in this browser.",
 		keepRail: "Keep the sidebar visible",
 		minimal: "Hide the conversation tab bar",
 		minimalHint: "Only when the conversation is the only tab in its group. The account stays accessible.",
@@ -69,7 +69,7 @@ export const messages = prism.messages({
 		preview: "Pick a landscape to preview it before turning it on.",
 		live: "Choose another theme to switch instantly.",
 		enable: (name: string) => `Enable ${name}`,
-		hint: "Only in this tab, until you reload it or turn the theme off.",
+		hint: "Your theme is saved in this browser until you turn it off.",
 		intensity: "Light intensity",
 		soft: "Soft",
 		balanced: "Balanced",
@@ -84,7 +84,7 @@ export const messages = prism.messages({
 	fr: {
 		islands: "Disposition · Îlots",
 		islandEnable: "Activer les îlots",
-		islandHint: "Dans les sessions Coding, jusqu’au rechargement.",
+		islandHint: "Choix mémorisé dans ce navigateur pour les sessions Coding.",
 		narrow: "Élargissez la fenêtre pour utiliser les îlots avec les onglets de bureau.",
 		short: "Augmentez la hauteur de la fenêtre pour laisser assez de place à la barre latérale et aux panneaux.",
 		forced: "Les îlots sont suspendus pendant l’utilisation des couleurs forcées.",
@@ -124,7 +124,7 @@ export const messages = prism.messages({
 		layout: "Disposition · Focus",
 		toggleFocus: "Prism : basculer le focus sur la discussion",
 		layoutHint:
-			"Utilisez les flèches à côté d’Envoyer ou le raccourci. Échap quitte le mode Focus sauf si Pi l’utilise, par exemple pour arrêter une réponse. Réglages réinitialisés au rechargement.",
+			"Utilisez les flèches à côté d’Envoyer ou le raccourci. Échap quitte le mode Focus sauf si Pi l’utilise, par exemple pour arrêter une réponse. Réglages mémorisés dans ce navigateur.",
 		keepRail: "Garder la barre latérale visible",
 		minimal: "Masquer la barre d’onglets de la discussion",
 		minimalHint: "Uniquement si la discussion est seule dans son groupe. Le compte reste accessible.",
@@ -138,7 +138,7 @@ export const messages = prism.messages({
 		preview: "Sélectionnez un paysage pour l’aperçu avant activation.",
 		live: "Sélectionnez un autre thème pour changer immédiatement d’ambiance.",
 		enable: (name: string) => `Activer ${name}`,
-		hint: "Uniquement dans cet onglet, jusqu’au rechargement ou à la désactivation du thème.",
+		hint: "Votre thème est mémorisé dans ce navigateur jusqu’à sa désactivation.",
 		intensity: "Intensité lumineuse",
 		soft: "Douce",
 		balanced: "Équilibrée",

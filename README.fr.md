@@ -12,7 +12,7 @@ Utilisez la [version v0.1.0](https://github.com/edikabe/pi-roam-prism/releases/t
 
 1. Ouvrez **Vos préférences → Prism**. Aucun thème n’est actif par défaut. Sélectionnez une vignette pour voir son aperçu sans modifier la page.
 2. Utilisez **Activer** avec le nom du paysage choisi. La sélection des autres vignettes change ensuite le thème immédiatement, sans réinitialiser l’intensité ni les icônes.
-3. Désactivez le thème pour retirer ses effets et réinitialiser les réglages. L’aperçu revient à Aurora. Rien n’est enregistré : le thème ne concerne que cet onglet et un rechargement le désactive.
+3. Désactivez le thème pour retirer ses effets et réinitialiser les réglages. L’aperçu revient à Aurora. Dans la version locale, le paysage actif, l’intensité et la teinte des icônes sont mémorisés pour votre compte dans ce navigateur et restaurés au rechargement. Désactiver le thème efface ce choix.
 
 ## Isoler une discussion
 
@@ -20,7 +20,7 @@ Dans une fenêtre large de Coding, cliquez dans la discussion, puis utilisez les
 
 **Échap** quitte Focus si Pi ne l’utilise pas d’abord. Un menu peut intercepter la touche. Pendant une réponse, si le champ est vide, Pi peut l’utiliser pour arrêter l’agent. **Pour sortir sans interrompre une réponse, utilisez les flèches ou le raccourci.** Changer de session quitte Focus.
 
-Dans **Vos préférences → Prism → Disposition · Focus**, vous pouvez garder la barre latérale visible ou masquer la barre d’onglets native quand la discussion est seule dans son groupe. Ces deux options sont désactivées au départ et réinitialisées au rechargement, pas au changement de thème. Le compte reste accessible. Si un autre plugin gère la grille ou si Prism ne peut pas identifier la discussion active avec certitude, le bouton est absent et les thèmes restent disponibles. En cas de doute sur la structure de la navigation, celle-ci reste visible.
+Dans **Vos préférences → Prism → Disposition · Focus**, vous pouvez garder la barre latérale visible ou masquer la barre d’onglets native quand la discussion est seule dans son groupe. Les deux options sont mémorisées dans ce navigateur indépendamment du thème, mais pas le panneau agrandi. Le compte reste accessible. Si un autre plugin gère la grille ou si Prism ne peut pas identifier la discussion active avec certitude, le bouton est absent et les thèmes restent disponibles. En cas de doute sur la structure de la navigation, celle-ci reste visible.
 
 [Focus](docs/screenshots/focus-on-fr.png) · [Barre latérale visible, onglets masqués](docs/screenshots/focus-minimal-fr.png) · [Réglages](docs/screenshots/focus-settings-fr.png).
 
@@ -36,7 +36,7 @@ Activez **Vos préférences → Prism → Disposition · Îlots → Activer les 
 
 Vous pouvez aussi associer deux voisins libres qui partagent un bord entier dans la même rangée ou colonne. Le **+** de Pi conserve son menu natif, y compris la création si elle est disponible. Pi gère les glissements, redimensionnements, ouvertures et déplacements d’onglets. Ces changements restent en place à la désactivation des îlots. Prism ne garde les associations que tant que la grille reste affichée et les panneaux voisins compatibles. Focus suspend les îlots puis les rétablit à la sortie. Le zoom natif masque le bouton de composition.
 
-**Paysage net** est désactivé par défaut pour un effet de verre dépoli. Activez-le pour voir le paysage net derrière la discussion. Sans thème, les îlots reprennent les couleurs de Pi. Les réglages de Prism sont réinitialisés au rechargement.
+**Paysage net** est désactivé par défaut pour un effet de verre dépoli. Activez-le pour voir le paysage net derrière la discussion. Sans thème, les îlots reprennent les couleurs de Pi. Les deux options sont mémorisées dans ce navigateur. Désactiver les îlots conserve le choix de netteté.
 
 Les marges extérieures réduisent la hauteur disponible pour la navigation, mais conservent sa largeur et ses commandes. Les îlots nécessitent une grille et des onglets natifs, au moins 48rem de largeur et 36rem de hauteur de fenêtre. Les couleurs forcées et le contraste renforcé suspendent les îlots. Quand le navigateur signale une réduction de transparence, les îlots restent disponibles avec des fonds opaques et conservent le choix de netteté. Une préférence non reconnue ne bloque pas les commandes.
 

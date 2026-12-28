@@ -9,17 +9,16 @@ import {
 import { PreferenceSections } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useState, useSyncExternalStore } from "react";
 import { LayoutPanel } from "./focus/panel.tsx";
-import type { Settings } from "./focus/settings.ts";
 import { Gallery } from "./gallery.tsx";
 import { IslandPanel } from "./islands/panel.tsx";
-import type { IslandStore } from "./islands/settings.ts";
 import { messages } from "./messages.ts";
 import styles from "./panel.module.css";
-import type { Store } from "./store.ts";
+import { useThemeStore } from "./store.ts";
 import { defaultTheme, levels, type Theme, tuningVisible } from "./theme.ts";
 import art from "./themes.module.css";
 
-export function Panel({ store, settings, islands }: { store: Store; settings: Settings; islands: IslandStore }) {
+export function Panel() {
+	const store = useThemeStore();
 	const { t } = useMessages(messages);
 	const state = useSyncExternalStore(store.subscribe, store.snapshot);
 	const [preview, setPreview] = useState<Theme>(defaultTheme);
@@ -96,8 +95,8 @@ export function Panel({ store, settings, islands }: { store: Store; settings: Se
 			<p className={styles.note} data-prism-tuning={tuning ? "yes" : "no"}>
 				{t(tuning ? "tuning" : "safe")}
 			</p>
-			<LayoutPanel settings={settings} />
-			<IslandPanel store={islands} theme={state?.theme} />
+			<LayoutPanel />
+			<IslandPanel theme={state?.theme} />
 		</div>
 	);
 }

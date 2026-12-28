@@ -12,7 +12,7 @@ Use the [v0.1.0 release](https://github.com/edikabe/pi-roam-prism/releases/tag/v
 
 1. Open **Your preferences → Prism**. Themes start off. Pick a thumbnail to preview it without changing the page.
 2. Use **Enable** with the selected landscape’s name. Picking another thumbnail now switches themes immediately without resetting intensity or icon tint.
-3. Turn the theme off to remove its effects and reset the controls. The preview returns to Aurora. Nothing is saved: this tab alone is themed, and a reload turns the theme off.
+3. Turn the theme off to remove its effects and reset the controls. The preview returns to Aurora. In the local build, the active landscape, intensity and icon tint are saved for your account in this browser and restored on reload. Turning the theme off clears that choice.
 
 ## Focus on a conversation
 
@@ -20,7 +20,7 @@ In a wide Coding window, click in the conversation, then use the arrows next to 
 
 **Escape** exits when Pi hasn’t used it first. A menu can consume it, and an empty composer during a reply can use it to stop the agent. **Use the arrows or shortcut to leave a running reply alone.** Moving to another session ends Focus.
 
-Under **Your preferences → Prism → Layout · Focus**, keep the sidebar visible or hide the native tab bar when the conversation is the group’s only tab. Both options start off and reset on reload. Toggling a theme does not reset them. The account stays available. If another plugin owns the grid or Prism cannot identify the active conversation safely, the button is absent and themes remain available. Ambiguous sidebar landmarks stay visible.
+Under **Your preferences → Prism → Layout · Focus**, keep the sidebar visible or hide the native tab bar when the conversation is the group’s only tab. Both settings are saved in this browser independently of the theme. The focused pane is not saved. The account stays available. If another plugin owns the grid or Prism cannot identify the active conversation safely, the button is absent and themes remain available. Ambiguous sidebar landmarks stay visible.
 
 [Focus](docs/screenshots/focus-on-fr.png) · [Sidebar kept, tabs hidden](docs/screenshots/focus-minimal-fr.png) · [Settings](docs/screenshots/focus-settings-fr.png) (French test session).
 
@@ -36,7 +36,7 @@ With two panes, **Separate the two panes** restores the gap. With three or more,
 
 You can also pair two unpaired neighbours that share a full edge in the same split. Pi’s **+** still opens its native menu, including creation where available. Pi manages dragging, resizing, opening and moving tabs. Those changes survive turning off Islands. Prism only remembers pairings while the grid stays mounted and neighbours remain eligible. Focus pauses Islands and restores them on exit. The arrangement button is hidden during native zoom.
 
-**Sharp landscape** starts off for frosted glass. Turn it on to see the landscape sharply behind the conversation. Without a theme, islands use Pi’s colors. Prism preferences reset on reload.
+**Sharp landscape** starts off for frosted glass. Turn it on to see the landscape sharply behind the conversation. Without a theme, islands use Pi’s colors. Both switches are saved in this browser. Turning Islands off preserves the sharpness setting.
 
 The outer margins reduce the height available for navigation but keep the sidebar width and controls. Islands require the native layout and tabs, at least 48rem of window width and 36rem of height. Forced colors and increased contrast suspend them. When the browser reports reduced transparency, the islands stay available with solid backgrounds and remember the sharpness choice. An unrecognized preference does not block the controls.
 

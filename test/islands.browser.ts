@@ -269,3 +269,41 @@ for (const grouped of [false, true])
 			}
 		},
 	);
+
+test("Reload restores Islands and Focus options independently of the theme", { skip: BROWSER_SKIP }, async () => {
+	const page = await openPage(
+		{ plugins: [root, TEST_MODEL_PROVIDER], as: owner, viewport: { width: 1280, height: 832, phone: false } },
+		ctx,
+	);
+	const b = page.browser;
+	try {
+		await openConversation(page, "native");
+		await b.click("[data-account]");
+		await b.click('[data-me-section="prism"]');
+		const rail = "[data-prism-keep-rail]",
+			minimal = "[data-prism-minimal]";
+		const checked = async () =>
+			b.evaluate(
+				`Array.from(document.querySelectorAll('${enable},${clear},${rail},${minimal}'),e=>e.getAttribute('aria-checked'))`,
+			);
+		for (const q of [toggle, enable, clear, rail, minimal, toggle]) await b.click(q);
+		await b.reload();
+		await b.wait(shown(enable));
+		assert.deepEqual(await checked(), ["true", "true", "true", "true"]);
+		await b.click("[data-me-close]");
+		await b.wait(
+			`!!document.querySelector('[data-prism-islands]') && !!document.querySelector('[data-conversation][data-clear]')`,
+		);
+		await b.click("[data-account]");
+		await b.click('[data-me-section="prism"]');
+		for (const q of [enable, rail, minimal]) await b.click(q);
+		await b.reload();
+		await b.wait(shown(enable));
+		assert.deepEqual(await checked(), ["false", "false", "false"]);
+		await b.click(enable);
+		await b.wait(shown(`${clear}[aria-checked="true"]`));
+		assert.deepEqual(b.errors, []);
+	} finally {
+		await page.close(ctx);
+	}
+});

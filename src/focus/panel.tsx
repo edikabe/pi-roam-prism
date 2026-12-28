@@ -14,9 +14,10 @@ import { useSyncExternalStore } from "react";
 import { messages } from "../messages.ts";
 import { isDelegate } from "./grid.tsx";
 import styles from "./lens.module.css";
-import type { Settings } from "./settings.ts";
+import { useSettingsStore } from "./settings.ts";
 import { toggleFocus } from "./shortcut.ts";
-export function LayoutPanel({ settings }: { settings: Settings }) {
+export function LayoutPanel() {
+	const settings = useSettingsStore();
 	const { t } = useMessages(messages);
 	const state = useSyncExternalStore(settings.subscribe, settings.snapshot);
 	const keys = useCommandKeys(toggleFocus);

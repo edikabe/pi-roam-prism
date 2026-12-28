@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Remember the active theme, intensity, icon tint, Focus options and Islands switches per person in this browser across reloads.
+
 ## [0.1.0] - 2026-12-28 — Initial release
 
 - Add eight optional, tab-local landscape themes with three intensity levels, a glass preview and an adaptive icon tint.

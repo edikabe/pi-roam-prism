@@ -18,9 +18,9 @@ import { messages } from "../messages.ts";
 import { Lens } from "./grid.tsx";
 import styles from "./lens.module.css";
 import { allowsFocus, dismiss, nativeProvider, presentation } from "./policy.ts";
-import type { Settings } from "./settings.ts";
+import { useSettingsStore } from "./settings.ts";
 import { toggleFocus } from "./shortcut.ts";
-export function Focus(props: ComposerButtonProps & { settings: Settings }) {
+export function Focus(props: ComposerButtonProps) {
 	const tabs = useSessionTabs(),
 		hosted = useHostedView(),
 		narrow = useNarrowViewport(),
@@ -40,15 +40,13 @@ export function Focus(props: ComposerButtonProps & { settings: Settings }) {
 		})
 	)
 		return null;
-	return <Button settings={props.settings} lens={lens} key={where.session} area={tabs.area} focus={props.focus} />;
+	return <Button lens={lens} key={where.session} area={tabs.area} focus={props.focus} />;
 }
 function Button({
 	area,
-	settings,
 	focus,
 	lens,
 }: {
-	settings: Settings;
 	lens: NonNullable<ContextType<typeof Lens>>;
 	area: { readonly current: HTMLElement | null };
 	focus: () => void;
@@ -91,6 +89,7 @@ function Button({
 	}
 	useCommand(toggleFocus, () => toggle(false));
 	const keys = useCommandKeys(toggleFocus);
+	const settings = useSettingsStore();
 	const { keepRail, minimal } = useSyncExternalStore(settings.subscribe, settings.snapshot);
 	const band = useRegistry(Components)?.get(PaneTabBar.name);
 	const { hideRail, hideBand } = presentation(active, keepRail, minimal, lens.single, nativeProvider(band));

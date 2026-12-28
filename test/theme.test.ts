@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createStore } from "../src/store.ts";
-import { type Action, change, levels, tuningVisible } from "../src/theme.ts";
+import { type Action, change, levels, type State, tuningVisible } from "../src/theme.ts";
+import { memorySlot } from "./memory-slot.ts";
 
 const on = { type: "enable", enabled: true } as const;
 const off = { type: "enable", enabled: false } as const;
@@ -32,8 +33,8 @@ test("every intensity and icon value is idempotent and ignored when inactive", (
 	assert.equal(change(initial, { type: "intensity", value: "extreme" }), initial);
 });
 test("100 activation cycles do not accumulate listeners or leak into a different page", () => {
-	const a = createStore(),
-		b = createStore();
+	const a = createStore(memorySlot<State>(null)),
+		b = createStore(memorySlot<State>(null));
 	let updates = 0;
 	assert.equal(a.snapshot(), null);
 	for (let i = 1; i <= 100; i++) {
@@ -58,4 +59,30 @@ test("only the exact public Tuning section identifies the optional integration",
 	assert.equal(tuningVisible([]), false);
 	assert.equal(tuningVisible([{ name: "tuning-preview" }]), false);
 	assert.equal(tuningVisible([{ name: "prism" }, { name: "tuning" }]), true);
+});
+
+test("reload restores the active look, never an inactive preview or a disabled theme", () => {
+	const slot = memorySlot<State>(null);
+	const store = createStore(slot);
+	store.dispatch({ type: "theme", value: "tokyo" });
+	assert.equal(slot.saved(), null);
+	store.dispatch(on);
+	store.dispatch({ type: "theme", value: "kyoto" });
+	store.dispatch({ type: "icons", value: true });
+	store.dispatch({ type: "intensity", value: "soft" });
+	const restored = memorySlot(slot.saved(), true, null);
+	const next = createStore(restored);
+	assert.deepEqual(next.snapshot(), { theme: "kyoto", icons: true, intensity: "soft" });
+	next.dispatch(off);
+	assert.equal(restored.saved(), null);
+});
+
+test("refused storage still allows theme changes on the page", () => {
+	const slot = memorySlot<State>(null, false);
+	const store = createStore(slot);
+	store.dispatch(on);
+	assert.deepEqual(store.snapshot(), initial);
+	assert.equal(slot.saved(), null);
+	store.dispatch(off);
+	assert.equal(store.snapshot(), null);
 });

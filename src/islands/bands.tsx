@@ -8,11 +8,12 @@ import { useIslandEnvironment } from "./environment.ts";
 import styles from "./islands.module.css";
 import { IslandMenu } from "./menu.tsx";
 import { showIslands } from "./policy.ts";
-import type { IslandStore } from "./settings.ts";
+import { useIslandsStore } from "./settings.ts";
 import { useComposition } from "./use-composition.ts";
 
 // Use the public groupEnd slot to tag only our bands. Never wrap, move or recreate a pane's content.
-export function useIslands(store: IslandStore, props: PaneLayoutProps, chat: PaneId | undefined, focus: boolean) {
+export function useIslands(props: PaneLayoutProps, chat: PaneId | undefined, focus: boolean) {
+	const store = useIslandsStore();
 	const settings = useSyncExternalStore(store.subscribe, store.snapshot);
 	const page = usePageView(),
 		hosted = useHostedView();

@@ -47,6 +47,10 @@
 
 ## In progress — follow-up validation
 
+- [x] Local build: restore the active landscape, intensity and icon tint per person in this browser on reload. Turning the theme off clears the saved look.
+- [x] Julien confirmed theme persistence. Save both Focus switches and both Islands switches independently of the theme.
+- [x] Julien verified that all four layout settings survive a reload.
+
 - [ ] Check physical iPad and touch interactions, VoiceOver, and Pulse shortcuts and reading reminders on Focus exit. Check small windows and real-world embedded views. Fix confirmed regressions as needed.
 
 ## Planned — version targets to decide with Julien

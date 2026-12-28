@@ -2,19 +2,21 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { sessionGrid } from "../src/focus/policy.ts";
 import { showIslands } from "../src/islands/policy.ts";
-import { createIslands, defaults } from "../src/islands/settings.ts";
+import { defaults } from "../src/islands/settings.ts";
+import { optionStore } from "../src/options.ts";
+import { memorySlot } from "./memory-slot.ts";
 
 const ready = { session: true, coding: true, hosted: false, nativeTabs: true, room: true, focus: false };
 test("Islands start off. The first activation chooses Archipelago and frosted glass", () => {
-	const a = createIslands();
+	const a = optionStore(memorySlot(defaults));
 	assert.equal(showIslands(a.snapshot(), ready), false);
 	a.set("enabled", true);
 	assert.equal(showIslands(a.snapshot(), ready), true);
 	assert.equal(a.snapshot().clear, false);
-	assert.deepEqual(createIslands().snapshot(), { enabled: false, clear: false });
+	assert.deepEqual(optionStore(memorySlot(defaults)).snapshot(), { enabled: false, clear: false });
 });
 test("Disabling and suspending islands preserve the landscape choice", () => {
-	const store = createIslands();
+	const store = optionStore(memorySlot(defaults));
 	let changes = 0;
 	const remove = store.subscribe(() => changes++);
 	store.set("enabled", true);

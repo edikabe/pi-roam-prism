@@ -13,7 +13,7 @@ const marker = '[data-prism="aurora"]';
 const clean = `!document.querySelector('${marker}') && !getComputedStyle(document.body).getPropertyValue('--prism-power')`;
 
 test(
-	"removing the web facet while active drops its effects and reinstalling starts off",
+	"removing the web facet while active drops its effects and reinstalling restores the theme and island settings",
 	{ skip: BROWSER_SKIP },
 	async () => {
 		const page = await openPage(
@@ -41,9 +41,9 @@ test(
 			await page.server.apply(ctx);
 			await page.open(route);
 			await b.wait(shown(toggle));
-			await b.wait(clean);
+			await b.wait(`!!document.querySelector('${marker}')`);
 			await b.wait(shown("[data-prism-island-enable]"));
-			assert.equal(await b.evaluate(`!!document.querySelector('[data-prism-clear]')`), false);
+			await b.wait(shown('[data-prism-clear][aria-checked="true"]'));
 			assert.deepEqual(b.errors, []);
 			assert.deepEqual(page.server.errors, []);
 		} finally {

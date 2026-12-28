@@ -3,7 +3,9 @@ import { test } from "node:test";
 import { type PaneEdit, parsePaneTree, zoomedGroup, zoomPane } from "@earendil-works/pi-roam/v1/web/layout";
 import { allowsFocus, dismiss, nativeProvider, presentation, registration, sessionGrid } from "../src/focus/policy.ts";
 import { project } from "../src/focus/projection.ts";
-import { createSettings } from "../src/focus/settings.ts";
+import { defaults } from "../src/focus/settings.ts";
+import { optionStore } from "../src/options.ts";
+import { memorySlot } from "./memory-slot.ts";
 
 const eligible = { coding: true, narrow: false, hosted: false, supported: true, conversation: true, selected: true };
 test("Focus only applies to the selected desktop conversation in Coding", () => {
@@ -79,8 +81,8 @@ test("Only the complete, focused, top-level Coding grid belongs to Prism", () =>
 		),
 	);
 });
-test("Temporary layout settings are independent, idempotent and start over on reload", () => {
-	const a = createSettings();
+test("Focus options are independent, idempotent and initially disabled for a new user", () => {
+	const a = optionStore(memorySlot(defaults));
 	let calls = 0;
 	const remove = a.subscribe(() => calls++);
 	const initial = a.snapshot();
@@ -93,7 +95,7 @@ test("Temporary layout settings are independent, idempotent and start over on re
 	a.set("minimal", true);
 	assert.equal(calls, 1);
 	assert.deepEqual(a.snapshot(), { keepRail: true, minimal: true });
-	assert.deepEqual(createSettings().snapshot(), initial);
+	assert.deepEqual(optionStore(memorySlot(defaults)).snapshot(), initial);
 });
 test("Hiding is opt-in. Never hide a shared tab bar or another provider’s bar", () => {
 	for (const active of [false, true])
