@@ -1,0 +1,8 @@
+{
+	"name": "edikabe.prism",
+	"version": "0.1.0",
+	"title": "Prism",
+	"description": "Apply a reversible Aurora theme to Pi Roam without rearranging the sidebar.",
+	"icon": "auto_awesome",
+	"requires": ["pi.preferences", "pi.chrome"]
+}

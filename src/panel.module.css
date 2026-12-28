@@ -1,0 +1,144 @@
+.panel {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-large);
+	min-inline-size: 0;
+}
+.landscape {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-radius: var(--semantic-dimension-radius-large);
+	background: #0b1536;
+	color: #fff;
+	padding: 1.2rem;
+	display: flex;
+	align-items: end;
+	min-height: clamp(8rem, 22vh, 12rem);
+}
+.landscape::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: center / cover url("./aurora.svg");
+}
+.landscape[data-preview="soft"]::before {
+	opacity: 0.68;
+}
+.landscape[data-preview="vivid"]::before {
+	filter: saturate(140%) brightness(1.2);
+}
+.glass {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	font: var(--semantic-typography-ui-primary);
+	font-size: 1.25rem;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	padding: 0.6rem 0.9rem;
+	border-radius: var(--semantic-dimension-radius-large);
+	border: 1px solid #ffffff47;
+	background: #101839c9;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+	.glass {
+		background: #0c153669;
+		backdrop-filter: blur(var(--semantic-dimension-blur-backdrop));
+		-webkit-backdrop-filter: blur(var(--semantic-dimension-blur-backdrop));
+	}
+}
+.swatches {
+	display: flex;
+	gap: 0.22rem;
+}
+.swatches i {
+	inline-size: 0.72rem;
+	block-size: 0.72rem;
+	border-radius: 50%;
+	background: #79f7d8;
+}
+.swatches i:nth-child(2) {
+	background: #81caff;
+}
+.swatches i:last-child {
+	background: #c2abff;
+}
+.controls {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-large);
+	min-width: 0;
+}
+.levels {
+	padding: 0;
+	border: none;
+	min-inline-size: 0;
+	margin: 0;
+}
+.levels legend {
+	font: var(--semantic-typography-ui-primary);
+	margin-block-end: 0.55rem;
+}
+.levels div {
+	display: grid;
+	gap: 0.4rem;
+	grid-template-columns: repeat(auto-fit, minmax(min(6.6rem, 100%), 1fr));
+}
+.levels button {
+	font: var(--semantic-typography-ui-primary);
+	min-block-size: 2.75rem;
+	background: transparent;
+	color: var(--semantic-color-text-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	border: 1px solid var(--semantic-color-border-primary);
+	cursor: pointer;
+	padding: 0.4rem;
+	overflow-wrap: anywhere;
+}
+.levels button:hover {
+	background: var(--semantic-color-background-fill-secondary-hover);
+}
+.levels button[aria-pressed="true"] {
+	border-color: var(--semantic-color-focus-ring);
+	box-shadow: inset 0 0 0 1px var(--semantic-color-focus-ring);
+	background: var(--semantic-color-background-fill-secondary);
+}
+.levels button:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+.note,
+.contrast,
+.unsupported {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	margin: 0;
+}
+.contrast,
+.unsupported {
+	display: none;
+}
+@supports not (selector(:has(*)) and (color: light-dark(black, white)) and (color: color-mix(in srgb, black, white))) {
+	.controls {
+		display: none;
+	}
+	.unsupported {
+		display: block;
+	}
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+	.contrast {
+		display: block;
+	}
+	.levels button[aria-pressed="true"] {
+		text-decoration: underline;
+	}
+}
+/* biome-ignore lint/correctness/noUnknownMediaFeatureName: Media Queries Level 5, reduce transparency on supported devices. */
+@media (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+	.glass {
+		background: #0c1536;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}

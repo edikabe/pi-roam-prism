@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
+import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import {
+	BROWSER_SKIP,
+	DESKTOP,
+	ids,
+	openPage,
+	owner,
+	TEST_MODEL_PROVIDER,
+	testModelProvider,
+} from "@earendil-works/pi-roam/v1/testing";
+import { pref, root, shot, shown, toggle } from "./page.ts";
+
+test("Native session · Aurora coexists with the transcript and a draft", { skip: BROWSER_SKIP }, async () => {
+	const page = await openPage({ plugins: [root, TEST_MODEL_PROVIDER], as: owner, viewport: DESKTOP }, ctx);
+	const b = page.browser;
+	try {
+		const workspace = await page.server.host.root(async (host) => (await host.get(Things, {})).pi({}, host), ctx);
+		const provider = await testModelProvider(
+			page.server,
+			{
+				workspace,
+				by: page.as,
+				script: [
+					"**Cap sur les îles Lofoten.** Je te propose trois étapes :\n\n1. Reine pour les cabanes de pêcheurs.\n2. Haukland pour la plage au coucher du soleil.\n3. Unstad pour observer les aurores boréales.",
+				],
+			},
+			ctx,
+		);
+		const model = { provider, model: ids.model("faux-1"), thinking: "off" } as const;
+		const session = await page.server.host.root(
+			async (host) =>
+				(
+					await makeWorkspace(
+						await host.get(Things, {}),
+						SessionWorkspace,
+						{
+							workspace,
+							name: "🏔️ Escapade en Norvège",
+							by: { kind: "person", person: page.as.person },
+							input: { model },
+						},
+						host,
+					)
+				).workspace,
+			ctx,
+		);
+		await pref(page, "language", "fr");
+		await pref(page, "theme", "dark");
+		await page.open(`/at/w/${session}?app=pi.coding.app&modal=pi.chrome.me/prism`);
+		await b.wait(shown(toggle));
+		await b.click(toggle);
+		await b.click("[data-prism-icons]");
+		await b.click("[data-me-close]");
+		await b.wait(shown("[data-message]"));
+		await b.type("[data-message]", "Que voir aux Lofoten en trois jours ?");
+		await b.enter();
+		await b.wait(shown("[data-transcript-markdown] li"));
+		await b.wait(shown(`[data-coding-row="${session}"][aria-current="page"]`));
+		await b.type("[data-message]", "Et pour les randonnées ?");
+		await b.settled("[data-transcript-markdown]");
+		assert.match(
+			await b.evaluate<string>(
+				`document.querySelector('[data-message]').value ?? document.querySelector('[data-message]').textContent`,
+			),
+			/randonnées/,
+		);
+		assert.equal(await b.evaluate(`document.querySelectorAll('[data-prism]').length`), 1);
+		await b.wait(`document.querySelector('[data-transcript-markdown]').textContent.includes('Unstad')`);
+		await b.wait(shown("[data-transcript-answer-foot]"));
+		await shot(page, "conversation");
+		assert.deepEqual(b.errors, []);
+		assert.deepEqual(page.server.errors, []);
+	} finally {
+		await page.close(ctx);
+	}
+});

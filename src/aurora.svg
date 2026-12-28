@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 208" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0.25" y2="1"><stop stop-color="#080f32"/><stop offset=".52" stop-color="#1a3070"/><stop offset="1" stop-color="#7066bb"/></linearGradient>
+  <linearGradient id="belt" x2="1" y2="0"><stop stop-color="#907aff"/><stop offset=".34" stop-color="#b15de2"/><stop offset=".6" stop-color="#47a7fb"/><stop offset=".81" stop-color="#32ffd1"/><stop offset="1" stop-color="#35adf1"/></linearGradient>
+  <linearGradient id="veil" x2="0" y2="1"><stop stop-color="#59ffd5" stop-opacity="0"/><stop offset=".65" stop-color="#59ffdf" stop-opacity=".2"/><stop offset="1" stop-color="#70ffd9" stop-opacity=".85"/></linearGradient>
+  <filter id="haze" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="17"/></filter>
+  <filter id="silk" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
+  <pattern id="stars" width="173" height="89" patternUnits="userSpaceOnUse"><path d="M22 15h1m28 19h1m12-21h.5m48 28h1m-15 33h1m-62-6h.6m113-9h1m-8-35h.5" stroke="#fff" stroke-linecap="round" stroke-opacity=".65"/></pattern>
+  <path id="wave" d="M-36 46C41 3 143 39 221 66S372 147 457 82 524 20 616 39 731 121 822 0"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h760v208H0z"/>
+ <path fill="url(#stars)" d="M0 0h760v172H0z"/>
+ <g fill="none" stroke="url(#belt)"><use href="#wave" stroke-width="54" filter="url(#haze)" opacity=".8"/><use href="#wave" stroke-width="6" filter="url(#silk)"/><use href="#wave" transform="translate(-25 18)" stroke-width="3" opacity=".6" filter="url(#silk)"/></g>
+ <path d="M228 70Q382 151 465 85T635 45L695-10Q455 10 409 67T228 70" opacity=".55" fill="url(#veil)" filter="url(#haze)"/>
+ <path d="M0 161l71-33 42 21 27-9 88 34 71-25 45 13 77-39 42 16 22-12 21 4 57-28 64 41 74-23 59 9v78H0Z" fill="#263973"/>
+ <path d="M0 138l67 22 40-6 97 24 48-5 65 17 102-30 52-5 89 17 80-42 26 6 54-35 40 14v93H0Z" fill="#13204b"/>
+ <path d="M0 168l118 17 64-7 199 21 94-17 64 5 88-22 8 3 125-24v64H0Z" fill="#080f2b"/>
+</svg>
