@@ -1,0 +1,87 @@
+# Prism Layout — faisabilité sur Pi Roam 1.12.0
+
+**La différence décisive est l’unité déplaçable.** Dans Coding, un remplacement de `PaneLayout` reçoit les contenus des panneaux, mais s’applique à toute la page. Dans une application Prism, `SessionFrame` donne une session complète : Prism peut déplacer le cadre, pas extraire ses onglets. Aucune des deux API ne fournit à la fois un gestionnaire local à la session, la vraie barre latérale et une garantie de montage continu.
+
+Lecture statique. Chemins relatifs au paquet local `node_modules/@earendil-works/pi-roam/`, sauf mention contraire. Les fichiers d’implémentation expliquent le comportement observé dans le code ; seuls les contrats publics sont à importer (`package.json:2–3,30–39,67–76` ; `docs/plugins.md:176–192`).
+
+## Ce que sait représenter la grille native
+
+| Mode du prototype | Possibilités et limites |
+| --- | --- |
+| Focus conversation | Sélectionner la conversation puis zoomer son **groupe** (`pi.layout.zoom`, `Mod+;` puis `Z`). Les autres groupes restent montés. Les onglets du groupe restent accessibles ; changer de groupe annule le zoom. Ce n’est ni un verrou sur la conversation ni un masquage de la barre latérale. |
+| Mosaïque | Native : arbre de divisions en rangées ou colonnes, tailles proportionnelles, groupes d’onglets avec un actif et au plus un aperçu remplaçable. |
+| Ruban type Niri | Une rangée répartit la largeur disponible. Pour des colonnes débordantes, Prism doit gérer largeurs, défilement et recentrage sur le panneau actif. |
+| Flottants et scratchpads | Pas de position libre, de profondeur ni d’état « rangé » dans l’arbre. Géométrie, ordre de superposition et rappel relèvent de Prism. Ranger ne doit pas fermer ; conserver un aperçu avant de le ranger, sinon une nouvelle ouverture peut le remplacer. |
+
+Sources : `plugins/layout/tree.ts:1–20,32–75,128–147` ; `docs/target-api.md:9224–9231,9325–9332,10258–10273`. Le zoom fait partie de l’arbre **persisté**, pas d’un effet temporaire de Prism.
+
+## Option A — étendre Coding
+
+- **Sans remplacer la grille.** Dans la zone de session, `useSessionTabs()` distingue la conversation par `kind: "transcript"` et permet d’afficher, conserver, ouvrir et fermer des onglets. Ni contenus, ni arbre, ni commande de disposition dans ce modèle. `useSessionSide()` donne une clé pour la durée de vie de la zone et une ouverture, pas un identifiant durable de session. `PaneTabBar` et `PaneTab` ne contrôlent que les onglets ; conserver `band`, `mark` et les actions pour les gestes natifs. (`plugins/coding/session-tabs.ts:17–31,53–83` ; `plugins/transcript/contract.web.ts:966–998` ; `plugins/layout/contract.web.ts:145–214`.)
+- **En remplaçant `PaneLayout`.** La grille reçoit `tree`, `panes` avec `content` React, `focused`, les rappels et éventuellement `groupEnd` (le « + »). Renvoyer les modifications par identifiant : `activate`, `keep`, `move`, `split`, `resize`, `zoom`. L’hôte applique chaque modification à son arbre courant, y compris les panneaux temporairement indisponibles. Fermeture et focus sont séparés ; dans Coding, un choix d’onglet ajoute une étape d’historique, une pression dans le contenu remplace l’adresse. (`plugins/layout/contract.web.ts:62–76,97–142` ; `docs/target-api.md:9295–9323` ; `plugins/coding/area-moves.ts:199–225`.)
+- **Portée et conflits.** `componentOf(…, { replaces: true })` agit partout où le jeton est utilisé, grilles imbriquées comprises. Premier remplacement dans l’ordre des plugins gagnant, second signalé. Pas de `BuiltIn`, d’hôte ni de session dans `PaneLayoutProps`. Rappeler le jeton depuis son remplaçant désigne ce même remplaçant. Capturer l’implémentation initiale via `useComponent` **avant** une contribution dynamique et déléguer hors cible est envisageable, mais ce n’est pas une chaîne de décorateurs garantie. S’abstenir si un remplacement existe ou si la cible est ambiguë : les descendants héritent aussi du contexte de session. (`src/web/components.ts:1–21` ; `src/api/v1/web/component-tokens.ts:13–26,62–82` ; `src/api/v1/index.ts:892–906` ; `plugins/coding/session-area.tsx:146–191`.)
+- **Deux chemins de rendu.** Dès 48 rem de largeur de fenêtre, Coding utilise `PaneLayout` ; en dessous, `SessionStrip` et non la grille générique. `SessionStripView` ne remplace que la bande. Un rendu personnalisé sur ordinateur doit assurer à son tour les gestes, le focus, les commandes par panneau et la cohabitation avec la barre de titre. (`plugins/coding/session-strip.tsx:13–50` ; `plugins/layout/pane-layout.tsx:1–34` ; `plugins/layout/pane-splits.tsx:10–30,175–225` ; `docs/target-api.md:9198–9204,10258–10262`.)
+
+## Option B — application Prism et `SessionFrame`
+
+`appView` peut être ouvert explicitement sur la session, avec `listed: false` et un lien de retour vers Coding. `SessionFrame` prend uniquement `{ session }`. Il inclut la conversation, le champ de saisie si autorisé, les sous-agents, les vues latérales et un en-tête propre. Son focus interne ne crée pas d’étape dans l’adresse. Les commandes d’épinglage et le bouton de réglages de session ne sont pas fournis. Remplacer ce jeton ne modifie pas l’écran de Coding : celui-ci appelle directement `RoutedSessionFrame`. (`docs/apps.md:18–44,112–121,658–660,682–689` ; `plugins/coding/contract.web.ts:226–234` ; `plugins/coding/coding-app.tsx:290–291` ; `plugins/coding/session-frame.tsx:251–253,279–327`.)
+
+Une grille Prism peut juxtaposer des cadres et des vues qu’elle héberge elle-même ; elle n’absorbe pas la grille interne, et un glisser-déposer natif ne traverse pas cette frontière. Ouvrir séparément des vues via `HostedView` ou `SessionParts` crée des instances distinctes dont Prism gère les routes et le cycle de vie. La vue simple `pi.transcript.session` fournit la conversation sans les vues latérales ni l’ouverture des sous-agents. (`docs/target-api.md:9198–9203` ; `docs/apps.md:101–115` ; `plugins/transcript/contract.web.ts:742–785,947–954` ; `plugins/transcript/session-view.tsx:1–6`.)
+
+### Barre latérale réelle et Tuning
+
+Coding construit le modèle, les contextes, la barre et son pied **autour** de la zone principale. Les jetons publics demandent ces modèles ; aucun ne fournit une barre autonome. Rester dans Coding préserve cette intégration sans remplacer `RailView`, ses lignes ni son pied. Une application Prism ne l’obtient pas avec `SessionFrame`. (`plugins/coding/coding-app.tsx:116–155` ; `plugins/coding/contract.web.ts:24–46,194–204` ; `docs/ui-extension-points.md:80–92`.)
+
+**Cas local, hors contrat Pi** — chemins relatifs à `pi-roam-plugins/tuning/` : Tuning 0.9.0 peut remplacer `RailView` pour le regroupement et, sur option, afficher Coding par portail dans d’autres applications. Cette seconde voie dépend du propriétaire, de la largeur, du chrome et de repères du DOM. Ne pas la reproduire ni en faire un prérequis de Prism. (`package.json:2–3` ; `src/organization/register.tsx:65–81` ; `src/web.tsx:74–77,119–132` ; `src/sidebar.tsx:20–78`.)
+
+## Persistance et continuité des contenus
+
+- **Même session, même grille.** Coding et le cadre intégré utilisent le même emplacement `pi.coding.area` par personne, navigateur et session. Même l’ouverture du cadre peut réécrire l’état selon son focus initial. Ne pas restaurer une ancienne copie en quittant Prism. Pour les données propres à Prism, utiliser un `pageSlot` distinct par session, JSON versionné et validé, `parsePaneTree` pour un éventuel arbre propre. Attendre `ready` avant toute écriture automatique ; stockage local soumis à éviction, pas de synchronisation en direct entre onglets. (`plugins/coding/session-frame.tsx:93–109,140–153` ; `plugins/coding/area-moves.ts:102–109,142–150` ; `docs/target-api.md:9345–9354` ; `src/api/v1/web/page-slot.ts:50–76,103–121`.)
+- **Monté ne veut pas dire visible.** Sur ordinateur, la grille conserve par portail les contenus actifs et les inactifs avec `keepMounted`, pas leurs en-têtes inactifs. La conversation n’a pas ce drapeau sur ordinateur ; sur téléphone, elle reste montée. Un rendu Prism doit signaler la visibilité avec `PaneShown` : `ViewContent` s’en sert pour marquer une vue comme vue. Masquer un cadre entier ne suffit pas à propager cet état : sa grille interne fournit sa propre valeur. (`plugins/layout/pane-splits.tsx:175–225,391–425` ; `plugins/layout/contract.web.ts:70–76` ; `plugins/coding/session-area.tsx:103–119,309–313` ; `plugins/coding/session-strip.tsx:23–47`.)
+- **Limite de garantie.** Pour un scratchpad, viser une seule instance et un conteneur stable, déplacé visuellement sans changer de parent. Un déplacement du nœud peut recharger une iframe malgré `keepMounted`. Changer de moteur de rendu ne garantit pas la conservation de l’instance ; appliquer un plugin remonte toute l’interface. Le texte du brouillon bénéficie d’un stockage distinct, contrairement aux téléversements en cours. (`docs/page.md:142–156` ; `docs/plugins.md:701–709` ; `plugins/transcript/draft.ts:1–12`.)
+
+## Essais sur des instances isolées
+
+**Méthode.** Copie temporaire du plugin 0.1.0, Pi Roam 1.12.0, Chrome sans interface, Tuning local 0.9.0 en mode groupé, Aurora actif dans la copie. Départ : `test/session.browser.ts` (session, modèle de test, réponse, brouillon « Et pour les randonnées ? ») et `test/integration.browser.ts` (regroupement). Ajout par « + » d’un second panneau réel, Infos de session, puis nouvel essai avec Fichiers. Les identifiants DOM ci-dessous servent aux mesures dans le navigateur, **pas** à piloter le rendu. Aucun test sur l’instance personnelle. Les sondes étaient jetables : les contrôles du dépôt ne rejouent pas ces expériences.
+
+### 1. Zoom standard et application distincte — 1 180 × 768, français puis anglais
+
+- Depuis la saisie, `Mod+;` puis `Z` fait passer la largeur du fil de 525 à 876 px ; le second panneau reste monté, sans rectangle visible. Même raccourci pour retrouver 525 px. La navigation occupe toujours ses 304 px. Même nœud de saisie et même texte. Le raccourci a produit en français un signalement de traduction de repli dans `pi.keys` (`waitingForKey`), absent en anglais. La demande Web `requestFullscreen()` depuis un bouton sur `useSessionTabs().area.current` a échoué dans ce navigateur (`TypeError: not granted`) : ne pas en faire un prérequis, ni en déduire le comportement de Safari.
+- Naviguer par un lien interne vers la même session sous `appView` non listée, `chrome: "app"`, `useChrome(false)` et `<SessionFrame session={…}/>` : deux groupes retrouvés, 1 180 px de grille, 707 px pour le fil. Le cadre a son propre en-tête, pas la barre groupée. Retour par lien Coding : deux groupes et barre groupée retrouvés. **Le texte du brouillon revient, mais les nœuds de la saisie et de la vue latérale ont été recréés** à chaque trajet. Ce n’est pas une bascule transparente. Rien ne garantit le retour d’une sélection, d’un téléversement en cours ou de l’état interne d’une autre application.
+
+### 2. Focus temporaire par délégation — 1 180 et 820 × 768
+
+Sonde : lire la grille initiale avec `useComponent(PaneLayout)`, vérifier l’absence de remplacement dans `useRegistry(Components)`, publier dynamiquement un composant qui délègue à cette implémentation. Une fois monté, garder le même parent et le même composant. Pour le Focus, afficher ce parent en position fixe et passer une **projection** `zoomPane(props.tree, idConversation)` au lieu d’envoyer une édition de zoom à Coding. Retirer cette projection à la sortie, sans recopier l’ancien arbre. Le panneau de discussion était déjà actif. Cet essai ne prouve pas l’absence d’écriture quand l’utilisateur change de panneau, ni la prise en charge d’un zoom préalable.
+
+| Largeur de fenêtre | Fil normal → Focus → retour | Identité des nœuds pendant les 3 cycles |
+| --- | --- | --- |
+| 1 180 px | 525 → 1 180 → 525 px | conservée |
+| 820 px | 309 → 820 → 309 px | conservée |
+
+À chaque bascule, vérifier par égalité de références le regroupement Tuning, la saisie et la vue latérale ; comparer le texte, `aria-expanded` et les rectangles de 36 éléments de navigation. Aucun écart sur ces mesures et le brouillon est resté lisible. La barre d’onglets et des contrôles de chrome restent visibles : il s’agit de la pleine **largeur**, pas d’une interface totalement épurée.
+
+**Deux obstacles bloquent la livraison.** À l’installation puis au retrait dynamique du remplacement, la saisie et le panneau latéral changent d’identité, même si le texte revient. Et dans l’essai clavier à 1 180 px, la quatrième pression sur Tab après le bouton Focus atteint la barre pourtant recouverte. Garder la géométrie ne garantit donc pas l’accessibilité. Ne pas livrer une simple superposition qui laisse agir des commandes invisibles.
+
+### 3. Mosaïque → ruban → flottant → conversation seule → mosaïque
+
+Autre sonde à 1 180 × 768 : une fois le remplacement chargé, présenter deux `Pane.content` sous des parents stables avec `key={pane.pane}` et `PaneShown`. Changer les styles des conteneurs de la sonde, pas les parents des contenus. Aucun recours aux classes de Pi. Deux passages distincts : Infos de session puis Fichiers.
+
+- 876 px disponibles : deux tuiles de 432 px et 12 px d’écart. Ruban : largeur défilable de 1 308 px, déplacement horizontal mesuré de 200 px. Flottant : second panneau de 359 px superposé. Conversation seule dans la zone : largeur latérale nulle, puis retour aux deux tuiles.
+- À chaque étape, mêmes trois nœuds témoins, même texte de brouillon, aucun écart sur les 36 éléments de la barre, aucune erreur du navigateur ou du serveur dans ces essais. **On peut donc changer de géométrie sur des contenus réels sans les recréer à chaque mode**, après le montage initial. Le test suivant devra instrumenter aussi les composants internes, pas seulement la racine d’une vue.
+- Le placement était prédéfini. Ce n’était ni le gestionnaire natif complet ni une validation des gestes de l’Atelier. Pas de preuve pour les grilles imbriquées, les groupes à plusieurs onglets, les déplacements libres, les terminaux, les iframes, la lecture hors champ du ruban ou les longues conversations. La sonde ne gère pas les commandes et l’historique comme Coding.
+
+### 4. Deuxième essai Focus — montage stable et clavier
+
+Sonde distincte, non intégrée au plugin. Instance isolée de Pi Roam 1.12.0 en anglais sans Tuning ni Aurora, format 1 180 × 768 puis 820 × 768. Même scénario avec Infos de session et un brouillon. Contribution dynamique préparée au démarrage avant la première grille observée, et non à chaque demande de Focus. Si un remplacement existe déjà, la sonde s’abstient. Le parent et la grille déléguée restent montés. Le bouton n’apparaît que pour la conversation déjà focalisée ; la projection ne fait pas appel à `tabs.show`. Les bornes de tabulation sont des éléments de la sonde, pas des modifications de la barre latérale.
+
+- Fil de 525 à 1 180 px ou de 309 à 820 px puis retour. Six nœuds témoins restent connectés pendant la bascule, brouillon et URL conservés. Une seule grille observée depuis l’ouverture. Aucun engagement sur un chargement tardif ou une mise à jour à chaud.
+- Dans chaque format, 45 Tab et 45 Maj+Tab (180 au total) : 15 cibles par sens et aucune entrée dans la navigation masquée. Dans le menu natif « + », Échap ferme d’abord le menu ; un second Échap quitte Focus. Retour à la saisie ou au bouton selon la cible initiale. Un zoom natif préalable survit à la sortie par Échap.
+- **Contre-épreuve bloquante** : interroger l’arbre d’accessibilité Chromium en Focus. Le bouton « New » recouvert n’est pas ignoré ; appeler `focus()` dessus dans le test lui donne effectivement le focus. La boucle de tabulation ne rend pas le reste de la page inerte. Ce n’est pas une validation avec un lecteur d’écran physique. Aucun déploiement de cette superposition.
+
+## Recommandation et seuil de décision
+
+1. **Garder Coding comme hôte.** L’application séparée est utile pour un bureau indépendant, pas pour transformer la session en place avec sa navigation. Ne pas activer un remplacement global à chaque changement de mode. Distinguer strictement l’activation d’un thème de celle des dispositions : les couleurs ne doivent pas nécessiter de remplacer la grille.
+2. **Prochaine expérience : repli sûr.** Garder la navigation visible et tester l’enveloppe stable en présence de Tuning, y compris si un autre plugin remplace déjà le jeton ou le recharge. Vérifier Tab et Maj+Tab, Échap, menus, lecteur d’écran, changement de session, sortie pendant un envoi, raccourcis et retour du focus. Préférer le zoom natif sans recouvrir la barre si l’isolement n’est pas fiable. Ne pas toucher à `RailView`, aux préférences ni au DOM privé. Si une délégation sûre et ciblée manque, demander à Pi un point d’extension local avec hôte, rendu natif et gestion de la visibilité de la navigation.
+3. **Ensuite seulement**, vérifier une grille par session avec entrées et sorties stables, états transitoires séparés des opérations explicites de la personne, coexistence sans Tuning et avec Tuning et Pulse, plusieurs groupes, réglages à chaud, mobile, Mac et iPad physiques. Aucun profil persistant au premier essai. À la désactivation, enlever seulement la contribution Prism ; garder les décisions prises entre-temps dans Coding.
+
+Le prototype autonome « Atelier » valide une préférence d’interface. Les huit paysages ont depuis été adaptés au plugin local sans le gestionnaire de disposition. Les gestes de l’Atelier restent expérimentaux. Voir la [roadmap](../ROADMAP.md) et les [contraintes de réversibilité](faisabilite.md).
