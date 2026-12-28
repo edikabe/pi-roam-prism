@@ -2,7 +2,7 @@
 
 ## Shipped
 
-See [GitHub Releases](https://github.com/edikabe/pi-roam-prism/releases) for verified tags.
+- [0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) · 2026-12-28 — Eight themes, Focus, frosted Islands, nested Duos and Mosaic placement.
 
 ## 0.1.0 — initial scope
 
