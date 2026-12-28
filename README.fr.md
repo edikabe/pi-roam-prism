@@ -6,13 +6,13 @@ Prism habille Pi Roam avec huit paysages réversibles : **Aurora, Espresso Sunse
 
 ## Démarrage
 
-La [version v0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) pour Pi Roam 1.12.0 propose le Focus discussion à côté d’Envoyer. Les deux niveaux ci-dessous sont réservés à la version locale en développement. Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Pas besoin de Tuning ni de migration de données.
+Prism 0.2.0 pour Pi Roam 1.12.0 déplace le bouton Focus de la zone de saisie vers la barre d’onglets. Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Tuning est facultatif.
 
 ## Essayer un thème
 
 1. Ouvrez **Vos préférences → Prism**. Aucun thème n’est actif par défaut. Sélectionnez une vignette pour voir son aperçu sans modifier la page.
 2. Utilisez **Activer** avec le nom du paysage choisi. La sélection des autres vignettes change ensuite le thème immédiatement, sans réinitialiser l’intensité ni les icônes.
-3. Désactivez le thème pour retirer ses effets et réinitialiser les réglages. L’aperçu revient à Aurora. Dans la version locale, le paysage actif, l’intensité et la teinte des icônes sont mémorisés pour votre compte dans ce navigateur et restaurés au rechargement. Désactiver le thème efface ce choix.
+3. Le paysage actif, l’intensité et la teinte des icônes sont mémorisés pour votre compte dans ce navigateur. Désactivez le thème pour effacer ces choix et revenir à l’aperçu Aurora. Les réglages de Focus et des îlots restent inchangés.
 
 ## Agrandir un panneau ou un îlot
 

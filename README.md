@@ -6,13 +6,13 @@ Prism adds eight reversible landscapes to Pi Roam: **Aurora, Espresso Sunset, To
 
 ## Getting started
 
-The [v0.1.0 release](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) for Pi Roam 1.12.0 has conversation Focus beside Send. The two levels below are in the local development build only. For an existing folder installation, recheck Prism alone under **Plugins**. No Tuning installation or data migration is required.
+Prism 0.2.0 for Pi Roam 1.12.0 moves Focus from the composer to the tab bar. For an existing folder installation, recheck Prism alone under **Plugins**. Tuning is optional.
 
 ## Try a theme
 
 1. Open **Your preferences → Prism**. Themes start off. Pick a thumbnail to preview it without changing the page.
 2. Use **Enable** with the selected landscape’s name. Picking another thumbnail now switches themes immediately without resetting intensity or icon tint.
-3. Turn the theme off to remove its effects and reset the controls. The preview returns to Aurora. In the local build, the active landscape, intensity and icon tint are saved for your account in this browser and restored on reload. Turning the theme off clears that choice.
+3. Your active landscape, intensity and icon tint are saved for your account in this browser. Turn the theme off to clear those choices and return the preview to Aurora. Focus and Islands settings are unaffected.
 
 ## Focus on a pane or island
 

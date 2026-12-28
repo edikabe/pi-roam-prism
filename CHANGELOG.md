@@ -1,9 +1,8 @@
 # Changelog
 
-## Unreleased
+## [0.2.0] - 2026-12-29 — Pane and island Focus, unified picker and saved preferences
 
-- Remember the active theme, intensity, icon tint, Focus options and Islands switches per person in this browser across reloads.
-
+- Remember the active theme, intensity, icon tint, Focus options and Islands switches per person in this browser across reloads. Turning off the theme clears only the theme settings.
 - Rename Duo to Split for both directions and use “Detach this pane” for any shared island. Existing pane layouts and placement behaviour are unchanged.
 - Combine Arrange and Pi’s + while Islands are available. Show unopened session items and offer New… where permitted, with Pi’s creation dialog and the selected placement.
 - Move Focus from the composer to every Coding pane’s tab bar. Keep the existing pane shortcut and add a separate configurable shortcut for shared islands.

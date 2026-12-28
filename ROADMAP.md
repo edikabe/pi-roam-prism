@@ -45,7 +45,7 @@
 - [x] Start with Sharp landscape off for frosted glass. Keep the existing switch and rendering modes.
 - [x] Julien approved the initial release and deferred physical iPad, VoiceOver and Pulse checks.
 
-## In progress — universal Focus and a single island picker (suggested target: 0.2.0, not released)
+## 0.2.0 — local release candidate, not published
 
 - [x] Local build of Julien’s variant B: replace the composer button with a pane action in every top-level Coding tab bar. Offer a level picker only in shared islands. Keep pane Focus independent of themes and Islands.
 - [x] Project a whole island with its nested splits and shares. Preserve the host tree, zoom, links, sidebar, content mounts and logical visibility. Allow direct switching, repeat to restore, and keep an exit with single-tab bars hidden.
@@ -56,9 +56,13 @@
 - [x] Julien confirmed the single picker works. Use Split for repeatable in-island divisions and Detach this pane for any shared island, regardless of pane count.
 - [x] Julien validated Split and Detach this pane, including nested splits.
 
-- [x] Local build: restore the active landscape, intensity and icon tint per person in this browser on reload. Turning the theme off clears the saved look.
+### Saved preferences
+
+- [x] Restore the active landscape, intensity and icon tint per person in this browser on reload. Turning the theme off clears the saved look.
 - [x] Julien confirmed theme persistence. Save both Focus switches and both Islands switches independently of the theme.
 - [x] Julien verified that all four layout settings survive a reload.
+
+- [ ] Publish 0.2.0 after approval and verify the tag and release before listing it as shipped.
 
 ## Follow-up validation
 
