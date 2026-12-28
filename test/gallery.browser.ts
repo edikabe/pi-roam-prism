@@ -19,6 +19,12 @@ for (const viewport of [DESKTOP, { width: 390, height: 844, phone: true }])
 			await page.open(route);
 			await b.wait(shown(toggle));
 			await b.wait(`document.documentElement.dataset.colorScheme==='dark'`);
+			if (viewport.width === 390) {
+				assert.equal(await b.evaluate(shown("[data-prism-keep-rail]")), false);
+				assert.ok(
+					await b.evaluate(`document.querySelector('[data-prism-layout]').textContent.includes('wide Coding')`),
+				);
+			}
 			const before = await b.evaluate(effect);
 			assert.equal(await b.evaluate(`document.querySelectorAll('[data-prism-theme]').length`), themes.length);
 			await b.evaluate(`document.querySelector('${tile("tokyo")}').focus()`);

@@ -13,6 +13,17 @@ const names = {
 
 export const messages = prism.messages({
 	en: {
+		layout: "Layout · Focus",
+		toggleFocus: "Prism: toggle conversation focus",
+		layoutHint:
+			"Use the arrows beside Send or the shortcut to toggle Focus. Escape exits unless Pi uses it, for example to stop a reply. Settings reset on reload.",
+		keepRail: "Keep the sidebar visible",
+		minimal: "Hide the conversation tab bar",
+		minimalHint: "Only when the conversation is the only tab in its group. The account stays accessible.",
+		wideOnly: "Focus is available in wide Coding windows.",
+		unavailable: "Focus is unavailable with this layout. Your themes still work.",
+		focus: "Focus conversation",
+		exit: "Exit focus",
 		...names,
 		title: "Prism",
 		gallery: "Themes",
@@ -27,11 +38,22 @@ export const messages = prism.messages({
 		icons: "Adaptive icons",
 		iconsHint: "Subtly tint secondary icons, including access marks. Custom folder colors stay unchanged.",
 		tuning: "Tuning detected. Its sidebar layout, folder symbols and accent stay in place.",
-		safe: "Prism changes the colors, not the sidebar layout.",
+		safe: "Themes change the colors, not the sidebar layout.",
 		unsupported: "Prism needs a browser that supports modern theme colors and :has().",
 		contrast: "Your display preferences are limiting the visual effects.",
 	},
 	fr: {
+		layout: "Disposition · Focus",
+		toggleFocus: "Prism : basculer le focus sur la discussion",
+		layoutHint:
+			"Utilisez les flèches à côté d’Envoyer ou le raccourci. Échap quitte le mode Focus sauf si Pi l’utilise, par exemple pour arrêter une réponse. Réglages réinitialisés au rechargement.",
+		keepRail: "Garder la barre latérale visible",
+		minimal: "Masquer la barre d’onglets de la discussion",
+		minimalHint: "Uniquement si la discussion est seule dans son groupe. Le compte reste accessible.",
+		wideOnly: "Le mode Focus est disponible dans les fenêtres larges de Coding.",
+		unavailable: "Le mode Focus n’est pas disponible avec cette disposition. Les thèmes restent utilisables.",
+		focus: "Focus sur la discussion",
+		exit: "Quitter le focus",
 		...names,
 		title: "Prism",
 		gallery: "Thèmes",
@@ -47,7 +69,7 @@ export const messages = prism.messages({
 		iconsHint: "Teinte les icônes secondaires et les cadenas, sans modifier les couleurs de dossiers personnalisées.",
 		tuning:
 			"Tuning détecté. La disposition de la barre latérale, les symboles des dossiers et la couleur d’accent sont préservés.",
-		safe: "Prism change les couleurs, pas la disposition de la barre latérale.",
+		safe: "Les thèmes changent les couleurs, pas la disposition de la barre latérale.",
 		unsupported: "Prism nécessite un navigateur compatible avec les couleurs modernes et le sélecteur :has().",
 		contrast: "Les préférences d’affichage limitent les effets visuels.",
 	},

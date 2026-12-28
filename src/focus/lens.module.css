@@ -1,0 +1,62 @@
+.lens {
+	display: grid;
+	place-items: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border-radius: 50%;
+	border: 0;
+	background: transparent;
+	color: var(--semantic-color-icon-secondary);
+	cursor: pointer;
+}
+.lens:hover,
+.lens[data-prism-focus="on"] {
+	background: var(--semantic-color-background-fill-secondary-hover);
+	color: var(--semantic-color-icon-primary);
+}
+/* Only an unambiguous navigation landmark immediately beside the active conversation. */
+aside[aria-label]:only-of-type:has(nav):has(
+		+ [role="separator"][aria-orientation="vertical"] + main:only-of-type .lens[data-hide-rail]
+	),
+aside[aria-label]:only-of-type:has(nav)
+	+ [role="separator"][aria-orientation="vertical"]:has(+ main:only-of-type .lens[data-hide-rail]),
+aside[aria-label]:only-of-type:has(nav):has(+ main:only-of-type .lens[data-hide-rail]) {
+	display: none;
+}
+/* PaneTabBarProps.band is the public direct-child marker. Do not select any of the band's contents. */
+:has(> :not([data-pane-tabs]) .lens[data-hide-band]) > [data-pane-tabs] {
+	display: none;
+}
+.lens:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 1px;
+}
+.layout {
+	display: grid;
+	gap: 0.65rem;
+	border-top: 1px solid var(--semantic-color-border-secondary);
+	padding-top: 1rem;
+}
+.heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+.heading h3 {
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+}
+.layout p,
+.heading kbd {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	margin: 0;
+}
+.heading kbd {
+	border: 1px solid var(--semantic-color-border-secondary);
+	padding: 0.18rem 0.45rem;
+	border-radius: 0.38rem;
+}

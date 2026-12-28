@@ -1,0 +1,7 @@
+{
+	"name": "edikabe.active",
+	"title": "Active",
+	"version": "0.1.0",
+	"description": "Hold a local test answer briefly while the composer offers Stop.",
+	"requires": ["pi.harness"]
+}

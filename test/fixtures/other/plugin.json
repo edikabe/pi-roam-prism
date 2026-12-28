@@ -1,0 +1,7 @@
+{
+	"name": "edikabe.other",
+	"title": "Other",
+	"version": "0.1.0",
+	"description": "Competing test layout.",
+	"requires": ["pi.layout"]
+}

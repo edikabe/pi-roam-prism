@@ -8,6 +8,8 @@ import {
 } from "@earendil-works/pi-roam/v1/web";
 import { PreferenceSections } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useState, useSyncExternalStore } from "react";
+import { LayoutPanel } from "./focus/panel.tsx";
+import type { Settings } from "./focus/settings.ts";
 import { Gallery } from "./gallery.tsx";
 import { messages } from "./messages.ts";
 import styles from "./panel.module.css";
@@ -15,7 +17,7 @@ import type { Store } from "./store.ts";
 import { defaultTheme, levels, type Theme, tuningVisible } from "./theme.ts";
 import art from "./themes.module.css";
 
-export function Panel({ store }: { store: Store }) {
+export function Panel({ store, settings }: { store: Store; settings: Settings }) {
 	const { t } = useMessages(messages);
 	const state = useSyncExternalStore(store.subscribe, store.snapshot);
 	const [preview, setPreview] = useState<Theme>(defaultTheme);
@@ -92,6 +94,7 @@ export function Panel({ store }: { store: Store }) {
 			<p className={styles.note} data-prism-tuning={tuning ? "yes" : "no"}>
 				{t(tuning ? "tuning" : "safe")}
 			</p>
+			<LayoutPanel settings={settings} />
 		</div>
 	);
 }
