@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased — Web links
+## Unreleased — default browser
 
-- On desktop (at least 1,024 px wide with a fine, hovering pointer), open external web links in new islands by default while Islands are active. Smaller and touch-first devices keep native links. Right-click to open in the default browser or split right or below the source pane. Keep an external action above each sandboxed preview, including for sites that refuse embedding.
-- Show a browser action and an explanation instead of a blank frame for github.com links. Keep GitHub Pages eligible for previews.
+- **English:** Put **Open in default browser** first in the link menu and use a real link instead of a scripted popup. On Mac, ⌘-click opens the browser directly. Plain clicks still create islands, including for Vite projects.
+- **Français :** **Ouvrir dans le navigateur par défaut** passe en tête du menu et utilise un lien natif à la place d’une fenêtre ouverte par script. Sur Mac, ⌘ + clic ouvre directement le navigateur. Un clic simple crée toujours un îlot, y compris pour les projets Vite.
 
 ## Unreleased — Preferences
 
@@ -15,6 +15,20 @@
 - Browse 24 themes in Geometry, Astrology, Cooking and Landscapes. Keep all eight previous landscapes and add sixteen local SVG designs.
 - Preview the artwork and simulated dark or light glass before explicitly enabling or switching themes. Opening a thumbnail no longer changes a live theme.
 - Remember favorites across collections per person in this browser, separately from the active look. Keep existing theme, icon, intensity and layout settings on upgrade.
+
+## [0.3.0] - 2026-12-29 — Web links in desktop islands
+
+### English
+
+- On desktop (at least 1,024 px wide with a fine, hovering pointer), open external web links in new islands by default while Islands are active. Smaller and touch-first devices keep native links. Right-click to open in the default browser or split right or below the source pane. Keep an external action above each sandboxed preview, including for sites that refuse embedding.
+- Let compatible plugins such as Vite Dev Server use the same placements with their own live previews. No plugin dependency is required.
+- Show a browser action and an explanation instead of a blank frame for github.com links. Keep GitHub Pages eligible for previews.
+
+### Français
+
+- Sur ordinateur, avec les îlots actifs, ouvrez un lien web externe dans un nouvel îlot. Clic droit pour l’ouvrir dans le navigateur ou en split à droite ou en dessous du panneau source. Les fenêtres de moins de 1 024 px et les appareils principalement tactiles conservent le comportement habituel.
+- Avec Vite Dev Server 1.2.0, les liens locaux ouvrent un aperçu Vite avec rechargement à chaud. Aucun plugin supplémentaire n’est requis pour les liens web ordinaires.
+- Pour github.com, affichez une explication et un bouton vers le navigateur plutôt qu’un cadre vide. Les aperçus GitHub Pages restent disponibles.
 
 ## [0.2.1] - 2026-12-29 — Cleaner desktop conversations
 

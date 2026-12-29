@@ -6,6 +6,7 @@ import { createDesktop, createDisplay } from "./display.ts";
 
 const display = createDisplay((query) => window.matchMedia(query));
 const computer = createDesktop((query) => window.matchMedia(query));
+export const isDesktop = computer.snapshot;
 const supported =
 	CSS.supports("selector(:has(*))") &&
 	CSS.supports("color: color-mix(in srgb,black,white)") &&

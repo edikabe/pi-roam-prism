@@ -12,6 +12,7 @@ import {
 import { type ComponentType, createContext, type ReactNode, useContext, useSyncExternalStore } from "react";
 import { useIslands } from "../islands/bands.tsx";
 import { touches } from "../islands/pairs.ts";
+import { LinkLaunchers, launchers } from "../links/context.ts";
 import { FocusButton } from "./button.tsx";
 import styles from "./lens.module.css";
 import { allowsFocus, nativeProvider, presentation, sessionGrid } from "./policy.ts";
@@ -95,7 +96,9 @@ export function decorate(Native: ComponentType<PaneLayoutProps>) {
 		return (
 			<Nested.Provider value={true}>
 				{islandsVisible && layout.spacer}
-				<Native {...render(decorated)} />
+				<LinkLaunchers.Provider value={eligible && islandsVisible && layout.web ? launchers.register : undefined}>
+					<Native {...render(decorated)} />
+				</LinkLaunchers.Provider>
 				{layout.sheet}
 			</Nested.Provider>
 		);

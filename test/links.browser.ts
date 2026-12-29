@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
+import { commandClick } from "./command-click.ts";
 import { openConversation } from "./conversation.ts";
 import { pref, root, shot, shown, workSection } from "./page.ts";
 
@@ -11,8 +12,10 @@ test(
 	{ skip: BROWSER_SKIP },
 	async (t) => {
 		const requests: (string | undefined)[] = [];
+		const documents: string[] = [];
 		const site = createServer((req, res) => {
-			requests.push(req.headers.referer);
+			if (req.headers["sec-fetch-dest"] === "document") documents.push(req.url ?? "");
+			if (req.url?.startsWith("/map?")) requests.push(req.headers.referer);
 			res.writeHead(200, { "Content-Type": "text/html" });
 			res.end('<h1>Carte</h1><script>top.postMessage("prism-map", "*")</script>');
 		});
@@ -63,7 +66,7 @@ test(
 			await b.click("[data-me-close]");
 			await b.wait(shown("[data-prism-compose]"));
 			await b.evaluate(
-				`(window.chat=document.querySelector('[data-message]'),window.open=(...args)=>{window.externalArgs=args},window.addEventListener('message',e=>{if(e.data==='prism-map')window.loaded=true}),true)`,
+				`(window.chat=document.querySelector('[data-message]'),window.open=()=>null,window.addEventListener('message',e=>{if(e.data==='prism-map')window.loaded=true}),true)`,
 			);
 			await b.click("[data-prism-focus]");
 			await b.wait(shown('[data-prism-focus="on"]'));
@@ -129,13 +132,46 @@ test(
 				await b.evaluate(`document.querySelector('${external}').textContent`),
 				"Ouvrir dans le navigateur par défaut",
 			);
+			assert.deepEqual(
+				await b.evaluate(`Array.from(document.querySelectorAll('[data-prism-link]'),e=>e.dataset.prismLink)`),
+				["external", "island", "right", "bottom"],
+			);
+			assert.deepEqual(
+				await b.evaluate(
+					`(()=>{const a=document.querySelector('${external}');return [a.tagName,a.href,a.target,a.rel]})()`,
+				),
+				["A", url, "_blank", "noopener noreferrer"],
+			);
 			await shot(page, "links-fr");
 			await pref(page, "language", "en");
 			await b.wait(`document.querySelector('${external}').textContent==='Open in default browser'`);
 			await b.wait(`document.querySelector('[data-prism-external]').textContent==='Browser'`);
 			await b.click(external);
 			await b.wait(`!document.querySelector('[data-prism-links]')`);
-			assert.deepEqual(await b.evaluate("window.externalArgs"), [url, "_blank", "noopener,noreferrer"]);
+			// Even when script popups are blocked, the original address must reach a real, separate document.
+			const path = "/map?point=Unstad";
+			await t.waitFor(() => assert.deepEqual(documents, [path]), { timeout: 3000 });
+			await commandClick(page, link);
+			await t.waitFor(() => assert.deepEqual(documents, [path, path]), { timeout: 3000 });
+			assert.equal(await count("[data-prism-links]"), 0);
+			assert.equal(await count(web), 1);
+			await context();
+			await b.wait(shown(external));
+			await b.evaluate(`document.querySelector('${external}').focus()`);
+			await b.enter();
+			await b.wait(`!document.querySelector('[data-prism-links]')`);
+			await t.waitFor(() => assert.deepEqual(documents, [path, path, path]), { timeout: 3000 });
+			assert.ok(requests.every((r) => r === undefined));
+			// Simulate a project changing port between contextmenu and activation.
+			await context();
+			await b.wait(shown(external));
+			await b.evaluate(
+				`(()=>{const a=document.querySelector('${link}').closest('a');a.href+="-retired";document.addEventListener('click',e=>{window.staleBlocked=e.defaultPrevented;e.preventDefault()},{once:true})})()`,
+			);
+			await b.click(external);
+			assert.equal(await b.evaluate("window.staleBlocked"), true);
+			await b.evaluate(`document.querySelector('${link}').closest('a').href=${JSON.stringify(url)}`);
+			await b.wait(`!document.querySelector('[data-prism-links]')`);
 			assert.equal(await count(web), 1);
 			for (const [i, edge] of ["right", "bottom"].entries()) {
 				await context();

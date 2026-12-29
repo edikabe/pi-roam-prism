@@ -27,7 +27,8 @@ export const messages = prism.messages({
 		webFallback: "If the site blocks the preview, open the original link in your default browser.",
 		webPreview: (host: string) => `Web preview: ${host}`,
 		visitMissing: "This link is no longer available in this tab. Open it again from the original message.",
-		linksHint: "Web links open in a new island. Right-click for other options.",
+		linksHint:
+			"Click a web link for a new island. On Mac, ⌘-click to open your browser. Right-click for the browser or a split.",
 		islands: "Islands",
 		islandEnable: "Enable islands",
 		islandHelp: "How to arrange an island",
@@ -150,7 +151,8 @@ export const messages = prism.messages({
 		webFallback: "Si le site bloque l’aperçu, ouvrez le lien d’origine dans votre navigateur par défaut.",
 		webPreview: (host: string) => `Aperçu web : ${host}`,
 		visitMissing: "Ce lien n’est plus disponible dans cet onglet. Rouvrez-le depuis le message d’origine.",
-		linksHint: "Les liens web s’ouvrent dans un nouvel îlot. Clic droit pour les autres options.",
+		linksHint:
+			"Cliquez sur un lien web pour ouvrir un nouvel îlot. Sur Mac, ⌘ + clic ouvre le navigateur. Clic droit pour le navigateur ou un split.",
 		islands: "Îlots",
 		islandEnable: "Activer les îlots",
 		islandHelp: "Comment composer un îlot",

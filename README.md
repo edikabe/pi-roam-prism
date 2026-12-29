@@ -6,7 +6,7 @@ Prism adds **24 themes in four collections** to Pi Roam. It keeps Pi Roam’s ow
 
 ## Getting started
 
-For an existing local folder installation, use **Plugins → Prism → Check again**. Requires Pi Roam 1.12.0-compatible APIs. Tuning is optional.
+Install `git:github.com/edikabe/pi-roam-prism` under **Plugins**. For an existing local folder installation, use **Plugins → Prism → Check again**. Requires Pi Roam 1.12.0-compatible APIs. Reload Pi after an update. Your settings are preserved. Tuning and Vite Dev Server are optional.
 
 Open **Your preferences → Prism**. **Themes** opens first. On wide screens, **Workspace** groups Islands and Focus. Open the help below each group for instructions and shortcuts. Switching sections keeps your preview open without applying it. Narrow windows go straight to themes.
 
@@ -70,7 +70,9 @@ The outer margins reduce the height available for navigation but keep the sideba
 
 On desktop, this feature requires **Islands**, a window at least **1,024 px wide** and a primary fine pointer with hover (mouse or trackpad). Smaller windows and touch-first devices keep their usual link behavior, without the Prism menu or hint. Resizing does not close existing panes.
 
-Click an external HTTP or HTTPS link in a Coding pane to open it in a **new island**. Each click creates a separate view, even for the same address. Right-click for **Open in default browser**, **Split right** or **Split below**. Splits start at the pane containing the link. Shift-right-click keeps the native menu where available. Modified clicks, downloads, Pi links and mail links keep their normal behavior. Focus and native zoom pause this feature.
+Click an external HTTP or HTTPS link in a Coding pane to open it in a **new island**. Each click creates a separate view, even for the same address. On Mac, **⌘-click** to open the link directly in the default browser, without a menu or an island. Right-click for **Open in default browser** first, followed by a new island and the two split options. Splits start at the pane containing the link. Shift-right-click keeps the native menu where available. Other modified clicks, downloads, Pi links and mail links keep their normal behavior. Focus and native zoom pause this feature.
+
+With [Vite Dev Server](https://github.com/edikabe/pi-roam-vite) 1.2.0 or later, local project links in the preview and dashboard open a live Vite view, not a generic web frame. Prism chooses the placement. Vite keeps the same server and hot updates. Network links stay external.
 
 GitHub (`github.com`) does not allow embedding. Its island shows the destination and **Open in default browser** instead of a blank page. This does not affect GitHub Pages (`github.io`).
 

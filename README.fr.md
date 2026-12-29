@@ -6,7 +6,7 @@ Prism propose **24 thèmes en quatre collections** pour Pi Roam. Les panneaux et
 
 ## Démarrage
 
-Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Prism nécessite des API compatibles avec Pi Roam 1.12.0. Tuning est facultatif.
+Installez `git:github.com/edikabe/pi-roam-prism` dans **Plugins**. Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Prism nécessite des API compatibles avec Pi Roam 1.12.0. Après une mise à jour, rechargez la page de Pi. Vos réglages sont conservés. Tuning et Vite Dev Server sont facultatifs.
 
 Ouvrez **Vos préférences → Prism**. Vous arrivez dans **Thèmes**. Sur grand écran, **Espace de travail** regroupe les îlots et le mode Focus. Dépliez l’aide sous chaque groupe pour voir le mode d’emploi et les raccourcis. Passer d’une rubrique à l’autre conserve votre aperçu sans appliquer le thème. Sur petit écran, seuls les thèmes s’affichent.
 
@@ -70,7 +70,9 @@ Les marges extérieures réduisent la hauteur disponible pour la navigation, mai
 
 Sur ordinateur, cette fonction nécessite les **îlots actifs**, une fenêtre d’au moins **1 024 px de large** et une souris ou un trackpad comme pointeur principal avec survol. Dans une fenêtre plus petite ou sur un appareil principalement tactile, les liens gardent leur fonctionnement habituel, sans menu ni indication de Prism. Réduire la fenêtre ne ferme pas les panneaux déjà ouverts.
 
-Cliquez sur un lien HTTP ou HTTPS externe dans un panneau Coding pour ouvrir un **nouvel îlot**. Chaque clic crée une vue distincte, même pour la même adresse. Un clic droit propose **Ouvrir dans le navigateur par défaut**, **Split · à droite** ou **Split · dessous**. La division part du panneau qui contient le lien. Maj + clic droit conserve le menu natif si le navigateur le permet. Les clics avec une touche de modification, les téléchargements, les liens internes de Pi et les adresses de courriel gardent leur fonctionnement habituel. Focus et le zoom natif suspendent cette fonction.
+Cliquez sur un lien HTTP ou HTTPS externe dans un panneau Coding pour ouvrir un **nouvel îlot**. Chaque clic crée une vue distincte, même pour la même adresse. Sur Mac, **⌘ + clic** ouvre directement le lien dans le navigateur par défaut, sans menu ni nouvel îlot. Le clic droit propose en premier **Ouvrir dans le navigateur par défaut**, puis le nouvel îlot et les deux options de split. La division part du panneau qui contient le lien. Maj + clic droit conserve le menu natif si le navigateur le permet. Les autres clics avec une touche de modification, les téléchargements, les liens internes de Pi et les adresses de courriel gardent leur fonctionnement habituel. Focus et le zoom natif suspendent cette fonction.
+
+Avec [Vite Dev Server](https://github.com/edikabe/pi-roam-vite) 1.2.0 ou une version ultérieure, les liens locaux de l’aperçu et du tableau de bord ouvrent une vue Vite plutôt qu’un aperçu web générique. Prism gère le placement. Vite conserve le serveur et le rechargement à chaud. Les liens réseau restent externes.
 
 GitHub (`github.com`) interdit l’intégration. Son îlot affiche la destination et le bouton **Ouvrir dans le navigateur par défaut** plutôt qu’une page blanche. Ce traitement ne concerne pas GitHub Pages (`github.io`).
 

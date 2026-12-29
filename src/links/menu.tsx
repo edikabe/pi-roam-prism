@@ -10,15 +10,17 @@ import {
 } from "@earendil-works/pi-roam/v1/web";
 import { useSessionSide } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import { isDesktop } from "../islands/environment.ts";
 import type { Controls } from "../islands/use-composition.ts";
 import { messages } from "../messages.ts";
+import { launchers } from "./context.ts";
+import { browserLink, openBrowser } from "./external.ts";
 import { webPane } from "./pane.tsx";
-import { action, destination, type LinkPlacement } from "./policy.ts";
+import { action, currentLink, destination, type LinkPlacement } from "./policy.ts";
 import { visits } from "./visits.ts";
 
 const choices = [
 	["island", AppsIcon],
-	["external", OpenInNewIcon],
 	["right", ViewColumn2Icon],
 	["bottom", ViewAgendaIcon],
 ] as const;
@@ -34,8 +36,13 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 	const { t } = useMessages(messages);
 	const popup = usePopup();
 	const [target, setTarget] = useState<Target>();
-	function open(url: URL, placement: LinkPlacement) {
+	function open(link: HTMLAnchorElement, url: URL, placement: LinkPlacement) {
 		if (!side || me?.kind !== "person") return false;
+		const launch = launchers.resolve(link);
+		if (launch) {
+			controls.open(placement, { kind: "part", launch });
+			return true;
+		}
 		const id = visits(me.person, session).add(url);
 		if (!id) return false;
 		controls.open(placement, { kind: "part", launch: () => side.open(webPane, id) });
@@ -43,8 +50,9 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 	}
 	const handle = useEffectEvent((e: MouseEvent) => {
 		const group = marker.current?.closest("[data-pane-tabs]")?.parentElement;
-		if (!group || !side || me?.kind !== "person") return;
-		const intent = action(e);
+		// Pointer changes can precede React unmounting this listener.
+		if (!group || !side || me?.kind !== "person" || !isDesktop()) return;
+		const intent = action(e, navigator.platform.startsWith("Mac"));
 		if (!intent || !(e.target instanceof Element)) return;
 		const link = e.target.closest("a[href]");
 		if (
@@ -56,6 +64,11 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 			return;
 		const url = destination(link.getAttribute("href"), location.origin);
 		if (!url) return;
+		if (intent === "external") {
+			e.preventDefault();
+			openBrowser(url);
+			return;
+		}
 		if (intent === "menu") {
 			const point = new DOMRect(e.clientX, e.clientY);
 			setTarget({
@@ -64,7 +77,7 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 				anchor: { getBoundingClientRect: () => (point.x || point.y ? point : link.getBoundingClientRect()) },
 			});
 			popup.onOpenChange(true, { event: e });
-		} else if (!open(url, intent)) return;
+		} else if (!open(link, url, intent)) return;
 		e.preventDefault();
 	});
 	useLayoutEffect(() => {
@@ -85,14 +98,26 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 					<Menu.Portal>
 						<Menu.Positioner anchor={target.anchor} align="start" sideOffset={3}>
 							<Menu.Popup data-prism-links="" aria-label={t("web")} finalFocus={() => target.link}>
+								<Menu.LinkItem
+									closeOnClick
+									icon={<OpenInNewIcon />}
+									data-prism-link="external"
+									data-prism-external=""
+									{...browserLink(target.url)}
+									onClick={(e) => {
+										if (!isDesktop() || !currentLink(target.link, target.url)) e.preventDefault();
+									}}
+								>
+									{t("external")}
+								</Menu.LinkItem>
 								{choices.map(([key, Icon]) => (
 									<Menu.Item
 										key={key}
 										icon={<Icon />}
 										data-prism-link={key}
 										onClick={() => {
-											if (key === "external" || !open(target.url, key))
-												window.open(target.url.href, "_blank", "noopener,noreferrer");
+											if (!isDesktop() || !currentLink(target.link, target.url)) return;
+											if (!open(target.link, target.url, key)) openBrowser(target.url);
 										}}
 									>
 										{t(key)}

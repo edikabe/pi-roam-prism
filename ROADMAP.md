@@ -1,16 +1,28 @@
 # Prism roadmap
 
-## Shipped
+## Versions
 
+- [0.3.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.3.0) · 2026-12-29 — Desktop web links and optional Vite placement.
+- [0.2.1](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.2.1) · 2026-12-29 — Clear the composer backdrop in wide desktop conversations.
+- [0.2.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.2.0) · 2026-12-29 — Pane and island Focus, unified picker and saved preferences.
 - [0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) · 2026-12-28 — Eight themes, Focus, frosted Islands, nested splits and Mosaic placement.
 
-## In progress — web links in Islands (local build, not published)
+## In progress — 0.4.0 · default browser action
+
+- [x] Fix the desktop context menu’s browser action and put it first, without changing primary-click placement.
+- [x] Add Command-click to open the browser directly for eligible links on Mac.
+- [x] Check ordinary links, Vite, keyboard access and stale links. Verify a separate document loads even when scripted popups are blocked.
+- [x] Julien tested and approved the default browser action in Pi Roam on Mac.
+
+## 0.3.0 — web links in Islands
 
 - [x] Open a new island for each external web link. Offer the default browser and right/below splits relative to the source pane. Leave Pi navigation, modified clicks and suspended layouts alone.
 - [x] Desktop only at Julien’s request: hide the hint and suspend link handling below 1,024 px or without a primary fine, hovering pointer. Verify live resizing and emulated tablet and phone input without changing the general Islands rules.
 - [x] Keep external framing isolated from the Pi page. Give each preview a direct browser action and a tab-local target instead of storing the URL in Pi’s address.
 - [x] Check a real Markdown answer in isolated Chromium, repeated opens, menu cancellation, nested geometry, live English/French labels, reload and a missing visit.
 - [x] Reproduce the blank GitHub profile, confirm framing denial and test the explicit browser action for github.com without changing GitHub Pages.
+- [x] Provide optional native link placement to Vite without a hard dependency. Check the real Alto preview, server list, browser fallback and server shutdown.
+- [x] Julien tested and approved the optional Vite integration.
 - [x] Julien tested and approved desktop web links, including the GitHub fallback to the default browser.
 
 ## In progress — simpler preferences (local build, not published)
@@ -26,7 +38,7 @@
 - [x] Verify existing v1 records on upgrade from 0.2.1. Keep favorites in their own v1 browser slot, independent of deactivation and layout settings.
 - [x] Julien tested and approved the 24-theme gallery in his installation.
 - [ ] Next: add four signs and four food illustrations to reach eight themes per collection (32 in total).
-- [ ] Refresh both manifest descriptions (`package.json` and `plugin.json`) and the French plugin listing together with version metadata. The test build leaves package metadata at 0.2.1 to allow a targeted **Check again** without a global Apply.
+- [ ] Refresh both manifest descriptions (`package.json` and `plugin.json`) and the French plugin listing together with version metadata.
 
 ## 0.1.0 — initial scope
 
@@ -69,7 +81,7 @@
 - [x] Start with Sharp landscape off for frosted glass. Keep the existing switch and rendering modes.
 - [x] Julien approved the initial release and deferred physical iPad, VoiceOver and Pulse checks.
 
-## 0.2.0 — local release candidate, not published
+## 0.2.0 — Focus, unified picker and saved preferences
 
 - [x] Local build of Julien’s variant B: replace the composer button with a pane action in every top-level Coding tab bar. Offer a level picker only in shared islands. Keep pane Focus independent of themes and Islands.
 - [x] Project a whole island with its nested splits and shares. Preserve the host tree, zoom, links, sidebar, content mounts and logical visibility. Allow direct switching, repeat to restore, and keep an exit with single-tab bars hidden.
@@ -85,8 +97,6 @@
 - [x] Restore the active landscape, intensity and icon tint per person in this browser on reload. Turning the theme off clears the saved look.
 - [x] Julien confirmed theme persistence. Save both Focus switches and both Islands switches independently of the theme.
 - [x] Julien verified that all four layout settings survive a reload.
-
-- [ ] Publish 0.2.0 after approval and verify the tag and release before listing it as shipped.
 
 ## Follow-up validation
 
