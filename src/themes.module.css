@@ -151,6 +151,15 @@
 			background-position: center;
 			background-repeat: no-repeat;
 		}
+		/* The native canvas fade ends abruptly where the 832px conversation column stops.
+		   Only clear its backdrop, never the sharing or subagent controls above it. */
+		@media (pointer: fine) {
+			@container (inline-size > 832px) {
+				body:has(.marker) main [data-main-foot] > div:first-child:has(+ [data-composer])::before {
+					background-color: transparent;
+				}
+			}
+		}
 		:where(body:has(.marker) aside[aria-label]:has(nav):not(aside aside)) {
 			background-image:
 				radial-gradient(ellipse 142% 63% at 0% 0%, var(--prism-rim), transparent 82%),

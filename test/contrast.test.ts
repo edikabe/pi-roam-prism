@@ -25,3 +25,13 @@ test("Both attention colors remain readable against the light and dark canvas fa
 	assert.ok(contrast(pixel(colors[1]), [240, 240, 240, 255]) >= 4.5);
 	assert.ok(contrast(pixel(colors[2]), [40, 40, 40, 255]) >= 4.5);
 });
+
+test("The dock override only clears the backdrop in wide, fine-pointer Prism conversations", () => {
+	const css = readFileSync(new URL("../src/themes.module.css", import.meta.url), "utf8");
+	const rule = css.replace(/\s+/g, " ");
+	assert.ok(
+		rule.includes(
+			"@media (pointer: fine) { @container (inline-size > 832px) { body:has(.marker) main [data-main-foot] > div:first-child:has(+ [data-composer])::before { background-color: transparent; }",
+		),
+	);
+});

@@ -18,7 +18,10 @@ test(
 	"Native session · switching landscapes preserves the composer, draft and transcript",
 	{ skip: BROWSER_SKIP },
 	async () => {
-		const page = await openPage({ plugins: [root, TEST_MODEL_PROVIDER], as: owner, viewport: DESKTOP }, ctx);
+		const page = await openPage(
+			{ plugins: [root, TEST_MODEL_PROVIDER], as: owner, viewport: { ...DESKTOP, width: 1680 } },
+			ctx,
+		);
 		const b = page.browser;
 		try {
 			const workspace = await page.server.host.root(async (host) => (await host.get(Things, {})).pi({}, host), ctx);
@@ -74,6 +77,8 @@ test(
 			assert.equal(await b.evaluate(`document.querySelectorAll('[data-prism]').length`), 1);
 			await b.wait(`document.querySelector('[data-transcript-markdown]').textContent.includes('Unstad')`);
 			await b.wait(shown("[data-transcript-answer-foot]"));
+			const dockFade = `getComputedStyle(document.querySelector('[data-main-foot] > div:first-child'), '::before').backgroundColor`;
+			assert.equal(await b.evaluate(dockFade), "rgba(0, 0, 0, 0)");
 			await shot(page, "conversation");
 			await b.evaluate(
 				`(window.prismNodes = ['[data-message]', '[data-transcript-markdown]', '[data-coding-rail]'].map(q => document.querySelector(q)), true)`,
@@ -99,6 +104,7 @@ test(
 					),
 					"Et pour les randonnées ?",
 				);
+				assert.equal(await b.evaluate(dockFade), "rgba(0, 0, 0, 0)");
 				await shot(page, `conversation-${theme}`);
 			}
 			assert.deepEqual(b.errors, []);
