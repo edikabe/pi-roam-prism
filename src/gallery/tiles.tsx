@@ -6,7 +6,7 @@ import { Favorite } from "./controls.tsx";
 import styles from "./gallery.module.css";
 
 export function Covers({ open }: { open: (collection: Collection) => void }) {
-	const { t, locale } = useMessages(messages);
+	const { t } = useMessages(messages);
 	return (
 		<div className={styles.covers}>
 			{collections.map((collection) => {
@@ -21,7 +21,7 @@ export function Covers({ open }: { open: (collection: Collection) => void }) {
 					>
 						<span className={`${art.picture} ${styles.coverArt}`} data-scene={items[0]} aria-hidden="true" />
 						<span className={styles.caption}>
-							{t(id)} <small>{t("themeCount", items.length.toLocaleString(locale))}</small>
+							{t(id)}
 							<ChevronRightIcon />
 						</span>
 					</button>

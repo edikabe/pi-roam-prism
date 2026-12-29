@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
 import { openConversation } from "./conversation.ts";
-import { pref, root, shot, shown } from "./page.ts";
+import { pref, root, shot, shown, workSection } from "./page.ts";
 
 test("Single picker: native creation, cancellation, placement and unopened items", { skip: BROWSER_SKIP }, async () => {
 	const page = await openPage(
@@ -15,6 +15,7 @@ test("Single picker: native creation, cancellation, placement and unopened items
 		const { session } = await openConversation(page, "native");
 		await b.click("[data-account]");
 		await b.click('[data-me-section="prism"]');
+		await b.click(workSection);
 		await b.click("[data-prism-island-enable]");
 		await b.click("[data-me-close]");
 		const picker = "[data-prism-compose]",

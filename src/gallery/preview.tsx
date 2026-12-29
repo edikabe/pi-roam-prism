@@ -1,5 +1,5 @@
 import { CheckIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { adjacent, type Theme } from "../collections.ts";
 import { messages } from "../messages.ts";
 import type { State } from "../theme.ts";
@@ -10,6 +10,7 @@ import paint from "./preview.module.css";
 
 const modes = ["artwork", "dark", "light"] as const;
 export function Preview({
+	back,
 	theme,
 	items,
 	look,
@@ -18,6 +19,7 @@ export function Preview({
 	select,
 	apply,
 }: {
+	back: ReactNode;
 	theme: Theme;
 	items: readonly Theme[];
 	look: State;
@@ -31,7 +33,8 @@ export function Preview({
 	const active = look?.theme === theme;
 	return (
 		<>
-			<div className={styles.bar}>
+			<div className={`${styles.bar} ${paint.toolbar}`}>
+				{back}
 				<fieldset aria-label={t("previewMode")} className={paint.modes}>
 					{modes.map((m) => (
 						<button
@@ -69,7 +72,7 @@ export function Preview({
 					</div>
 				)}
 			</div>
-			<div className={styles.bar}>
+			<div className={`${styles.bar} ${paint.toolbar}`}>
 				<strong aria-live="polite">
 					{t(theme)}{" "}
 					{items.length > 1 && (
@@ -79,17 +82,17 @@ export function Preview({
 					)}
 				</strong>
 				{items.length > 1 && <Steps kind="theme" step={(direction) => select(adjacent(items, theme, direction))} />}
+				<button type="button" className={paint.apply} data-prism-apply={theme} disabled={active} onClick={apply}>
+					{active ? (
+						<>
+							<CheckIcon />
+							{t("current")}
+						</>
+					) : (
+						t(look ? "replaceTheme" : "enable", t(theme))
+					)}
+				</button>
 			</div>
-			<button type="button" className={paint.apply} data-prism-apply={theme} disabled={active} onClick={apply}>
-				{active ? (
-					<>
-						<CheckIcon />
-						{t("current")}
-					</>
-				) : (
-					t(look ? "replaceTheme" : "enable", t(theme))
-				)}
-			</button>
 		</>
 	);
 }

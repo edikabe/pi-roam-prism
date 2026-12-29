@@ -13,7 +13,6 @@ import { isDelegate } from "../focus/grid.tsx";
 import { messages } from "../messages.ts";
 import type { Theme } from "../theme.ts";
 import { useIslandEnvironment } from "./environment.ts";
-import styles from "./panel.module.css";
 import { useIslandsStore } from "./settings.ts";
 export function IslandPanel({ theme }: { theme: Theme | undefined }) {
 	const store = useIslandsStore();
@@ -23,40 +22,41 @@ export function IslandPanel({ theme }: { theme: Theme | undefined }) {
 	const provider = useRegistry(Components)?.get(PaneLayout.name);
 	const available = nativeTabs && isDelegate(provider?.value.component);
 	return (
-		<section className={styles.panel} data-prism-island-panel="" aria-label={t("islands")}>
+		<section data-prism-island-panel="" aria-label={t("islands")}>
 			<h3>{t("islands")}</h3>
 			{reason || !available ? (
 				<p>{t(reason ?? "islandUnavailable")}</p>
 			) : (
 				<>
+					<p>{t("islandHint")}</p>
 					<RowList>
 						<SwitchRow
 							data={{ "data-prism-island-enable": "" }}
 							Icon={AppsIcon}
 							label={t("islandEnable")}
-							description={t("islandHint")}
 							checked={state.enabled}
 							onChange={(on) => store.set("enabled", on)}
 						/>
+						{state.enabled && !opaque && (
+							<SwitchRow
+								data={{ "data-prism-clear": "" }}
+								Icon={AutoAwesomeIcon}
+								label={t("clear")}
+								description={t(theme ? "clearHint" : "clearNoTheme")}
+								checked={state.clear}
+								onChange={(on) => store.set("clear", on)}
+							/>
+						)}
 					</RowList>
 					{state.enabled && (
 						<>
-							<p>{t("composeHint")}</p>
+							{opaque && <p>{t("islandOpaque")}</p>}
 							{desktop && <p data-prism-links-hint="">{t("linksHint")}</p>}
-							{opaque ? (
-								<p>{t("islandOpaque")}</p>
-							) : (
-								<RowList>
-									<SwitchRow
-										data={{ "data-prism-clear": "" }}
-										Icon={AutoAwesomeIcon}
-										label={t("clear")}
-										description={t(theme ? "clearHint" : "clearNoTheme")}
-										checked={state.clear}
-										onChange={(on) => store.set("clear", on)}
-									/>
-								</RowList>
-							)}
+							<details>
+								<summary>{t("islandHelp")}</summary>
+								<p>{t("composeHint")}</p>
+								<p>{t("composeStatus")}</p>
+							</details>
 						</>
 					)}
 				</>

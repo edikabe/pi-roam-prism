@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
 import { openConversation } from "./conversation.ts";
-import { root, shot, shown, stage, toggle } from "./page.ts";
+import { root, shot, shown, stage, toggle, workSection } from "./page.ts";
 
 test(
 	"Universal Focus · plain Coding, Terminal, hidden live pane and optional Pulse",
@@ -30,6 +30,7 @@ test(
 			const configure = async (control: string) => {
 				await b.click("[data-account]");
 				await b.click('[data-me-section="prism"]');
+				if (control !== toggle) await b.click(workSection);
 				await b.wait(shown(control));
 				await b.click(control);
 				await b.click("[data-me-close]");

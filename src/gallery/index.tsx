@@ -1,12 +1,5 @@
-import {
-	ArrowBackIcon,
-	AutoAwesomeIcon,
-	RowList,
-	SwitchRow,
-	useMessages,
-	usePageSlot,
-} from "@earendil-works/pi-roam/v1/web";
-import { useLayoutEffect, useRef, useState } from "react";
+import { ArrowBackIcon, RowList, SwitchRow, useMessages, usePageSlot } from "@earendil-works/pi-roam/v1/web";
+import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import {
 	adjacent,
 	type Collection,
@@ -19,6 +12,7 @@ import {
 import { messages } from "../messages.ts";
 import { favoritesSlot } from "../store.ts";
 import { defaultTheme, type State } from "../theme.ts";
+import art from "../themes.module.css";
 import { Heart, Steps } from "./controls.tsx";
 import styles from "./gallery.module.css";
 import { Preview } from "./preview.tsx";
@@ -29,7 +23,9 @@ export function Gallery({
 	look,
 	apply,
 	enable,
+	children,
 }: {
+	children: ReactNode;
 	look: State;
 	apply: (theme: Theme) => void;
 	enable: (on: boolean) => void;
@@ -75,6 +71,22 @@ export function Gallery({
 		setFavorites((current) => toggleFavorite(current, theme));
 	}
 	const count = (length: number) => t("themeCount", length.toLocaleString(locale));
+	const heading = shelf ? (
+		<button
+			type="button"
+			data-prism-back=""
+			className={styles.back}
+			aria-label={t("backTo", t(preview ? title : "collections"))}
+			onClick={() => (preview ? closePreview() : open(null))}
+		>
+			<ArrowBackIcon />
+			{t(preview ? title : "collections")}
+		</button>
+	) : (
+		<strong>
+			{t("collections")} <small>{count(themes.length)}</small>
+		</strong>
+	);
 	return (
 		<section
 			ref={gallery}
@@ -93,49 +105,43 @@ export function Gallery({
 			}}
 		>
 			{!preview && (
-				<RowList>
-					<SwitchRow
-						data={{ "data-prism-enable": "" }}
-						Icon={AutoAwesomeIcon}
-						label={look ? t("activeTheme", t(look.theme)) : t("enable", t(defaultTheme))}
-						description={t("hint")}
-						checked={!!look}
-						onChange={enable}
+				<div className={styles.current}>
+					<span
+						className={`${art.picture} ${styles.swatch}`}
+						data-scene={look?.theme ?? defaultTheme}
+						aria-hidden="true"
 					/>
-				</RowList>
+					<RowList>
+						<SwitchRow
+							data={{ "data-prism-enable": "" }}
+							label={look ? t("activeTheme", t(look.theme)) : t("enable", t(defaultTheme))}
+							description={t(look ? "resetHint" : "hint")}
+							checked={!!look}
+							onChange={enable}
+						/>
+					</RowList>
+				</div>
 			)}
-			<div className={styles.bar}>
-				{shelf ? (
-					<button
-						type="button"
-						data-prism-back=""
-						className={styles.back}
-						aria-label={t("backTo", t(preview ? title : "collections"))}
-						onClick={() => (preview ? closePreview() : open(null))}
-					>
-						<ArrowBackIcon />
-						{t(preview ? title : "collections")}
-					</button>
-				) : (
-					<strong>
-						{t("collections")} <small>{count(themes.length)}</small>
-					</strong>
-				)}
-				{!preview && shelf !== "favorites" && (
-					<button
-						type="button"
-						className={styles.favorites}
-						data-prism-favorites=""
-						data-saved={favorites.length > 0 || undefined}
-						onClick={() => open("favorites")}
-					>
-						<Heart />
-						{t("favorites")} {favorites.length.toLocaleString(locale)}
-					</button>
-				)}
-			</div>
+			{!preview && (
+				<div className={styles.bar}>
+					{heading}
+					{shelf !== "favorites" && (
+						<button
+							type="button"
+							className={styles.favorites}
+							data-prism-favorites=""
+							data-saved={favorites.length > 0 || undefined}
+							onClick={() => open("favorites")}
+						>
+							<Heart />
+							{t("favorites")} {favorites.length > 0 && favorites.length.toLocaleString(locale)}
+						</button>
+					)}
+				</div>
+			)}
 			{preview ? (
 				<Preview
+					back={heading}
 					theme={preview}
 					look={look}
 					items={items}
@@ -162,6 +168,7 @@ export function Gallery({
 					<Tiles items={items} activeTheme={look?.theme} favorites={favorites} inspect={inspect} toggle={toggle} />
 				</>
 			)}
+			{!preview && children}
 		</section>
 	);
 }

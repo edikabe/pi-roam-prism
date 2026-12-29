@@ -7,7 +7,7 @@ import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
 import { themes } from "../src/theme.ts";
-import { chooseTheme, pref, root, route, shot, shown, stage, toggle } from "./page.ts";
+import { chooseTheme, pref, root, route, shot, shown, stage, toggle, workSection } from "./page.ts";
 
 const marker = '[data-prism="aurora"]';
 const clean = `!document.querySelector('${marker}') && !getComputedStyle(document.body).getPropertyValue('--prism-power')`;
@@ -29,6 +29,7 @@ test(
 			await b.wait(shown(toggle));
 			await b.click(toggle);
 			await b.wait(`!!document.querySelector('${marker}')`);
+			await b.click(workSection);
 			await b.click("[data-prism-island-enable]");
 
 			await b.click("[data-prism-clear]");
@@ -42,6 +43,7 @@ test(
 			await page.open(route);
 			await b.wait(shown(toggle));
 			await b.wait(`!!document.querySelector('${marker}')`);
+			await b.click(workSection);
 			await b.wait(shown("[data-prism-island-enable]"));
 			await b.wait(shown('[data-prism-clear][aria-checked="true"]'));
 			assert.deepEqual(b.errors, []);
@@ -89,11 +91,12 @@ test(
 			await b.wait(shown("[data-tuning-grouped]"));
 			await b.wait(shown(glyph));
 			await b.click('[data-me-section="prism"]');
-			await b.wait(shown('[data-prism-tuning="yes"]'));
+			await b.wait(shown(toggle));
 			await b.settled(toggle);
 			const capture = `(()=>{const rail=document.querySelector('[data-coding-rail]');const icon=document.querySelector('${glyph}');return {entries:[...rail.querySelectorAll('button,a,[data-tuning-group]')].map(e=>[e.textContent,e.getAttribute('aria-expanded'),...['x','y','width','height'].map(p=>e.getBoundingClientRect()[p])]),icon:icon.outerHTML,color:getComputedStyle(icon).color}})()`;
 			const before = await b.evaluate(capture);
 			await b.click(toggle);
+			await b.wait(shown('[data-prism-tuning="yes"]'));
 			await b.click("[data-prism-icons]");
 			await b.click('[data-prism-level="vivid"]');
 			for (const theme of themes) {

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
 import { openConversation } from "./conversation.ts";
-import { apply, collection, pref, root, shot, shown, stage, toggle } from "./page.ts";
+import { apply, collection, pref, root, shot, shown, stage, themeSection, toggle, workSection } from "./page.ts";
 
 const tuning = process.env.PRISM_TUNING;
 const enable = "[data-prism-island-enable]",
@@ -59,7 +59,7 @@ for (const grouped of [false, true])
 				const configure = async (...selectors: string[]) => {
 					await b.click("[data-account]");
 					await b.click('[data-me-section="prism"]');
-					await b.wait(shown(enable));
+					if (selectors[0] === enable || selectors[0] === clear) await b.click(workSection);
 					for (const selector of selectors) await b.click(selector);
 					await b.click("[data-me-close]");
 					await b.wait(`!document.querySelector('[data-prism-panel]')`);
@@ -100,16 +100,19 @@ for (const grouped of [false, true])
 				await shot(page, `single-${grouped}`);
 				await b.click("[data-account]");
 				await b.click('[data-me-section="prism"]');
+				await b.click(workSection);
 				await b.wait(shown(clear));
 				assert.equal(
 					await b.evaluate(`document.querySelector('[data-prism-clear]').getAttribute('aria-checked')`),
 					"false",
 				);
 				await pref(page, "language", "en");
-				await b.wait(shown('[data-prism-island-panel][aria-label="Layout · Islands"]'));
-				await b.wait(`document.querySelector('[data-prism-island-panel]').textContent.includes('Sharp landscape')`);
+				await b.wait(shown('[data-prism-island-panel][aria-label="Islands"]'));
+				await b.wait(
+					`document.querySelector('[data-prism-island-panel]').textContent.includes('Sharp background')`,
+				);
 				await pref(page, "language", "fr");
-				await b.wait(shown('[data-prism-island-panel][aria-label="Disposition · Îlots"]'));
+				await b.wait(shown('[data-prism-island-panel][aria-label="Îlots"]'));
 				await b.evaluate(
 					`(document.querySelector('[data-prism-island-panel]').scrollIntoView({block:'end',behavior:'instant'}),true)`,
 				);
@@ -310,7 +313,8 @@ test("Reload restores Islands and Focus options independently of the theme", { s
 			b.evaluate(
 				`Array.from(document.querySelectorAll('${enable},${clear},${rail},${minimal}'),e=>e.getAttribute('aria-checked'))`,
 			);
-		for (const q of [toggle, enable, clear, rail, minimal, toggle]) await b.click(q);
+		for (const q of [toggle, workSection, enable, clear, rail, minimal, themeSection, toggle, workSection])
+			await b.click(q);
 		await b.reload();
 		await b.wait(shown(enable));
 		assert.deepEqual(await checked(), ["true", "true", "true", "true"]);
@@ -320,7 +324,7 @@ test("Reload restores Islands and Focus options independently of the theme", { s
 		);
 		await b.click("[data-account]");
 		await b.click('[data-me-section="prism"]');
-		for (const q of [enable, rail, minimal]) await b.click(q);
+		for (const q of [workSection, enable, rail, minimal]) await b.click(q);
 		await b.reload();
 		await b.wait(shown(enable));
 		assert.deepEqual(await checked(), ["false", "false", "false"]);

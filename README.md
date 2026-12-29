@@ -8,9 +8,11 @@ Prism adds **24 themes in four collections** to Pi Roam. It keeps Pi Roam’s ow
 
 For an existing local folder installation, use **Plugins → Prism → Check again**. Requires Pi Roam 1.12.0-compatible APIs. Tuning is optional.
 
+Open **Your preferences → Prism**. **Themes** opens first. On wide screens, **Workspace** groups Islands and Focus. Open the help below each group for instructions and shortcuts. Switching sections keeps your preview open without applying it. Narrow windows go straight to themes.
+
 ## Choose a theme
 
-1. Open **Your preferences → Prism** and select a collection cover. Use the arrows to move between collections, or **Collections** to go back.
+1. In **Themes**, select a collection cover. Use the arrows to move between collections, or **Collections** to go back.
 2. Open a thumbnail and compare **Artwork**, **Dark** and **Light**. These are local previews, not changes to Pi’s color scheme. Use the arrow buttons or the ← and → keys to browse themes within this collection.
 3. Choose **Enable** or **Switch to** with the theme’s name. Switching preserves intensity and icon tint. Browsing never replaces the active theme.
 
@@ -23,9 +25,9 @@ For an existing local folder installation, use **Plugins → Prism → Check aga
 
 Use the heart on a thumbnail or preview to add or remove a theme from **Favorites**, shared across collections for your account in this browser. Removing a favorite does not turn off its theme.
 
-The switch above the gallery turns off the active theme and clears its saved intensity and icon tint. When off, it offers Aurora as a shortcut. Favorites, Focus and Islands settings remain intact. Existing landscape choices carry over. The four split designs in Geometry have a fixed center seam, independent of pane dividers.
+When a theme is active, adjust its intensity and icon tint below the collections. These controls are hidden while previewing another design. The switch above the gallery turns off the active theme and clears its saved intensity and icon tint. When off, it offers Aurora as a shortcut. Favorites, Focus and Islands settings remain intact. Existing landscape choices carry over. The four split designs in Geometry have a fixed center seam, independent of pane dividers.
 
-[Collections](docs/screenshots/collections-en.png) · [Dark preview](docs/screenshots/preview-en.png)
+[Collections](docs/screenshots/collections-en.png) · [Dark preview](docs/screenshots/preview-en.png) · [Phone layout](docs/screenshots/themes-phone-fr.png) (French)
 
 ## Focus on a pane or island
 
@@ -40,13 +42,13 @@ When panes share an island, use the attached **▾** to choose **This pane only*
 
 **Escape** exits if Pi hasn’t used it first. It may close a menu or stop a reply with an empty composer. **Use the button or shortcut to keep a reply running.** An embedded page or terminal may handle its own keys.
 
-Under **Your preferences → Prism → Layout · Focus**, keep the sidebar visible or hide single-tab bars. Focus controls and the account stay accessible. Both settings are saved in this browser independently of the theme. The focused pane is not saved. Prism leaves ambiguous navigation visible and skips unsupported or competing layouts.
+Under **Your preferences → Prism → Workspace → Focus mode**, keep the sidebar visible or hide single-tab bars. Focus controls and the account stay accessible. Both settings are saved in this browser independently of the theme. The focused pane is not saved. Prism leaves ambiguous navigation visible and skips unsupported or competing layouts.
 
 [Level picker](docs/screenshots/focus-levels-fr.png) · [Focus](docs/screenshots/focus-on-fr.png) · [Sidebar kept, tabs hidden](docs/screenshots/focus-minimal-fr.png) · [Settings](docs/screenshots/focus-settings-fr.png) (French test session).
 
 ## Compose islands in a Coding session
 
-Turn on **Your preferences → Prism → Layout · Islands → Enable islands**. In a tab bar, use **Arrange this island** (the split rectangle that replaces Pi’s **+**). First choose a destination, then a view offered by the session:
+Turn on **Your preferences → Prism → Workspace → Islands → Enable islands**. In a tab bar, use **Arrange this island** (the split rectangle that replaces Pi’s **+**). First choose a destination, then a view offered by the session:
 
 - **New island** (default) opens a separate frame in the grid, not a floating window.
 - **Split right** or **Split below** opens the view next to the selected pane inside the same island. Repeat from any pane to create nested splits. For example, open Files to the right of the conversation, then Session info below Files. All three panes share one outline and the dividers remain resizable.
@@ -58,7 +60,7 @@ A [dot on the button](docs/screenshots/unopened-fr.png) marks unopened session i
 
 To group two existing single-pane islands that share a full edge, choose **Group with** and the neighbouring pane. Pi manages dragging, resizing, opening and moving tabs. Those changes survive turning off Islands. Prism only remembers these links while the grid stays mounted and neighbours remain eligible. Focus pauses island styling and arrangement, not the links between panes. When arrangement is off or paused (for example during Focus or native zoom), Pi’s **+** returns to visible tab bars.
 
-**Sharp landscape** starts off for frosted glass. Turn it on to see the landscape sharply behind the conversation. Without a theme, islands use Pi’s colors. Both switches are saved in this browser. Turning Islands off preserves the sharpness setting.
+**Sharp background** starts off for frosted glass. Turn it on to see the landscape sharply behind the conversation. Without a theme, islands use Pi’s colors. Both switches are saved in this browser. Turning Islands off preserves the sharpness setting.
 
 The outer margins reduce the height available for navigation but keep the sidebar width and controls. Islands require the native layout and tabs, at least 48rem of window width and 36rem of height. Forced colors and increased contrast suspend them. When the browser reports reduced transparency, the islands stay available with solid backgrounds and remember the sharpness choice. An unrecognized preference does not block the controls.
 
@@ -90,7 +92,7 @@ With a theme or Islands active, a pending Admin request in the conversation stan
 
 **Light intensity** offers Soft, Balanced (default) or Vivid. Built-in themes and surface tints follow Pi’s light and dark modes. A veil helps keep text readable. Opaque native surfaces can cover the artwork. Themes alone do not add margins or frost the workspace. Themes use no external wallpaper, animation or third-party requests.
 
-**Adaptive icons** is off by default. It tints secondary icons, including access marks, but does not replace drawings, emojis or custom Tuning folder colors. Tuning is optional. Prism recognizes its public preferences section but never takes over navigation. Changes made to Tuning while a theme is on still apply afterwards.
+**Tint icons** is off by default. It tints secondary icons, including access marks, but does not replace drawings, emojis or custom Tuning folder colors. Tuning is optional. Prism recognizes its public preferences section but never takes over navigation. Changes made to Tuning while a theme is on still apply afterwards.
 
 Requires Pi Roam 1.12.0-compatible APIs and CSS `:has()`, `light-dark()` and `color-mix()`. The page effects are suppressed in forced colors or increased contrast.
 

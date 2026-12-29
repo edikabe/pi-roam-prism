@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
 import { openConversation } from "./conversation.ts";
-import { pref, root, shot, shown } from "./page.ts";
+import { pref, root, shot, shown, workSection } from "./page.ts";
 
 test(
 	"One session mixes side-by-side and stacked pairs, independent islands and tabs",
@@ -23,6 +23,7 @@ test(
 			await openConversation(page, "native");
 			await b.click("[data-account]");
 			await b.click('[data-me-section="prism"]');
+			await b.click(workSection);
 			await b.click("[data-prism-island-enable]");
 			await b.click("[data-me-close]");
 			const chat = "[data-message]",
@@ -113,6 +114,7 @@ test(
 			assert.equal(await b.evaluate(`document.querySelectorAll('[data-prism-compose]').length`), 5);
 			await b.click("[data-account]");
 			await b.click('[data-me-section="prism"]');
+			await b.click(workSection);
 			await b.click("[data-prism-island-enable]");
 			await b.click("[data-me-close]");
 			await b.wait(`!document.querySelector('[data-prism-compose]')`);
@@ -139,6 +141,7 @@ test("Opening a tab over the conversation and extracting it keeps the draft", { 
 		await openConversation(page, "native");
 		await b.click("[data-account]");
 		await b.click('[data-me-section="prism"]');
+		await b.click(workSection);
 		await b.click("[data-prism-island-enable]");
 		await b.click("[data-me-close]");
 		await b.evaluate(`(window.chat=document.querySelector('[data-message]'),true)`);

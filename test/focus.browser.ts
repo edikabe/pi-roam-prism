@@ -11,7 +11,7 @@ import {
 	TEST_MODEL_PROVIDER,
 } from "@earendil-works/pi-roam/v1/testing";
 import { openConversation } from "./conversation.ts";
-import { pref, root, shot, shown, stage, toggle } from "./page.ts";
+import { pref, root, shot, shown, stage, themeSection, toggle, workSection } from "./page.ts";
 
 const tuning = process.env.PRISM_TUNING;
 const other = join(import.meta.dirname, "fixtures/other");
@@ -108,9 +108,11 @@ async function conflict(page: OpenedPage, variant: string) {
 	assert.equal(await b.evaluate(`document.querySelector('[data-message]').textContent`), "Et pour les randonnées ?");
 	await b.click("[data-account]");
 	await b.click('[data-me-section="prism"]');
+	await b.click(workSection);
 	await b.wait(shown("[data-prism-layout]"));
 	assert.equal(await b.evaluate(shown("[data-prism-keep-rail]")), false);
 	assert.equal(await b.evaluate(shown("[data-prism-island-enable]")), false);
+	await b.click(themeSection);
 	await b.click(toggle);
 	await b.wait(`!document.querySelector('[data-prism]')`);
 	await b.click("[data-me-close]");
@@ -223,11 +225,12 @@ async function exercise(page: OpenedPage, variant: string, dest: string, width: 
 	const settings = async () => {
 		await b.click("[data-account]");
 		await b.click('[data-me-section="prism"]');
+		await b.click(workSection);
 		await b.wait(shown("[data-prism-keep-rail]"));
 		await pref(page, "language", "en");
-		await b.wait(shown('[data-prism-layout][aria-label="Layout · Focus"]'));
+		await b.wait(shown('[data-prism-layout][aria-label="Focus mode"]'));
 		await pref(page, "language", "fr");
-		await b.wait(shown('[data-prism-layout][aria-label="Disposition · Focus"]'));
+		await b.wait(shown('[data-prism-layout][aria-label="Mode Focus"]'));
 		await b.click("[data-prism-keep-rail]");
 		await b.click("[data-prism-minimal]");
 		await b.settled("[data-prism-minimal]");

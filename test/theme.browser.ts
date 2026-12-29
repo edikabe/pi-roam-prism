@@ -19,13 +19,14 @@ for (const viewport of [DESKTOP, { width: 820, height: 1180, phone: true }])
 				await b.wait(`document.querySelector('[data-prism-panel]').textContent.includes('Enable Aurora')`);
 				await pref(page, "language", "fr");
 				await b.wait(`document.querySelector('[data-prism-panel]').textContent.includes('Activer Aurora')`);
-				assert.equal(await b.evaluate(shown('[data-prism-tuning="no"]')), true);
+
 				for (const mode of ["dark", "light"]) {
 					await pref(page, "theme", mode);
 					await b.wait(`document.documentElement.dataset.colorScheme==='${mode}'`);
 					const before = await b.evaluate<string[]>(style);
 					await b.click(toggle);
 					await b.wait(shown('[data-prism-level="balanced"][aria-pressed="true"]'));
+					assert.equal(await b.evaluate(shown('[data-prism-tuning="yes"]')), false);
 					const active = await b.evaluate<string[]>(style);
 					assert.match(active[1], /radial-gradient/);
 					assert.notEqual(before[0], active[0]);

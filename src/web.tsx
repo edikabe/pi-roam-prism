@@ -28,7 +28,7 @@ export default defineFacet((host, self) => {
 		name: "prism",
 		title: messages.message("title"),
 		icon: PrismIcon,
-		component: () => <Panel />,
+		component: Panel,
 	});
 	pageHold(self, () => <Marker />);
 });

@@ -8,9 +8,11 @@ Prism propose **24 thèmes en quatre collections** pour Pi Roam. Les panneaux et
 
 Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Prism nécessite des API compatibles avec Pi Roam 1.12.0. Tuning est facultatif.
 
+Ouvrez **Vos préférences → Prism**. Vous arrivez dans **Thèmes**. Sur grand écran, **Espace de travail** regroupe les îlots et le mode Focus. Dépliez l’aide sous chaque groupe pour voir le mode d’emploi et les raccourcis. Passer d’une rubrique à l’autre conserve votre aperçu sans appliquer le thème. Sur petit écran, seuls les thèmes s’affichent.
+
 ## Choisir un thème
 
-1. Ouvrez **Vos préférences → Prism** et sélectionnez la couverture d’une collection. Utilisez les flèches pour passer d’une collection à l’autre ou **Collections** pour revenir à l’accueil.
+1. Dans **Thèmes**, sélectionnez la couverture d’une collection. Utilisez les flèches pour passer d’une collection à l’autre ou **Collections** pour revenir à l’accueil.
 2. Ouvrez une vignette et comparez **Fond**, **Sombre** et **Clair**. Ces aperçus ne modifient pas le mode de couleur de Pi. Parcourez les thèmes de la collection avec les flèches à l’écran ou les touches ← et →.
 3. Choisissez **Activer** ou **Passer à** avec le nom du thème. Le changement conserve l’intensité et la teinte des icônes. La navigation seule ne remplace jamais le thème actif.
 
@@ -23,9 +25,9 @@ Pour une installation locale existante, utilisez **Plugins → Prism → Vérifi
 
 Le cœur sur une vignette ou un aperçu ajoute ou retire un thème des **Favoris**. Cette liste commune aux quatre collections est mémorisée pour votre compte dans ce navigateur. Retirer un favori ne désactive pas le thème.
 
-L’interrupteur au-dessus de la galerie désactive le thème actif et efface les réglages d’intensité et de teinte des icônes. Une fois désactivé, il propose Aurora en accès direct. Les favoris et les réglages de Focus et des îlots restent intacts. Les paysages déjà sélectionnés sont conservés à la mise à jour. La séparation centrale des quatre motifs bicolores de Géométrie est fixe et indépendante des séparateurs de panneaux.
+Une fois le thème activé, réglez son intensité et la teinte des icônes sous les collections. Ces commandes disparaissent pendant un aperçu. L’interrupteur au-dessus de la galerie désactive le thème actif et efface les réglages d’intensité et de teinte des icônes. Une fois désactivé, il propose Aurora en accès direct. Les favoris et les réglages de Focus et des îlots restent intacts. Les paysages déjà sélectionnés sont conservés à la mise à jour. La séparation centrale des quatre motifs bicolores de Géométrie est fixe et indépendante des séparateurs de panneaux.
 
-[Collections](docs/screenshots/preferences-fr.png) · [Aperçu clair](docs/screenshots/preview-fr.png)
+[Collections](docs/screenshots/preferences-fr.png) · [Aperçu clair](docs/screenshots/preview-fr.png) · [Sur téléphone](docs/screenshots/themes-phone-fr.png)
 
 ## Agrandir un panneau ou un îlot
 
@@ -40,13 +42,13 @@ Quand plusieurs panneaux partagent un îlot, la flèche **▾** accolée propose
 
 **Échap** quitte Focus si Pi ne l’utilise pas d’abord. La touche peut fermer un menu ou arrêter une réponse si le champ de saisie est vide. **Pour laisser la réponse continuer, utilisez le bouton ou le raccourci.** Une page intégrée ou un terminal peut intercepter les touches.
 
-Dans **Vos préférences → Prism → Disposition · Focus**, gardez la barre latérale visible ou masquez les barres à un seul onglet. Les commandes de Focus et le compte restent accessibles. Les deux options sont mémorisées dans ce navigateur indépendamment du thème, mais pas le panneau agrandi. Prism laisse la navigation visible en cas de doute et s’abstient si la grille est incompatible ou déjà remplacée.
+Dans **Vos préférences → Prism → Espace de travail → Mode Focus**, gardez la barre latérale visible ou masquez les barres à un seul onglet. Les commandes de Focus et le compte restent accessibles. Les deux options sont mémorisées dans ce navigateur indépendamment du thème, mais pas le panneau agrandi. Prism laisse la navigation visible en cas de doute et s’abstient si la grille est incompatible ou déjà remplacée.
 
 [Choix du niveau](docs/screenshots/focus-levels-fr.png) · [Focus](docs/screenshots/focus-on-fr.png) · [Barre latérale visible, onglets masqués](docs/screenshots/focus-minimal-fr.png) · [Réglages](docs/screenshots/focus-settings-fr.png).
 
 ## Composer des îlots dans une session Coding
 
-Activez **Vos préférences → Prism → Disposition · Îlots → Activer les îlots**. Dans une barre d’onglets, cliquez sur **Composer cet îlot** (le rectangle divisé qui remplace le **+** de Pi). Choisissez d’abord une destination, puis une vue proposée par la session :
+Activez **Vos préférences → Prism → Espace de travail → Îlots → Activer les îlots**. Dans une barre d’onglets, cliquez sur **Composer cet îlot** (le rectangle divisé qui remplace le **+** de Pi). Choisissez d’abord une destination, puis une vue proposée par la session :
 
 - **Nouvel îlot** (par défaut) ouvre un cadre séparé dans la grille, pas une fenêtre flottante.
 - **Split · à droite** ou **Split · dessous** ouvre la vue à côté du panneau choisi dans le même îlot. Répétez l’opération depuis n’importe quel panneau pour imbriquer les divisions. Par exemple, ouvrez Fichiers à droite de la discussion, puis Infos de session sous Fichiers. Les trois panneaux partagent un seul contour et les séparateurs restent redimensionnables.
@@ -58,7 +60,7 @@ Un [point sur le bouton](docs/screenshots/unopened-fr.png) signale les élément
 
 Pour réunir deux îlots à un seul panneau qui partagent un bord entier, choisissez **Associer au panneau** dans la direction du voisin. Pi gère les glissements, redimensionnements, ouvertures et déplacements d’onglets. Ces changements restent en place à la désactivation des îlots. Prism ne garde les associations que tant que la grille reste affichée et les panneaux voisins compatibles. Focus suspend l’habillage et les commandes de composition, mais conserve les associations. Quand la composition est désactivée ou suspendue (Focus ou zoom natif, par exemple), le **+** de Pi reprend sa place dans les barres visibles.
 
-**Paysage net** est désactivé par défaut pour un effet de verre dépoli. Activez-le pour voir le paysage net derrière la discussion. Sans thème, les îlots reprennent les couleurs de Pi. Les deux options sont mémorisées dans ce navigateur. Désactiver les îlots conserve le choix de netteté.
+L’option **Fond net** est désactivée par défaut pour un effet de verre dépoli. Activez-la pour voir le fond sans flou derrière la discussion. Sans thème, les îlots reprennent les couleurs de Pi. Les deux options sont mémorisées dans ce navigateur. Désactiver les îlots conserve le choix de netteté.
 
 Les marges extérieures réduisent la hauteur disponible pour la navigation, mais conservent sa largeur et ses commandes. Les îlots nécessitent une grille et des onglets natifs, au moins 48rem de largeur et 36rem de hauteur de fenêtre. Les couleurs forcées et le contraste renforcé suspendent les îlots. Quand le navigateur signale une réduction de transparence, les îlots restent disponibles avec des fonds opaques et conservent le choix de netteté. Une préférence non reconnue ne bloque pas les commandes.
 
@@ -90,7 +92,7 @@ Avec un thème ou les îlots actifs, une demande de droits administrateur en att
 
 **Intensité lumineuse** propose Douce, Équilibrée (par défaut) ou Vive. Les thèmes intégrés et les teintes des surfaces suivent les modes clair et sombre de Pi. Un voile protège la lisibilité du texte. Les surfaces natives opaques peuvent masquer le décor. Un thème seul n’ajoute ni marges ni verre dépoli à l’espace de travail. Les thèmes n’utilisent aucun fond externe, aucune animation ni requête vers un service tiers.
 
-**Icônes adaptatives** est désactivé par défaut. Cette option nuance les icônes secondaires, y compris les cadenas, sans remplacer les dessins, les emojis ou les couleurs personnalisées des dossiers Tuning. Tuning est facultatif. Prism reconnaît sa section publique de préférences mais ne prend jamais la main sur la navigation. Les réglages de Tuning modifiés pendant l’utilisation d’un thème restent effectifs après sa désactivation.
+L’option **Teinter les icônes** est désactivée par défaut. Elle nuance les icônes secondaires, y compris les cadenas, sans remplacer les dessins, les emojis ou les couleurs personnalisées des dossiers Tuning. Tuning est facultatif. Prism reconnaît sa section publique de préférences mais ne prend jamais la main sur la navigation. Les réglages de Tuning modifiés pendant l’utilisation d’un thème restent effectifs après sa désactivation.
 
 Nécessite des API compatibles avec Pi Roam 1.12.0 et les fonctions CSS `:has()`, `light-dark()` et `color-mix()`. Les effets sur la page sont suspendus en couleurs forcées ou en contraste renforcé.
 

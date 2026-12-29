@@ -13,6 +13,12 @@
 - [x] Reproduce the blank GitHub profile, confirm framing denial and test the explicit browser action for github.com without changing GitHub Pages.
 - [x] Julien tested and approved desktop web links, including the GitHub fallback to the default browser.
 
+## In progress — simpler preferences (local build, not published)
+
+- [x] Put Themes first, with compact covers and a separate Workspace for Islands and Focus. Show instructions and shortcuts on demand. Skip unavailable workspace controls on narrow screens.
+- [x] Check navigation by keyboard, preview continuity, English/French switching, contrast, direct links and resizing in isolated Chromium. Keep all existing settings and defaults.
+- [x] Julien tested and approved the new preference layout, with Themes and Workspace separated.
+
 ## In progress — theme collections (local build, not published)
 
 - [x] Group the 24 designs from Julien’s chosen mockup into Geometry, Astrology, Cooking and Landscapes. Keep the eight original IDs and artwork. Use the mockup’s fixed midpoint for the four split designs.

@@ -21,11 +21,10 @@ for (const viewport of [DESKTOP, { width: 390, height: 844, phone: true }])
 			await b.wait(shown(toggle));
 			await b.wait(`document.documentElement.dataset.colorScheme==='dark'`);
 			if (viewport.width === 390) {
+				assert.equal(await b.evaluate(shown("[data-prism-section]")), false);
 				assert.equal(await b.evaluate(shown("[data-prism-keep-rail]")), false);
 				assert.equal(await b.evaluate(shown("[data-prism-island-enable]")), false);
-				assert.ok(
-					await b.evaluate(`document.querySelector('[data-prism-layout]').textContent.includes('wide Coding')`),
-				);
+				assert.equal(await b.evaluate(shown("[data-prism-wide-only]")), false);
 			}
 			const before = await b.evaluate(effect);
 			for (const c of collections) assert.ok(await b.evaluate(shown(collection(c.id))));

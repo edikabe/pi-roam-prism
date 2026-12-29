@@ -7,6 +7,8 @@ import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
 import type { OpenedPage } from "@earendil-works/pi-roam/v1/testing";
 import { collections, type Theme } from "../src/collections.ts";
 export const route = "/?app=pi.coding.app&modal=pi.chrome.me/prism";
+export const themeSection = '[data-prism-section="themes"]';
+export const workSection = '[data-prism-section="workspace"]';
 export const toggle = "[data-prism-enable]";
 export const shown = (q: string) => `document.querySelector('${q}')?.getClientRects().length > 0`;
 export let root: string;

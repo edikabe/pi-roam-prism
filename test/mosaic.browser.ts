@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
 import { openConversation } from "./conversation.ts";
-import { pref, root, shot, shown, stage } from "./page.ts";
+import { pref, root, shot, shown, stage, workSection } from "./page.ts";
 
 test(
 	"Mosaic: preview, keyboard, native split, drag across islands and cancellation",
@@ -29,6 +29,7 @@ test(
 			await openConversation(page, tuning ? "grouped" : "native");
 			await b.click("[data-account]");
 			await b.click('[data-me-section="prism"]');
+			await b.click(workSection);
 			await b.click("[data-prism-island-enable]");
 			await b.click("[data-me-close]");
 			const chat = "[data-message]",

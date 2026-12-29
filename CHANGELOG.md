@@ -5,6 +5,11 @@
 - On desktop (at least 1,024 px wide with a fine, hovering pointer), open external web links in new islands by default while Islands are active. Smaller and touch-first devices keep native links. Right-click to open in the default browser or split right or below the source pane. Keep an external action above each sandboxed preview, including for sites that refuse embedding.
 - Show a browser action and an explanation instead of a blank frame for github.com links. Keep GitHub Pages eligible for previews.
 
+## Unreleased — Preferences
+
+- Separate Themes from Workspace. Show four compact covers across on wide screens, keep the current preview when changing sections, and hide live adjustments in previews. Narrow screens open Themes directly.
+- Group Islands and Focus in Workspace, with shorter labels, expandable instructions and keyboard shortcuts. No stored preferences or default values change.
+
 ## Unreleased — Collections
 
 - Browse 24 themes in Geometry, Astrology, Cooking and Landscapes. Keep all eight previous landscapes and add sixteen local SVG designs.

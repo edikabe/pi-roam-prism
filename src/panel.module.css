@@ -1,60 +1,87 @@
 .panel {
 	container-type: inline-size;
 	display: grid;
-	gap: 0.8rem;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.35rem;
 	min-inline-size: 0;
-}
-.controls {
-	display: grid;
-	gap: 0.8rem;
-	min-width: 0;
-}
-.levels {
-	padding: 0;
-	border: none;
-	min-inline-size: 0;
-	margin: 0;
-}
-.levels legend {
-	font: var(--semantic-typography-ui-primary);
-	margin-block-end: 0.55rem;
-}
-.levels div {
-	display: grid;
-	gap: 0.4rem;
-	grid-template-columns: repeat(auto-fit, minmax(min(6.6rem, 100%), 1fr));
-}
-.levels button {
-	font: var(--semantic-typography-ui-primary);
-	min-block-size: 2.75rem;
-	background: transparent;
-	color: var(--semantic-color-text-primary);
-	border-radius: var(--semantic-dimension-radius-medium);
-	border: 1px solid var(--semantic-color-border-primary);
-	cursor: pointer;
-	padding: 0.4rem;
+	padding-block-end: 1rem;
 	overflow-wrap: anywhere;
 }
-.levels button:hover {
+.sections {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+.sections button {
+	font: var(--semantic-typography-ui-primary);
+	color: var(--semantic-color-text-secondary);
+	min-block-size: 2.75rem;
+	cursor: pointer;
+	padding: 0.5rem 0.38rem;
+	background: transparent;
+	border: 0;
+	border-block-end: 3px solid transparent;
+}
+.sections button:hover {
+	color: var(--semantic-color-text-primary);
 	background: var(--semantic-color-background-fill-secondary-hover);
 }
-.levels button[aria-pressed="true"] {
-	border-color: var(--semantic-color-focus-ring);
-	box-shadow: inset 0 0 0 1px var(--semantic-color-focus-ring);
-	background: var(--semantic-color-background-fill-secondary);
+.sections button[aria-current] {
+	color: var(--semantic-color-text-primary);
+	border-block-end-color: currentColor;
+	font-weight: 600;
 }
-.levels button:focus-visible {
+.sections button:focus-visible,
+.workspace summary:focus-visible {
 	outline: 2px solid var(--semantic-color-focus-ring);
 	outline-offset: 2px;
+	border-radius: var(--semantic-dimension-radius-small);
 }
-.note,
-.contrast,
+.workspace {
+	display: grid;
+	gap: 1.8rem;
+}
+.workspace section {
+	display: grid;
+	min-inline-size: 0;
+	gap: 0.75rem;
+}
+.workspace h3 {
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+}
+.workspace p,
+.workspace summary,
+.widthHint,
 .unsupported {
 	font: var(--semantic-typography-ui-secondary);
 	color: var(--semantic-color-text-secondary);
 	margin: 0;
 }
-.contrast,
+.workspace summary {
+	cursor: pointer;
+	color: var(--semantic-color-text-primary);
+	padding-block: 0.7rem;
+}
+.workspace summary:hover {
+	text-decoration: underline;
+}
+.workspace details p {
+	max-inline-size: 65ch;
+	line-height: 1.55;
+}
+.workspace details p + p {
+	margin-block-start: 0.65rem;
+}
+.workspace kbd {
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	padding: 0.15rem 0.4rem;
+	margin-inline-start: 0.5rem;
+	font: inherit;
+}
 .unsupported {
 	display: none;
 }
@@ -67,10 +94,7 @@
 	}
 }
 @media (forced-colors: active), (prefers-contrast: more) {
-	.contrast {
-		display: block;
-	}
-	.levels button[aria-pressed="true"] {
+	.sections button[aria-current] {
 		text-decoration: underline;
 	}
 }
