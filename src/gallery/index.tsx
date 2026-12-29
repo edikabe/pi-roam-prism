@@ -11,8 +11,11 @@ import {
 } from "../collections.ts";
 import { messages } from "../messages.ts";
 import { favoritesSlot } from "../store.ts";
-import { defaultTheme, type State } from "../theme.ts";
+import { defaultTheme } from "../theme.ts";
 import art from "../themes.module.css";
+import { artwork } from "../workshop/artwork.ts";
+import { Workshop } from "../workshop/index.tsx";
+import type { Studio } from "../workshop/studio.ts";
 import { Heart, Steps } from "./controls.tsx";
 import styles from "./gallery.module.css";
 import { Preview } from "./preview.tsx";
@@ -20,17 +23,21 @@ import { Covers, Tiles } from "./tiles.tsx";
 
 type Shelf = Collection | "favorites";
 export function Gallery({
-	look,
+	studio,
 	apply,
 	enable,
 	children,
 }: {
 	children: ReactNode;
-	look: State;
+	studio: Studio;
 	apply: (theme: Theme) => void;
 	enable: (on: boolean) => void;
 }) {
 	const { t, locale } = useMessages(messages);
+	const { look } = studio;
+	const custom = look?.theme === "creation" ? look : null;
+	const stock = look?.theme === "creation" ? undefined : look?.theme;
+	const [studioOpen, setStudioOpen] = useState(false);
 	const [favorites, setFavorites] = usePageSlot(favoritesSlot);
 	const [shelf, setShelf] = useState<Shelf | null>(null);
 	const [preview, setPreview] = useState<Theme | null>(null);
@@ -70,6 +77,17 @@ export function Gallery({
 		}
 		setFavorites((current) => toggleFavorite(current, theme));
 	}
+	function navigateWorkshop(next: boolean) {
+		focus.current = next ? "[data-photo-back]" : "[data-prism-creations]";
+		setStudioOpen(next);
+	}
+	if (studioOpen)
+		return (
+			<section className={styles.gallery} ref={gallery} aria-label={t("creations")}>
+				<Workshop studio={studio} close={() => navigateWorkshop(false)} />
+			</section>
+		);
+	const label = custom ? (custom.kind === "geometry" ? custom.name : t(custom.kind)) : t(stock ?? defaultTheme);
 	const count = (length: number) => t("themeCount", length.toLocaleString(locale));
 	const heading = shelf ? (
 		<button
@@ -109,13 +127,22 @@ export function Gallery({
 					<span
 						className={`${art.picture} ${styles.swatch}`}
 						data-scene={look?.theme ?? defaultTheme}
+						style={custom ? artwork(custom) : undefined}
 						aria-hidden="true"
 					/>
 					<RowList>
 						<SwitchRow
 							data={{ "data-prism-enable": "" }}
-							label={look ? t("activeTheme", t(look.theme)) : t("enable", t(defaultTheme))}
-							description={t(look ? "resetHint" : "hint")}
+							label={look ? t("activeTheme", label) : t("enable", t(defaultTheme))}
+							description={t(
+								custom
+									? custom.kind === "geometry"
+										? "savedHint"
+										: "temporaryHint"
+									: look
+										? "resetHint"
+										: "hint",
+							)}
 							checked={!!look}
 							onChange={enable}
 						/>
@@ -125,6 +152,28 @@ export function Gallery({
 			{!preview && (
 				<div className={styles.bar}>
 					{heading}
+					{!shelf && (
+						<button
+							type="button"
+							className={`${styles.favorites} ${styles.creations}`}
+							data-prism-creations=""
+							onClick={() => navigateWorkshop(true)}
+						>
+							<svg
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+								fill="none"
+								strokeWidth="1.7"
+								strokeLinejoin="round"
+								aria-hidden="true"
+							>
+								<rect x="3" y="4" width="18" height="16" rx="3" />
+								<circle cx="9" cy="9" r="1.6" />
+								<path d="M4 17l5-4 3 2 4-5 5 6" />
+							</svg>
+							{t("creations")}
+						</button>
+					)}
 					{shelf !== "favorites" && (
 						<button
 							type="button"
@@ -165,9 +214,10 @@ export function Gallery({
 							<Steps kind="collection" step={(direction) => setShelf(adjacent(collections, shelf, direction))} />
 						)}
 					</div>
-					<Tiles items={items} activeTheme={look?.theme} favorites={favorites} inspect={inspect} toggle={toggle} />
+					<Tiles items={items} activeTheme={stock} favorites={favorites} inspect={inspect} toggle={toggle} />
 				</>
 			)}
+			{!preview && studio.unsaved && <output className={styles.empty}>{t("memoryOnly")}</output>}
 			{!preview && children}
 		</section>
 	);

@@ -98,7 +98,12 @@
 				--isle-fill: linear-gradient(
 					180deg,
 					var(--isle-coat),
-					color-mix(in srgb, var(--isle-base) calc(var(--prism-veil, 94%) - 17%), transparent) 58%,
+					color-mix(
+							in srgb,
+							var(--isle-base) calc(var(--prism-veil, 94%) - var(--prism-sharp-reduction, 17%)),
+							transparent
+						)
+						58%,
 					var(--isle-coat)
 				);
 			}

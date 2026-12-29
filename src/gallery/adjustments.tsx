@@ -1,10 +1,11 @@
 import { AppsIcon, RowList, SwitchRow, useMessages, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { PreferenceSections } from "@earendil-works/pi-roam/v1/web/preferences";
 import { messages } from "../messages.ts";
-import { type Action, levels, type State, tuningVisible } from "../theme.ts";
+import { type Action, levels, tuningVisible } from "../theme.ts";
+import type { Appearance } from "../workshop/album.ts";
 import styles from "./adjustments.module.css";
 
-export function Adjustments({ look, dispatch }: { look: State; dispatch: (action: Action) => void }) {
+export function Adjustments({ look, dispatch }: { look: Appearance; dispatch: (action: Action) => void }) {
 	const { t } = useMessages(messages);
 	const tuning = tuningVisible(useRegistry(PreferenceSections));
 	if (!look) return null;

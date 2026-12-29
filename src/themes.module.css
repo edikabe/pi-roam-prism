@@ -349,6 +349,17 @@
 			--prism-depth: 90%;
 			--prism-veil: 65%;
 		}
+		/* A user image can put pure white or black behind any line of text.
+           Keep more of the base even on a sharp island, without changing the catalog. */
+		body:has(.marker[data-prism="creation"]) {
+			--prism-sharp-reduction: 5%;
+		}
+		body:has(.marker[data-prism="creation"][data-light="balanced"]) {
+			--prism-veil: 82%;
+		}
+		body:has(.marker[data-prism="creation"][data-light="vivid"]) {
+			--prism-veil: 76%;
+		}
 		body:has(.marker) {
 			--semantic-color-background-surface: color-mix(
 				in srgb,

@@ -259,3 +259,19 @@
 		border: 3px double currentColor;
 	}
 }
+
+.creations {
+	margin-inline-start: auto;
+}
+@container (width < 30rem) {
+	.bar:has(.creations) strong {
+		flex-basis: 100%;
+	}
+	.bar .creations {
+		margin-inline-start: 0;
+	}
+	.bar:has(.creations) .favorites {
+		padding-inline: 0.5rem;
+		gap: 0.3rem;
+	}
+}

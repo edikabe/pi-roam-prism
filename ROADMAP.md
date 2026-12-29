@@ -103,6 +103,17 @@
 
 - [ ] Check physical iPad and touch interactions, VoiceOver, and Pulse shortcuts and reading reminders on Focus exit. Repeat the two-level workflow in macOS WebKit. Check small windows and real-world embedded views. Fix confirmed regressions as needed.
 
+## 0.5.0 — Photo workshop (target, in progress)
+
+Provisional minor target after the links and collections/preferences milestones. Branch: `feat/photo-workshop`. No version bump or release yet.
+
+- [x] Julien approved the standalone [photo workshop](docs/research/photo-themes.md) concept: Photo, Estampe and Géométrie, then requested integration.
+- [x] Add My creations inside Themes, with local import, five colors, framing and explicit previews and activation.
+- [x] Keep identifiable images in page memory only. Save named geometric palettes on request; support editing and deletion. Leave the existing gallery, favorites and settings intact.
+- [x] Exercise synthetic files in isolated Chromium: EXIF orientation, storage refusal, reload, deletion, keyboard, contrast, English/French at runtime, 320–1280 px, Focus, Islands, Tuning and live replacement. Check PNG import, Print, deactivation and Geometry reload separately in a disposable macOS WKWebView.
+- [x] Julien tested and approved the integrated photo workshop in Pi Roam.
+- [ ] Follow up on large-photo memory pressure and physical touch devices separately.
+
 ## Planned — version targets to decide with Julien
 
 - [ ] Review Mosaic feedback before deciding on exchange gestures for existing panes.
@@ -110,6 +121,8 @@
 - [ ] Explore a scrolling Ribbon, then saved spaces.
 
 ## Unscheduled suggestions
+
+- **Julien’s follow-up, separate from the photo workshop:** improve how a theme looks in context before the user confirms it. Explore a more faithful preview of the applied interface, with an explicit confirm action and cancellation that leaves the active theme and settings untouched.
 
 - Complete all twelve zodiac signs, expand Cooking and Geometry, then consider more collections.
 - Explore separately installable collections.

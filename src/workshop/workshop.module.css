@@ -1,0 +1,263 @@
+.drop,
+.settings,
+.stage,
+.editor,
+.name,
+.saved,
+.design {
+	display: grid;
+	min-inline-size: 0;
+	gap: 1rem;
+	align-content: start;
+}
+.drop {
+	margin: 0;
+	justify-items: center;
+	text-align: center;
+	gap: 0.72rem;
+	padding: clamp(1rem, 5cqw, 2.5rem) 1rem;
+	border-radius: var(--semantic-dimension-radius-large);
+	border: 1px dashed var(--semantic-color-border-primary);
+	background: var(--semantic-color-background-fill-secondary);
+}
+.poster {
+	inline-size: min(100%, 12.5rem);
+	aspect-ratio: 2.5;
+	border-radius: var(--semantic-dimension-radius-large);
+	background:
+		radial-gradient(circle at 75% 38%, #ffb850 0 15%, transparent 15.5%),
+		radial-gradient(
+			circle at 20% 118%,
+			#231e57 0 22%,
+			#ed784c 22.5% 31%,
+			#f7e7c6 31.5% 40%,
+			#5264d5 40.5% 49%,
+			transparent 49.5%
+		), linear-gradient(155deg, #fae6b9 59%, #ec8761 59.5% 68%, #24235c 68.5%);
+}
+.drop h3 {
+	font: var(--semantic-typography-ui-primary);
+	font-size: 1.15rem;
+	font-weight: 600;
+	margin: 0;
+}
+.note,
+.notice,
+.confirm p {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	line-height: 1.45;
+}
+.notice {
+	color: var(--semantic-color-text-primary);
+	font-weight: 550;
+}
+.drop .note {
+	max-inline-size: 46ch;
+}
+.primary,
+.settings button,
+.crop button,
+.treatments button,
+.design {
+	background: var(--semantic-color-background-surface);
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	color: inherit;
+	font: var(--semantic-typography-ui-secondary);
+	padding: 0.45rem 0.65rem;
+	min-block-size: 2.75rem;
+}
+.editor button:disabled,
+.drop button:disabled,
+.design:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+.drop .primary {
+	margin-block-start: 0.5rem;
+}
+.drop .primary,
+.settings .primary {
+	background: var(--semantic-color-text-primary);
+	color: var(--semantic-color-background-surface);
+	font-weight: 600;
+	padding-inline: 1rem;
+}
+.drop .primary:hover,
+.settings .primary:hover {
+	opacity: 0.84;
+}
+.settings button:hover,
+.treatments button:hover,
+.crop button:hover,
+.design:hover {
+	border-color: var(--semantic-color-focus-ring);
+}
+.settings,
+.stage {
+	gap: 0.92rem;
+	grid-template-columns: minmax(0, 1fr);
+}
+.stage > fieldset {
+	justify-self: center;
+	justify-content: center;
+}
+.editor {
+	gap: 1.25rem;
+	grid-template-columns: minmax(0, 1fr);
+}
+.editor fieldset {
+	min-inline-size: 0;
+	margin: 0;
+	border: none;
+	padding: 0;
+}
+.editor legend,
+.name,
+.crop label {
+	padding: 0;
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: 550;
+}
+.editor legend {
+	margin-block-end: 0.5rem;
+}
+.name {
+	gap: 0.4rem;
+}
+.name input {
+	border-radius: var(--semantic-dimension-radius-medium);
+	color: inherit;
+	background: var(--semantic-color-background-surface);
+	border: 1px solid var(--semantic-color-border-primary);
+	min-block-size: 2.75rem;
+	min-inline-size: 0;
+	padding: 0.55rem;
+	font: var(--semantic-typography-ui-primary);
+}
+.editor input:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+.options,
+.swatches {
+	display: grid;
+	gap: 0.35rem;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.options button {
+	padding-inline: 0.2rem;
+}
+.options button[aria-pressed="true"] {
+	border-color: var(--semantic-color-focus-ring);
+	box-shadow: inset 0 0 0 1px var(--semantic-color-focus-ring);
+	background: var(--semantic-color-background-fill-secondary);
+	font-weight: 600;
+}
+.swatches {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.45rem;
+}
+.swatches code {
+	margin-inline-start: 0.5rem;
+	color: var(--semantic-color-text-secondary);
+	font-weight: 400;
+}
+.swatches button[aria-pressed="true"] {
+	box-shadow:
+		inset 0 0 0 2px #fff,
+		inset 0 0 0 4px #151524;
+	border-color: var(--semantic-color-text-primary);
+}
+.swatches button[aria-pressed="true"]::after {
+	content: "✓";
+	background: #fff;
+	color: #111;
+	display: inline-grid;
+	place-items: center;
+	block-size: 1.2rem;
+	inline-size: 1.2rem;
+	border-radius: 50%;
+	font-weight: 700;
+}
+.crop,
+.crop label,
+.confirm,
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	flex-wrap: wrap;
+}
+.actions button,
+.crop label,
+.crop input {
+	flex: 1;
+	min-inline-size: 0;
+}
+.crop input {
+	min-block-size: 2.5rem;
+}
+.saved {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+}
+.design {
+	padding: 0.45rem;
+	gap: 0.4rem;
+	text-align: start;
+	font-weight: 550;
+}
+.design > span {
+	aspect-ratio: 16 / 9;
+	background-size: cover;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+.design[aria-current] {
+	border: 2px solid var(--semantic-color-focus-ring);
+	text-decoration: underline;
+}
+@container (31rem <= width < 40rem) {
+	.editor {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 1rem;
+	}
+	.treatments {
+		grid-column: 1 / -1;
+	}
+	.settings {
+		gap: 0.65rem;
+	}
+	.settings .options button {
+		font-size: 0.8rem;
+	}
+}
+@container (width >= 40rem) {
+	.editor {
+		grid-template-columns: minmax(0, 1.35fr) minmax(17.5rem, 1fr);
+		gap: 1.5rem;
+	}
+	.treatments {
+		grid-column: 1 / -1;
+	}
+}
+@container (width < 18rem) {
+	.options {
+		gap: 0.2rem;
+	}
+	.options button {
+		font-size: 0.8rem;
+	}
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+	.options button[aria-pressed="true"] {
+		text-decoration: underline;
+	}
+	.swatches button {
+		forced-color-adjust: none;
+	}
+	.swatches button:focus-visible {
+		outline-color: Highlight;
+	}
+}

@@ -1,4 +1,5 @@
 import { prism } from "./plugin.ts";
+import { workshopEn, workshopFr } from "./workshop/messages.ts";
 
 const names = {
 	contretemps: "Contretemps",
@@ -19,6 +20,7 @@ const names = {
 
 export const messages = prism.messages({
 	en: {
+		...workshopEn,
 		web: "Web link",
 		githubBlocked: "GitHub doesn’t allow this page to be shown inside Prism.",
 		originalLink: (url: string) => `Original link: ${url}`,
@@ -151,6 +153,7 @@ export const messages = prism.messages({
 		contrast: "Your display preferences are limiting the visual effects.",
 	},
 	fr: {
+		...workshopFr,
 		web: "Lien web",
 		githubBlocked: "GitHub n’autorise pas l’affichage de cette page dans Prism.",
 		originalLink: (url: string) => `Lien d’origine : ${url}`,

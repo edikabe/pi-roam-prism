@@ -1,6 +1,5 @@
 import { useMessages, useNarrowViewport } from "@earendil-works/pi-roam/v1/web";
 import type { PreferenceSectionProps } from "@earendil-works/pi-roam/v1/web/preferences";
-import { useSyncExternalStore } from "react";
 import { LayoutPanel } from "./focus/panel.tsx";
 import { Adjustments } from "./gallery/adjustments.tsx";
 import { Gallery } from "./gallery/index.tsx";
@@ -8,12 +7,12 @@ import { IslandPanel } from "./islands/panel.tsx";
 import { messages } from "./messages.ts";
 import styles from "./panel.module.css";
 import { preferencePath, preferenceView, sections } from "./preferences.ts";
-import { useThemeStore } from "./store.ts";
+import { useStudio } from "./workshop/studio.ts";
 
 export function Panel({ piece, onPiece }: PreferenceSectionProps) {
-	const store = useThemeStore();
+	const studio = useStudio();
 	const { t } = useMessages(messages);
-	const state = useSyncExternalStore(store.subscribe, store.snapshot);
+	const { look: state, controller: store } = studio;
 	const { active, navigation, explainWidth } = preferenceView(piece, useNarrowViewport());
 	return (
 		<div className={styles.panel} data-prism-panel="">
@@ -43,7 +42,7 @@ export function Panel({ piece, onPiece }: PreferenceSectionProps) {
 			<div hidden={active !== "themes"}>
 				<div className={styles.controls}>
 					<Gallery
-						look={state}
+						studio={studio}
 						enable={(enabled) => store.dispatch({ type: "enable", enabled })}
 						apply={(theme) =>
 							store.dispatch(state ? { type: "theme", value: theme } : { type: "enable", enabled: true, theme })
@@ -56,7 +55,7 @@ export function Panel({ piece, onPiece }: PreferenceSectionProps) {
 			</div>
 			{active === "workspace" && (
 				<div className={styles.workspace}>
-					<IslandPanel theme={state?.theme} />
+					<IslandPanel themed={!!state} />
 					<LayoutPanel />
 				</div>
 			)}

@@ -25,9 +25,21 @@ Open **Your preferences → Prism**. **Themes** opens first. On wide screens, **
 
 Use the heart on a thumbnail or preview to add or remove a theme from **Favorites**, shared across collections for your account in this browser. Removing a favorite does not turn off its theme.
 
-When a theme is active, adjust its intensity and icon tint below the collections. These controls are hidden while previewing another design. The switch above the gallery turns off the active theme and clears its saved intensity and icon tint. When off, it offers Aurora as a shortcut. Favorites, Focus and Islands settings remain intact. Existing landscape choices carry over. The four split designs in Geometry have a fixed center seam, independent of pane dividers.
+When a theme is active, adjust its intensity and icon tint below the collections. These controls are hidden while previewing another design. For built-in themes, the switch above the gallery turns off the theme and clears its saved intensity and icon tint. When off, it offers Aurora as a shortcut. Favorites, Focus and Islands settings remain intact. Existing landscape choices carry over. The four split designs in Geometry have a fixed center seam, independent of pane dividers.
 
 [Collections](docs/screenshots/collections-en.png) · [Dark preview](docs/screenshots/preview-en.png) · [Phone layout](docs/screenshots/themes-phone-fr.png) (French)
+
+## Make a theme from a photo
+
+Open **Themes → My creations → Choose a photo** or drop a JPEG, PNG or WebP on the workshop (up to 15 MB, 36 megapixels and 14,000 pixels per side). Prism processes it in your browser. It does not upload the image or save a copy, the file name or its metadata.
+
+1. Compare **Photo** and **Print** (flat colors). Adjust the 16:9 framing if needed. Prism extracts five colors from the crop. Pick an accent and a light intensity. Switching styles or previewing a design leaves your current theme alone.
+2. For either image, **Use until reload** applies it to this page only. Turn it off or reload to return to the previous appearance, including its settings.
+3. For a lasting theme, select **Geometry**, which uses the colors rather than the picture. Give it a name and choose **Save** to keep the current theme or **Save and apply** to switch immediately. Reopen a design to apply, edit or delete it. Editing the active design requires saving and applying the change. Turning it off keeps the design; deleting it requires confirmation.
+
+Up to 24 designs are stored for your account in this browser, separately from favorites. Prism saves only the design name, palette, settings and selection identifiers. If browser storage is unavailable, changes may be lost on reload.
+
+[Photo workshop](docs/screenshots/workshop-geometry-en.png) · [Print example (French)](docs/screenshots/workshop-print-fr.png)
 
 ## Focus on a pane or island
 

@@ -1,11 +1,14 @@
-import { useSyncExternalStore } from "react";
-import { useThemeStore } from "./store.ts";
+import { useLayoutEffect } from "react";
 import styles from "./themes.module.css";
+import { artwork, installArtwork } from "./workshop/artwork.ts";
+import { useStudio } from "./workshop/studio.ts";
 
 // The marker owns every page effect. Removing it also exposes any newer Tuning choices.
 export function Marker() {
-	const store = useThemeStore();
-	const look = useSyncExternalStore(store.subscribe, store.snapshot);
+	const { look } = useStudio();
+	useLayoutEffect(() => {
+		if (look?.theme === "creation") return installArtwork(document, artwork(look));
+	}, [look]);
 	return (
 		look && (
 			<span

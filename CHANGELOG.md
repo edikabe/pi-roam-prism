@@ -5,6 +5,11 @@
 - **English:** Put **Open in default browser** first in the link menu and use a real link instead of a scripted popup. On Mac, ⌘-click opens the browser directly. Plain clicks still create islands, including for Vite projects.
 - **Français :** **Ouvrir dans le navigateur par défaut** passe en tête du menu et utilise un lien natif à la place d’une fenêtre ouverte par script. Sur Mac, ⌘ + clic ouvre directement le navigateur. Un clic simple crée toujours un îlot, y compris pour les projets Vite.
 
+## Unreleased — Photo workshop
+
+- Import JPEG, PNG or WebP locally in Themes → My creations. Preview Photo, Print and Geometry with five extracted colors, adjustable framing, accent and intensity. Apply only on request.
+- Keep recognizable images in page memory only. Restore the previous look on deactivation or reload. Save, edit and delete up to 24 named geometric designs in a separate per-person browser slot. No image, file name or metadata is stored by Prism.
+
 ## Unreleased — Preferences
 
 - Separate Themes from Workspace. Show four compact covers across on wide screens, keep the current preview when changing sections, and hide live adjustments in previews. Narrow screens open Themes directly.

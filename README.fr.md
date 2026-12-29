@@ -25,9 +25,21 @@ Ouvrez **Vos préférences → Prism**. Vous arrivez dans **Thèmes**. Sur grand
 
 Le cœur sur une vignette ou un aperçu ajoute ou retire un thème des **Favoris**. Cette liste commune aux quatre collections est mémorisée pour votre compte dans ce navigateur. Retirer un favori ne désactive pas le thème.
 
-Une fois le thème activé, réglez son intensité et la teinte des icônes sous les collections. Ces commandes disparaissent pendant un aperçu. L’interrupteur au-dessus de la galerie désactive le thème actif et efface les réglages d’intensité et de teinte des icônes. Une fois désactivé, il propose Aurora en accès direct. Les favoris et les réglages de Focus et des îlots restent intacts. Les paysages déjà sélectionnés sont conservés à la mise à jour. La séparation centrale des quatre motifs bicolores de Géométrie est fixe et indépendante des séparateurs de panneaux.
+Une fois le thème activé, réglez son intensité et la teinte des icônes sous les collections. Ces commandes disparaissent pendant un aperçu. Pour les thèmes intégrés, l’interrupteur au-dessus de la galerie désactive le thème et efface les réglages d’intensité et de teinte des icônes. Une fois désactivé, il propose Aurora en accès direct. Les favoris et les réglages de Focus et des îlots restent intacts. Les paysages déjà sélectionnés sont conservés à la mise à jour. La séparation centrale des quatre motifs bicolores de Géométrie est fixe et indépendante des séparateurs de panneaux.
 
 [Collections](docs/screenshots/preferences-fr.png) · [Aperçu clair](docs/screenshots/preview-fr.png) · [Sur téléphone](docs/screenshots/themes-phone-fr.png)
+
+## Créer un thème à partir d’une photo
+
+Ouvrez **Thèmes → Mes créations → Choisir une photo** ou déposez un fichier JPEG, PNG ou WebP dans l’Atelier photo (15 Mo, 36 mégapixels et 14 000 pixels par côté au maximum). Prism traite la photo dans votre navigateur. Il ne l’envoie pas et n’enregistre ni copie, ni nom de fichier, ni métadonnées.
+
+1. Comparez **Photo** et **Estampe** (aplats de couleur). Ajustez le cadrage 16:9 si nécessaire. Prism extrait cinq couleurs de la zone cadrée. Choisissez une couleur d’accent et une intensité lumineuse. Le thème actif ne change pas pendant vos essais.
+2. Pour ces deux rendus, **Utiliser jusqu’au rechargement** applique le fond à la page en cours. Désactivez-le ou rechargez pour retrouver votre apparence précédente, réglages compris.
+3. Pour conserver un thème, choisissez **Géométrie**, qui reprend les couleurs sans reproduire la photo. Nommez le motif puis choisissez **Enregistrer** pour garder le thème actuel ou **Enregistrer et appliquer** pour en changer. Rouvrez un motif pour l’activer, le modifier ou le supprimer. Pour modifier le motif actif, enregistrez et appliquez le changement. La désactivation conserve le motif. La suppression demande confirmation.
+
+Vous pouvez garder jusqu’à 24 motifs pour votre compte dans ce navigateur, indépendamment des favoris. Prism conserve uniquement les noms des motifs, les palettes, les réglages et les identifiants de sélection. Si le stockage du navigateur est indisponible, les changements risquent d’être perdus au rechargement.
+
+[Atelier photo](docs/screenshots/workshop-geometry-fr.png) · [Exemple d’estampe](docs/screenshots/workshop-print-fr.png)
 
 ## Agrandir un panneau ou un îlot
 

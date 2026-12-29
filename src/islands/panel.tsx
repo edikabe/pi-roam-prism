@@ -11,10 +11,9 @@ import { PaneLayout } from "@earendil-works/pi-roam/v1/web/layout";
 import { useSyncExternalStore } from "react";
 import { isDelegate } from "../focus/grid.tsx";
 import { messages } from "../messages.ts";
-import type { Theme } from "../theme.ts";
 import { useIslandEnvironment } from "./environment.ts";
 import { useIslandsStore } from "./settings.ts";
-export function IslandPanel({ theme }: { theme: Theme | undefined }) {
+export function IslandPanel({ themed }: { themed: boolean }) {
 	const store = useIslandsStore();
 	const { t } = useMessages(messages),
 		state = useSyncExternalStore(store.subscribe, store.snapshot);
@@ -42,7 +41,7 @@ export function IslandPanel({ theme }: { theme: Theme | undefined }) {
 								data={{ "data-prism-clear": "" }}
 								Icon={AutoAwesomeIcon}
 								label={t("clear")}
-								description={t(theme ? "clearHint" : "clearNoTheme")}
+								description={t(themed ? "clearHint" : "clearNoTheme")}
 								checked={state.clear}
 								onChange={(on) => store.set("clear", on)}
 							/>
