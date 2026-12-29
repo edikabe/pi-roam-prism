@@ -1,6 +1,6 @@
 # Prism roadmap
 
-## In progress — 0.5.0 · inherited panels
+## 0.5.0 — inherited panels
 
 - [x] Offer visible, openable ancestor panels by source in Arrange this island, reusing existing instances and placements.
 - [x] Test access filters, hidden and open items, English/French switching and all placements with an isolated Global document.
@@ -8,12 +8,13 @@
 
 ## Versions
 
+- [0.4.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.4.0) · 2026-12-29 — Theme collections, photo workshop, simpler preferences and default browser action.
 - [0.3.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.3.0) · 2026-12-29 — Desktop web links and optional Vite placement.
 - [0.2.1](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.2.1) · 2026-12-29 — Clear the composer backdrop in wide desktop conversations.
 - [0.2.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.2.0) · 2026-12-29 — Pane and island Focus, unified picker and saved preferences.
 - [0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) · 2026-12-28 — Eight themes, Focus, frosted Islands, nested splits and Mosaic placement.
 
-## In progress — 0.4.0 · default browser action
+## 0.4.0 — default browser action
 
 - [x] Fix the desktop context menu’s browser action and put it first, without changing primary-click placement.
 - [x] Add Command-click to open the browser directly for eligible links on Mac.
@@ -31,13 +32,13 @@
 - [x] Julien tested and approved the optional Vite integration.
 - [x] Julien tested and approved desktop web links, including the GitHub fallback to the default browser.
 
-## In progress — 0.4.0 · simpler preferences
+## 0.4.0 — simpler preferences
 
 - [x] Put Themes first, with compact covers and a separate Workspace for Islands and Focus. Show instructions and shortcuts on demand. Skip unavailable workspace controls on narrow screens.
 - [x] Check navigation by keyboard, preview continuity, English/French switching, contrast, direct links and resizing in isolated Chromium. Keep all existing settings and defaults.
 - [x] Julien tested and approved the new preference layout, with Themes and Workspace separated.
 
-## In progress — 0.4.0 · theme collections
+## 0.4.0 — theme collections
 
 - [x] Group the 24 designs from Julien’s chosen mockup into Geometry, Astrology, Cooking and Landscapes. Keep the eight original IDs and artwork. Use the mockup’s fixed midpoint for the four split designs.
 - [x] Add covers, browsing, cross-collection favorites, and artwork, light and dark previews. Require an explicit action to change the live theme.
@@ -109,7 +110,7 @@
 
 - [ ] Check physical iPad and touch interactions, VoiceOver, and Pulse shortcuts and reading reminders on Focus exit. Repeat the two-level workflow in macOS WebKit. Check small windows and real-world embedded views. Fix confirmed regressions as needed.
 
-## In progress — 0.4.0 · Photo workshop
+## 0.4.0 — Photo workshop
 
 Included with collections and preferences in the same minor release.
 

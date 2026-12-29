@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0] - 2026-12-29 — Inherited panels in islands
+
+### English
+
+- In **Arrange this island**, find panels from Global, parent spaces and projects grouped by source below the session items. Open the existing panel in a new island, a split, a tab or Mosaic without moving it or changing permissions.
+- Hidden, inaccessible and already open panels stay out of the list. Close a panel’s tab to offer it again. No settings migration is needed.
+
+### Français
+
+- Dans **Composer cet îlot**, retrouvez les panneaux de Global, des espaces et des projets parents regroupés par provenance sous les éléments de la session. Ouvrez le panneau existant dans un nouvel îlot, un split, un onglet ou en mosaïque, sans le déplacer ni modifier les droits.
+- Les panneaux masqués, inaccessibles ou déjà ouverts ne figurent pas dans la liste. Fermez l’onglet d’un panneau pour le retrouver. Aucune migration des réglages n’est nécessaire.
+
 ## [0.4.0] - 2026-12-29 — Theme collections and photo workshop
 
 ### English
