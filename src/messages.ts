@@ -13,6 +13,15 @@ const names = {
 
 export const messages = prism.messages({
 	en: {
+		web: "Web link",
+		githubBlocked: "GitHub doesn’t allow this page to be shown inside Prism.",
+		originalLink: (url: string) => `Original link: ${url}`,
+		external: "Open in default browser",
+		browser: "Browser",
+		webFallback: "If the site blocks the preview, open the original link in your default browser.",
+		webPreview: (host: string) => `Web preview: ${host}`,
+		visitMissing: "This link is no longer available in this tab. Open it again from the original message.",
+		linksHint: "Click a web link to open a new island. Right-click for your browser or a split.",
 		islands: "Layout · Islands",
 		islandEnable: "Enable islands",
 		islandHint: "Saved in this browser for Coding sessions.",
@@ -88,6 +97,16 @@ export const messages = prism.messages({
 		contrast: "Your display preferences are limiting the visual effects.",
 	},
 	fr: {
+		web: "Lien web",
+		githubBlocked: "GitHub n’autorise pas l’affichage de cette page dans Prism.",
+		originalLink: (url: string) => `Lien d’origine : ${url}`,
+		external: "Ouvrir dans le navigateur par défaut",
+		browser: "Navigateur",
+		webFallback: "Si le site bloque l’aperçu, ouvrez le lien d’origine dans votre navigateur par défaut.",
+		webPreview: (host: string) => `Aperçu web : ${host}`,
+		visitMissing: "Ce lien n’est plus disponible dans cet onglet. Rouvrez-le depuis le message d’origine.",
+		linksHint:
+			"Cliquez sur un lien web pour ouvrir un nouvel îlot. Faites un clic droit pour choisir le navigateur ou un split.",
 		islands: "Disposition · Îlots",
 		islandEnable: "Activer les îlots",
 		islandHint: "Choix mémorisé dans ce navigateur pour les sessions Coding.",

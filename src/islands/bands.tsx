@@ -4,6 +4,7 @@ import { useSessionTabs } from "@earendil-works/pi-roam/v1/web/coding";
 import { useHostedView } from "@earendil-works/pi-roam/v1/web/kit";
 import { groupOf, type PaneId, type PaneLayoutProps } from "@earendil-works/pi-roam/v1/web/layout";
 import { useSyncExternalStore } from "react";
+import { WebLinks } from "../links/menu.tsx";
 import { sessionPlace } from "./creation.ts";
 import { useIslandEnvironment } from "./environment.ts";
 import styles from "./islands.module.css";
@@ -36,6 +37,7 @@ export function useIslands(props: PaneLayoutProps, chat: PaneId | undefined) {
 		const menu = controls(id);
 		return (
 			<>
+				{env.desktop && workspace && menu && <WebLinks session={workspace} controls={menu} />}
 				{tabs && menu && <IslandMenu controls={menu} tabs={tabs} create={create} />}
 				<span
 					hidden

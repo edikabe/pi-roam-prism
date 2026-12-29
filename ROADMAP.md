@@ -4,6 +4,15 @@
 
 - [0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) · 2026-12-28 — Eight themes, Focus, frosted Islands, nested splits and Mosaic placement.
 
+## In progress — web links in Islands (local build, not published)
+
+- [x] Open a new island for each external web link. Offer the default browser and right/below splits relative to the source pane. Leave Pi navigation, modified clicks and suspended layouts alone.
+- [x] Desktop only at Julien’s request: hide the hint and suspend link handling below 1,024 px or without a primary fine, hovering pointer. Verify live resizing and emulated tablet and phone input without changing the general Islands rules.
+- [x] Keep external framing isolated from the Pi page. Give each preview a direct browser action and a tab-local target instead of storing the URL in Pi’s address.
+- [x] Check a real Markdown answer in isolated Chromium, repeated opens, menu cancellation, nested geometry, live English/French labels, reload and a missing visit.
+- [x] Reproduce the blank GitHub profile, confirm framing denial and test the explicit browser action for github.com without changing GitHub Pages.
+- [x] Julien tested and approved desktop web links, including the GitHub fallback to the default browser.
+
 ## 0.1.0 — initial scope
 
 - [x] Independent Pi Roam plugin. Aurora is off by default and reversible without restoring stale preferences.

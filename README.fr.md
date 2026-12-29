@@ -51,6 +51,16 @@ Les marges extérieures réduisent la hauteur disponible pour la navigation, mai
 
 [Composer cet îlot](docs/screenshots/composer-fr.png) · [Split et Fichiers dans un îlot séparé](docs/screenshots/mixed-fr.png) · [Îlots séparés · paysage net](docs/screenshots/archipelago-fr.png) · [Split · verre dépoli](docs/screenshots/split-fr.png) · [Réglages](docs/screenshots/islands-settings-fr.png). Captures de test avec Tuning et un carnet de démonstration non fourni avec Prism.
 
+### Ouvrir un lien web
+
+Sur ordinateur, cette fonction nécessite les **îlots actifs**, une fenêtre d’au moins **1 024 px de large** et une souris ou un trackpad comme pointeur principal avec survol. Dans une fenêtre plus petite ou sur un appareil principalement tactile, les liens gardent leur fonctionnement habituel, sans menu ni indication de Prism. Réduire la fenêtre ne ferme pas les panneaux déjà ouverts.
+
+Cliquez sur un lien HTTP ou HTTPS externe dans un panneau Coding pour ouvrir un **nouvel îlot**. Chaque clic crée une vue distincte, même pour la même adresse. Un clic droit propose **Ouvrir dans le navigateur par défaut**, **Split · à droite** ou **Split · dessous**. La division part du panneau qui contient le lien. Maj + clic droit conserve le menu natif si le navigateur le permet. Les clics avec une touche de modification, les téléchargements, les liens internes de Pi et les adresses de courriel gardent leur fonctionnement habituel. Focus et le zoom natif suspendent cette fonction.
+
+GitHub (`github.com`) interdit l’intégration. Son îlot affiche la destination et le bouton **Ouvrir dans le navigateur par défaut** plutôt qu’une page blanche. Ce traitement ne concerne pas GitHub Pages (`github.io`).
+
+L’aperçu charge directement le site dans un cadre isolé. Certains sites refusent l’intégration ou nécessitent des fonctions indisponibles dans l’aperçu. Utilisez **Navigateur** au-dessus de la page pour ouvrir le lien d’origine à l’extérieur (dans un nouvel onglet si vous utilisez Pi depuis un navigateur). Les liens à l’intérieur du site restent gérés par celui-ci. Seul un identifiant aléatoire de visite figure dans l’adresse de Pi. L’URL d’origine reste dans le stockage de session de cet onglet, pour votre compte et cette discussion. Si ce stockage est effacé, rouvrez le lien depuis sa source.
+
 ### Mosaïque : prévisualiser une division
 
 Dans **Composer cet îlot → Mosaïque**, **Auto** propose la moitié droite d’un îlot large ou la moitié basse d’un îlot haut. Les flèches permettent de changer de côté. Le cadre coloré indique l’emplacement proposé. Choisissez ensuite une nouvelle vue, à la souris ou avec Tab et Entrée. Les côtés trop étroits sont désactivés.
@@ -65,7 +75,7 @@ Pour utiliser Mosaïque sur un panneau déjà associé, choisissez d’abord **D
 
 Avec un thème ou les îlots actifs, une demande de droits administrateur en attente dans la discussion ressort sur un fond opaque avec un liseré ambre. Les commandes de décision restent celles de Pi. [Aperçu sombre](docs/screenshots/permissions-dark.png) · [Aperçu clair](docs/screenshots/permissions-light.png).
 
-**Intensité lumineuse** propose Douce, Équilibrée (par défaut) ou Vive. Les paysages intégrés et les teintes des surfaces suivent les modes clair et sombre de Pi. Un voile protège la lisibilité du texte. Les surfaces natives opaques peuvent masquer le décor. Un thème seul n’ajoute ni marges ni verre dépoli à l’espace de travail. Aucun fond externe, aucune animation ni requête vers un service tiers.
+**Intensité lumineuse** propose Douce, Équilibrée (par défaut) ou Vive. Les paysages intégrés et les teintes des surfaces suivent les modes clair et sombre de Pi. Un voile protège la lisibilité du texte. Les surfaces natives opaques peuvent masquer le décor. Un thème seul n’ajoute ni marges ni verre dépoli à l’espace de travail. Les thèmes n’utilisent aucun fond externe, aucune animation ni requête vers un service tiers.
 
 **Icônes adaptatives** est désactivé par défaut. Cette option nuance les icônes secondaires, y compris les cadenas, sans remplacer les dessins, les emojis ou les couleurs personnalisées des dossiers Tuning. Tuning est facultatif. Prism reconnaît sa section publique de préférences mais ne prend jamais la main sur la navigation. Les réglages de Tuning modifiés pendant l’utilisation d’un thème restent effectifs après sa désactivation.
 

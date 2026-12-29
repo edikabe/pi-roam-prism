@@ -29,3 +29,16 @@ export function createDisplay(match: (query: string) => Media) {
 		},
 	};
 }
+
+// Islands can still be useful on tablets. Only web navigation requires
+// a desktop-sized window and a primary mouse/trackpad, not an accessory.
+export function createDesktop(match: (query: string) => Media) {
+	const desktop = match("(min-width: 1024px) and (pointer: fine) and (hover: hover)");
+	return {
+		snapshot: () => desktop.matches,
+		subscribe(listener: () => void) {
+			desktop.addEventListener("change", listener);
+			return () => desktop.removeEventListener("change", listener);
+		},
+	};
+}

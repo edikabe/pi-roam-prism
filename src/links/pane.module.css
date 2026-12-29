@@ -1,0 +1,78 @@
+.view {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-inline-size: 0;
+	min-block-size: 0;
+	block-size: 100%;
+}
+.view iframe {
+	flex: 1;
+	inline-size: 100%;
+	min-block-size: 0;
+	border: none;
+	background: white;
+	color-scheme: normal;
+}
+.bar,
+.missing {
+	padding: 0.45rem 0.7rem;
+	font: var(--semantic-typography-ui-primary);
+	color: var(--semantic-color-text-secondary);
+}
+.bar {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+.bar span {
+	flex: 1;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	user-select: text;
+}
+.bar a,
+.blocked a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.3rem;
+	border-radius: 0.4rem;
+	color: var(--semantic-color-text-primary);
+	text-decoration: none;
+}
+.bar a:hover,
+.blocked a:hover {
+	background: var(--semantic-color-background-fill-secondary-hover);
+}
+.bar svg,
+.blocked svg {
+	flex: none;
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+.blocked {
+	margin: auto;
+	max-inline-size: 26rem;
+	padding: 1.25rem;
+	overflow: auto;
+	overflow-wrap: anywhere;
+	text-align: center;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+}
+.blocked strong {
+	font-size: 1.05rem;
+	user-select: text;
+}
+.blocked p {
+	margin: 0.6rem 0 1rem;
+	color: var(--semantic-color-text-secondary);
+}
+.blocked a {
+	padding: 0.6rem 0.85rem;
+	border: 1px solid var(--semantic-color-border-secondary);
+	background: var(--semantic-color-background-surface);
+}

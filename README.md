@@ -51,6 +51,16 @@ The outer margins reduce the height available for navigation but keep the sideba
 
 [Arrange this island](docs/screenshots/composer-fr.png) · [Split with Files in a separate island](docs/screenshots/mixed-fr.png) · [Separate islands · sharp](docs/screenshots/archipelago-fr.png) · [Split · frosted](docs/screenshots/split-fr.png) · [Settings](docs/screenshots/islands-settings-fr.png). French test session with Tuning and a sample notes pane, not a bundled notebook.
 
+### Open a web link
+
+On desktop, this feature requires **Islands**, a window at least **1,024 px wide** and a primary fine pointer with hover (mouse or trackpad). Smaller windows and touch-first devices keep their usual link behavior, without the Prism menu or hint. Resizing does not close existing panes.
+
+Click an external HTTP or HTTPS link in a Coding pane to open it in a **new island**. Each click creates a separate view, even for the same address. Right-click for **Open in default browser**, **Split right** or **Split below**. Splits start at the pane containing the link. Shift-right-click keeps the native menu where available. Modified clicks, downloads, Pi links and mail links keep their normal behavior. Focus and native zoom pause this feature.
+
+GitHub (`github.com`) does not allow embedding. Its island shows the destination and **Open in default browser** instead of a blank page. This does not affect GitHub Pages (`github.io`).
+
+The preview loads the site directly in a sandbox. Some sites block embedding or require capabilities the preview does not grant. Use **Browser** above the preview to open the original link externally (a new tab when using Pi in a browser). Links inside a site belong to that site. Pi’s address contains only a random visit ID. The original URL stays in this tab’s session storage, scoped to your account and session. If the tab loses that storage, reopen the link from its source.
+
 ### Mosaic: preview a split
 
 In **Arrange this island → Mosaic**, **Auto** suggests the right half of a wide island or the bottom half of a tall one. Use the arrow buttons to choose a different side. The highlighted area previews the placement. Pick a new view with the mouse or with Tab and Enter. Sides without enough room are disabled.
@@ -65,7 +75,7 @@ Choose **Detach this pane** before using Mosaic on a pane in a shared island. To
 
 With a theme or Islands active, a pending Admin request in the conversation stands out on an opaque background with an amber edge. The native decision controls stay unchanged. [Dark preview](docs/screenshots/permissions-dark.png) · [Light preview](docs/screenshots/permissions-light.png).
 
-**Light intensity** offers Soft, Balanced (default) or Vivid. Built-in landscapes and surface tints follow Pi’s light and dark modes. A veil helps keep text readable. Opaque native surfaces can cover the artwork. Themes alone do not add margins or frost the workspace. No external wallpaper, animation or third-party requests.
+**Light intensity** offers Soft, Balanced (default) or Vivid. Built-in landscapes and surface tints follow Pi’s light and dark modes. A veil helps keep text readable. Opaque native surfaces can cover the artwork. Themes alone do not add margins or frost the workspace. Themes use no external wallpaper, animation or third-party requests.
 
 **Adaptive icons** is off by default. It tints secondary icons, including access marks, but does not replace drawings, emojis or custom Tuning folder colors. Tuning is optional. Prism recognizes its public preferences section but never takes over navigation. Changes made to Tuning while a theme is on still apply afterwards.
 

@@ -74,10 +74,11 @@ export function useComposition(props: PaneLayoutProps, tabs: SessionTabs | undef
 					? () => onChange({ kind: "split", pane: active, ...outside(tree, pairs, id) })
 					: undefined,
 			accepts,
-			open(placement: Placement, pick: SessionTabPick, source?: "created") {
+			open(placement: Placement, pick: SessionTabPick | { kind: "part"; launch: () => void }, source?: "created") {
 				const from = typeof placement === "object" ? placement.paneGroup : id;
 				if (!accepts(placement)) return;
-				tabs.open(pick);
+				if ("launch" in pick) pick.launch();
+				else tabs.open(pick);
 				setPending({
 					tree,
 					from,

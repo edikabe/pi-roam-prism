@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createDisplay } from "../src/islands/display.ts";
+import { createDesktop, createDisplay } from "../src/islands/display.ts";
 
 // WKWebView reports false for BOTH a missing feature and its negation. Any query
 // containing such a feature fails, even when every other condition matches.
@@ -63,4 +63,27 @@ test("All display subscriptions are released independently on exit", () => {
 	for (const group of listeners.values()) assert.equal(group.size, 1);
 	b();
 	for (const group of listeners.values()) assert.equal(group.size, 0);
+});
+
+test("Web actions require affirmative desktop media and stop tracking after unmount", () => {
+	const listeners = new Set<() => void>();
+	const media = {
+		matches: false,
+		addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+		removeEventListener: (_: string, fn: () => void) => listeners.delete(fn),
+	};
+	const desktop = createDesktop((query) => {
+		assert.equal(query, "(min-width: 1024px) and (pointer: fine) and (hover: hover)");
+		return media;
+	});
+	assert.equal(desktop.snapshot(), false);
+	const seen: boolean[] = [];
+	const stop = desktop.subscribe(() => seen.push(desktop.snapshot()));
+	for (const state of [true, false]) {
+		media.matches = state;
+		for (const run of listeners) run();
+	}
+	stop();
+	assert.equal(listeners.size, 0);
+	assert.deepEqual(seen, [true, false]);
 });

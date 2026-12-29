@@ -4,7 +4,7 @@ import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { ids, type OpenedPage, testModelProvider } from "@earendil-works/pi-roam/v1/testing";
 import { pref, shown, toggle } from "./page.ts";
-export async function openConversation(page: OpenedPage, variant: string) {
+export async function openConversation(page: OpenedPage, variant: string, link?: string) {
 	const b = page.browser;
 	const grouped = variant === "grouped";
 	const workspace = await page.server.host.root(async (host) => (await host.get(Things, {})).pi({}, host), ctx);
@@ -17,7 +17,8 @@ export async function openConversation(page: OpenedPage, variant: string) {
 				variant === "navigation"
 					? [Array.from({ length: 80 }, (_, i) => `${i + 1}. Unstad · randonnée`).join("\n")]
 					: [
-							"**Cap sur les îles Lofoten.** Je te propose trois étapes :\n\n1. Reine pour les cabanes de pêcheurs.\n2. Haukland pour la plage au coucher du soleil.\n3. Unstad pour observer les aurores boréales.",
+							"**Cap sur les îles Lofoten.** Je te propose trois étapes :\n\n1. Reine pour les cabanes de pêcheurs.\n2. Haukland pour la plage au coucher du soleil.\n3. Unstad pour observer les aurores boréales." +
+								(link ? `\n\n[**Carte**](${link})` : ""),
 						],
 		},
 		ctx,

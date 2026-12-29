@@ -19,7 +19,7 @@ export function IslandPanel({ theme }: { theme: Theme | undefined }) {
 	const store = useIslandsStore();
 	const { t } = useMessages(messages),
 		state = useSyncExternalStore(store.subscribe, store.snapshot);
-	const { reason, opaque, nativeTabs } = useIslandEnvironment();
+	const { reason, opaque, nativeTabs, desktop } = useIslandEnvironment();
 	const provider = useRegistry(Components)?.get(PaneLayout.name);
 	const available = nativeTabs && isDelegate(provider?.value.component);
 	return (
@@ -42,6 +42,7 @@ export function IslandPanel({ theme }: { theme: Theme | undefined }) {
 					{state.enabled && (
 						<>
 							<p>{t("composeHint")}</p>
+							{desktop && <p data-prism-links-hint="">{t("linksHint")}</p>}
 							{opaque ? (
 								<p>{t("islandOpaque")}</p>
 							) : (
