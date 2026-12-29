@@ -4,9 +4,9 @@ import { createStore } from "../src/store.ts";
 import { change, defaultTheme, type State, type Theme, themes } from "../src/theme.ts";
 import { memorySlot } from "./memory-slot.ts";
 
-test("all eight landscapes can be the first choice, and switching keeps intensity and icon settings", () => {
-	assert.equal(themes.length, 8);
-	assert.equal(new Set(themes).size, 8);
+test("all 24 themes can be the first choice, and switching keeps intensity and icon settings", () => {
+	assert.equal(themes.length, 24);
+	assert.equal(new Set(themes).size, 24);
 	for (const theme of themes) {
 		const store = createStore(memorySlot<State>(null));
 		const pick = { type: "theme", value: theme } as const;

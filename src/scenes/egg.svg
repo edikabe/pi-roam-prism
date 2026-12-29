@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#FFCEBD" />
+  <defs>
+    <pattern id="chk" width="228" height="228" patternUnits="userSpaceOnUse">
+      <path fill="#E95247" d="M0 0H114V228H0Z M114 0H228V114H114Z" opacity=".58" />
+      <path fill="#CA2A29" d="M0 0H114V114H0Z" />
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#chk)" />
+  <circle cx="800" cy="450" r="554" fill="#1F3297" />
+  <circle cx="800" cy="450" r="442" fill="#122675" />
+  <path fill="#FFFBE2" d="M459 389C448 207 639 63 814 129S1108 126 1162 306 1058 507 1031 642 824 829 710 746 355 753 389 563Q396 520 459 389Z" />
+  <circle cx="815" cy="440" r="178" fill="#FF9A13" />
+  <circle cx="809" cy="416" r="158" fill="#FFC223" />
+  <path d="M713 379Q724 330 789 320" fill="none" stroke="#FFEA7A" stroke-width="29" stroke-linecap="round" />
+</svg>

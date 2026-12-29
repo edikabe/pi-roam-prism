@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <clipPath id="right">
+      <rect x="800" width="800" height="900" />
+    </clipPath>
+  </defs>
+  <rect width="1600" height="900" fill="#1C0C16" />
+  <g transform="translate(0 0)">
+    <g transform="translate(0 13) rotate(-22 800 500)">
+      <circle cx="800" cy="500" r="359" fill="#FF3D1C" />
+      <path d="M-140 500Q522 502 800 224Q1078 502 1890 500Q1078 498 800 776Q522 498-140 500Z" fill="#1C0C16" />
+      <circle cx="800" cy="500" r="90" fill="#FFB390" />
+    </g>
+  </g>
+  <g clip-path="url(#right)">
+    <rect width="1600" height="900" fill="#690D29" />
+    <g transform="translate(0 -126)">
+      <g transform="translate(0 13) rotate(-22 800 500)">
+        <circle cx="800" cy="500" r="359" fill="#FFB390" />
+        <path d="M-140 500Q522 502 800 224Q1078 502 1890 500Q1078 498 800 776Q522 498-140 500Z" fill="#1C0C16" />
+        <circle cx="800" cy="500" r="90" fill="#FF3D1C" />
+      </g>
+    </g>
+  </g>
+</svg>

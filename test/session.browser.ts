@@ -12,7 +12,7 @@ import {
 	TEST_MODEL_PROVIDER,
 	testModelProvider,
 } from "@earendil-works/pi-roam/v1/testing";
-import { pref, root, shot, shown, toggle } from "./page.ts";
+import { chooseTheme, pref, root, shot, shown, toggle } from "./page.ts";
 
 test(
 	"Native session · switching landscapes preserves the composer, draft and transcript",
@@ -87,12 +87,15 @@ test(
 				["tokyo", "dark"],
 				["palm", "light"],
 				["riviera", "light"],
-			]) {
+				["gemini", "dark"],
+				["egg", "light"],
+				["contretemps", "dark"],
+			] as const) {
 				await pref(page, "theme", mode);
 				await b.wait(`document.documentElement.dataset.colorScheme==='${mode}'`);
 				await b.click("[data-account]");
 				await b.click('[data-me-section="prism"]');
-				await b.click(`[data-prism-theme="${theme}"]`);
+				await chooseTheme(page, theme);
 				await b.wait(`!!document.querySelector('[data-prism="${theme}"][data-icons]')`);
 				await b.click("[data-me-close]");
 				await b.wait(`!document.querySelector('[data-prism-panel]')`);

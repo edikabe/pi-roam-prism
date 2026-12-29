@@ -1,0 +1,122 @@
+.modes {
+	min-inline-size: 0;
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+.modes,
+.apply {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	flex-wrap: wrap;
+}
+.modes button,
+.apply {
+	border-radius: var(--semantic-dimension-radius-medium);
+	border: 1px solid var(--semantic-color-border-primary);
+	background: transparent;
+	color: var(--semantic-color-text-primary);
+	min-block-size: 2.5rem;
+	padding: 0.38rem 0.72rem;
+	font: var(--semantic-typography-ui-secondary);
+}
+.modes button:hover,
+.apply:hover {
+	background: var(--semantic-color-background-fill-secondary-hover);
+}
+.modes button[aria-pressed="true"],
+.apply {
+	background: var(--semantic-color-background-fill-secondary);
+	border-color: var(--semantic-color-focus-ring);
+}
+.apply {
+	justify-content: center;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 550;
+	min-block-size: 2.75rem;
+}
+.apply:disabled {
+	cursor: default;
+	border-color: var(--semantic-color-border-primary);
+}
+.preview {
+	aspect-ratio: 16 / 9;
+	inline-size: 100%;
+	overflow: hidden;
+	container-type: inline-size;
+	border-radius: var(--semantic-dimension-radius-large);
+	position: relative;
+}
+.preview[data-mode="dark"] {
+	color-scheme: dark;
+}
+.preview[data-mode="light"] {
+	color-scheme: light;
+}
+.example {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-columns: 26% 1fr;
+	gap: 1.2cqw;
+	padding: 1.2cqw;
+	background: color-mix(in srgb, var(--prism-base) 12%, transparent);
+	color: light-dark(#11131c, #fff);
+	font: var(--semantic-typography-ui-primary);
+	font-size: clamp(2.13cqw, 0.6875rem, 3.4cqw);
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+	pointer-events: none;
+	user-select: none;
+}
+.preview[data-preview="soft"] .example {
+	background: color-mix(in srgb, var(--prism-base) 46%, transparent);
+}
+.preview[data-preview="vivid"] .example {
+	background: transparent;
+}
+.example > div {
+	border: 1px solid light-dark(#0002, #fff4);
+	border-radius: 1.6cqw;
+	background: color-mix(in srgb, var(--prism-base) 73%, transparent);
+	backdrop-filter: blur(0.28cqw);
+	-webkit-backdrop-filter: blur(0.28cqw);
+	padding: 1.6cqw;
+	display: flex;
+	flex-direction: column;
+	gap: 2.5cqw;
+}
+.example b {
+	border-block-end: 1px solid light-dark(#0002, #fff3);
+	padding-block-end: 1cqw;
+}
+.example i,
+.example span {
+	background: var(--prism-panel);
+	padding: 1.1cqw 1.5cqw;
+	border-radius: 0.75cqw;
+	font-style: normal;
+}
+.example i {
+	align-self: flex-end;
+	margin: 2.6cqw 3cqw 1cqw;
+}
+.example strong {
+	color: var(--prism-ink);
+	padding: 0.5cqw 1.3cqw;
+	border-radius: 0.65cqw;
+	background: var(--prism-base);
+	align-self: flex-start;
+}
+/* biome-ignore lint/correctness/noUnknownMediaFeatureName: Media Queries Level 5, reduce transparency where supported. */
+@media (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+	.example > div {
+		background: var(--prism-base);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+	.modes button[aria-pressed="true"] {
+		text-decoration: underline;
+	}
+}

@@ -111,3 +111,44 @@ test("Split directions, grouping and a single detach action follow the reader", 
 	locale = "de";
 	assert.deepEqual(labels(), english);
 });
+
+test("Collections, zodiac signs, food and accessible actions translate live without changing IDs", () => {
+	let locale = "en";
+	const t = messages.reading(() =>
+		createLanguage(locale, { catalogs: new Map(), own: new Map(), locales: [] }, () => {}),
+	);
+	const labels = () => [
+		t("geometry"),
+		t("astrology"),
+		t("cooking"),
+		t("landscapes"),
+		t("themeCount", "24"),
+		t("addFavorite", t("gemini")),
+		t("removeFavorite", t("egg")),
+		t("replaceTheme", t("fold")),
+	];
+	const en = [
+		"Geometry",
+		"Astrology",
+		"Cooking",
+		"Landscapes",
+		"24 themes",
+		"Add Gemini to favorites",
+		"Remove Fried egg from favorites",
+		"Switch to Fold",
+	];
+	assert.deepEqual(labels(), en);
+	locale = "fr-CA";
+	assert.deepEqual(labels(), [
+		"Géométrie",
+		"Astrologie",
+		"Cuisine",
+		"Paysages",
+		"24 thèmes",
+		"Ajouter Gémeaux aux favoris",
+		"Retirer Œuf au plat des favoris",
+		"Passer à Pli",
+	]);
+	locale = "de";
+	assert.deepEqual(labels(), en);
+});

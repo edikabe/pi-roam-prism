@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#144D42" />
+  <path d="M608 424Q103 448 50 31Q580-37 608 424" fill="#A1C445" />
+  <path d="M608 424Q470 463 121 785Q425 830 608 424" fill="#549046" />
+  <g transform="translate(943 469) rotate(18)">
+    <circle r="450" fill="#FF8B25" />
+    <circle r="381" fill="#FFE5A1" />
+    <path transform="rotate(0)" fill="#FA6A1C" d="M-9-53-104-310Q-109-325-89-331Q0-356 89-331Q109-325 104-310L9-53Q0-34-9-53Z" />
+    <path transform="rotate(40)" fill="#F74623" d="M-9-53-104-310Q-109-325-89-331Q0-356 89-331Q109-325 104-310L9-53Q0-34-9-53Z" />
+    <path transform="rotate(80)" fill="#DA281C" d="M-9-53-104-310Q-109-325-89-331Q0-356 89-331Q109-325 104-310L9-53Q0-34-9-53Z" />
+    <path transform="rotate(120)" fill="#FA6A1C" d="M-9-53-104-310Q-109-325-89-331Q0-356 89-331Q109-325 104-310L9-53Q0-34-9-53Z" />
+    <path transform="rotate(160)" fill="#F74623" d="M-9-53-104-310Q-109-325-89-331Q0-356 89-331Q109-325 104-310L9-53Q0-34-9-53Z" />
+    <path transform="rotate(200)" fill="#DA281C" d="M-9-53-104-310Q-109-325-89-331Q0-356 89-331Q109-325 104-310L9-53Q0-34-9-53Z" />
+    <path transform="rotate(240)" fill="#FA6A1C" d="M-9-53-104-310Q-109-325-89-331Q0-356 89-331Q109-325 104-310L9-53Q0-34-9-53Z" />
+    <path transform="rotate(280)" fill="#F74623" d="M-9-53-104-310Q-109-325-89-331Q0-356 89-331Q109-325 104-310L9-53Q0-34-9-53Z" />
+    <path transform="rotate(320)" fill="#DA281C" d="M-9-53-104-310Q-109-325-89-331Q0-356 89-331Q109-325 104-310L9-53Q0-34-9-53Z" />
+  </g>
+</svg>

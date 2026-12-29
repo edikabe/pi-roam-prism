@@ -2,17 +2,30 @@
 
 [English](README.md) · [Feuille de route](https://github.com/edikabe/pi-roam-prism/blob/main/ROADMAP.md)
 
-Prism habille Pi Roam avec huit paysages réversibles : **Aurora, Espresso Sunset, Tokyo After Dark, Kyoto Garden, Palm Springs, Orbital, Burgundy Club et Riviera 76**. Les panneaux et la navigation restent ceux de Pi Roam. Focus et les îlots sont indépendants des thèmes et désactivés au départ.
+Prism propose **24 thèmes en quatre collections** pour Pi Roam. Les panneaux et la navigation restent ceux de Pi Roam. Les thèmes, Focus et les îlots fonctionnent indépendamment et sont désactivés au départ.
 
 ## Démarrage
 
-Prism 0.2.1 pour Pi Roam 1.12.0 supprime le dégradé rectangulaire au-dessus de la zone de saisie dans les conversations larges sur ordinateur. Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Tuning est facultatif.
+Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Prism nécessite des API compatibles avec Pi Roam 1.12.0. Tuning est facultatif.
 
-## Essayer un thème
+## Choisir un thème
 
-1. Ouvrez **Vos préférences → Prism**. Aucun thème n’est actif par défaut. Sélectionnez une vignette pour voir son aperçu sans modifier la page.
-2. Utilisez **Activer** avec le nom du paysage choisi. La sélection des autres vignettes change ensuite le thème immédiatement, sans réinitialiser l’intensité ni les icônes.
-3. Le paysage actif, l’intensité et la teinte des icônes sont mémorisés pour votre compte dans ce navigateur. Désactivez le thème pour effacer ces choix et revenir à l’aperçu Aurora. Les réglages de Focus et des îlots restent inchangés.
+1. Ouvrez **Vos préférences → Prism** et sélectionnez la couverture d’une collection. Utilisez les flèches pour passer d’une collection à l’autre ou **Collections** pour revenir à l’accueil.
+2. Ouvrez une vignette et comparez **Fond**, **Sombre** et **Clair**. Ces aperçus ne modifient pas le mode de couleur de Pi. Parcourez les thèmes de la collection avec les flèches à l’écran ou les touches ← et →.
+3. Choisissez **Activer** ou **Passer à** avec le nom du thème. Le changement conserve l’intensité et la teinte des icônes. La navigation seule ne remplace jamais le thème actif.
+
+| Collection | Thèmes |
+| --- | --- |
+| Géométrie | Contretemps, Pupille, Mortaise, Ligature, Sierra, Atrium, Pli, Phase |
+| Astrologie | Gémeaux, Bélier, Taureau, Poissons |
+| Cuisine | Œuf au plat, Orange sanguine, Farfalle, Maki |
+| Paysages | Aurora, Espresso Sunset, Tokyo After Dark, Kyoto Garden, Palm Springs, Orbital, Burgundy Club, Riviera 76 |
+
+Le cœur sur une vignette ou un aperçu ajoute ou retire un thème des **Favoris**. Cette liste commune aux quatre collections est mémorisée pour votre compte dans ce navigateur. Retirer un favori ne désactive pas le thème.
+
+L’interrupteur au-dessus de la galerie désactive le thème actif et efface les réglages d’intensité et de teinte des icônes. Une fois désactivé, il propose Aurora en accès direct. Les favoris et les réglages de Focus et des îlots restent intacts. Les paysages déjà sélectionnés sont conservés à la mise à jour. La séparation centrale des quatre motifs bicolores de Géométrie est fixe et indépendante des séparateurs de panneaux.
+
+[Collections](docs/screenshots/preferences-fr.png) · [Aperçu clair](docs/screenshots/preview-fr.png)
 
 ## Agrandir un panneau ou un îlot
 
@@ -75,13 +88,13 @@ Pour utiliser Mosaïque sur un panneau déjà associé, choisissez d’abord **D
 
 Avec un thème ou les îlots actifs, une demande de droits administrateur en attente dans la discussion ressort sur un fond opaque avec un liseré ambre. Les commandes de décision restent celles de Pi. [Aperçu sombre](docs/screenshots/permissions-dark.png) · [Aperçu clair](docs/screenshots/permissions-light.png).
 
-**Intensité lumineuse** propose Douce, Équilibrée (par défaut) ou Vive. Les paysages intégrés et les teintes des surfaces suivent les modes clair et sombre de Pi. Un voile protège la lisibilité du texte. Les surfaces natives opaques peuvent masquer le décor. Un thème seul n’ajoute ni marges ni verre dépoli à l’espace de travail. Les thèmes n’utilisent aucun fond externe, aucune animation ni requête vers un service tiers.
+**Intensité lumineuse** propose Douce, Équilibrée (par défaut) ou Vive. Les thèmes intégrés et les teintes des surfaces suivent les modes clair et sombre de Pi. Un voile protège la lisibilité du texte. Les surfaces natives opaques peuvent masquer le décor. Un thème seul n’ajoute ni marges ni verre dépoli à l’espace de travail. Les thèmes n’utilisent aucun fond externe, aucune animation ni requête vers un service tiers.
 
 **Icônes adaptatives** est désactivé par défaut. Cette option nuance les icônes secondaires, y compris les cadenas, sans remplacer les dessins, les emojis ou les couleurs personnalisées des dossiers Tuning. Tuning est facultatif. Prism reconnaît sa section publique de préférences mais ne prend jamais la main sur la navigation. Les réglages de Tuning modifiés pendant l’utilisation d’un thème restent effectifs après sa désactivation.
 
 Nécessite des API compatibles avec Pi Roam 1.12.0 et les fonctions CSS `:has()`, `light-dark()` et `color-mix()`. Les effets sur la page sont suspendus en couleurs forcées ou en contraste renforcé.
 
-Captures de sessions de test : [galerie](docs/screenshots/preferences-fr.png) · [Aurora](docs/screenshots/aurora-fr.png) · [Tokyo After Dark](docs/screenshots/tokyo-fr.png) · [Riviera 76](docs/screenshots/riviera-fr.png).
+Captures de sessions de test : [Aurora](docs/screenshots/aurora-fr.png) · [Tokyo After Dark](docs/screenshots/tokyo-fr.png) · [Riviera 76](docs/screenshots/riviera-fr.png).
 
 ## Développement local
 

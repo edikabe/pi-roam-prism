@@ -5,6 +5,7 @@ import { after, before } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
 import type { OpenedPage } from "@earendil-works/pi-roam/v1/testing";
+import { collections, type Theme } from "../src/collections.ts";
 export const route = "/?app=pi.coding.app&modal=pi.chrome.me/prism";
 export const toggle = "[data-prism-enable]";
 export const shown = (q: string) => `document.querySelector('${q}')?.getClientRects().length > 0`;
@@ -38,4 +39,24 @@ export async function shot(page: OpenedPage, name: string) {
 		`Promise.allSettled(document.getAnimations().filter(a=>a.effect?.getTiming().iterations===1).map(a=>a.finished)).then(()=>true)`,
 	);
 	await page.browser.screenshot(join(dest, `${name}.png`));
+}
+
+export const tile = (theme: Theme) => `[data-prism-theme="${theme}"]`;
+export const collection = (id: string) => `[data-prism-collection="${id}"]`;
+export const back = "[data-prism-back]";
+export const apply = "[data-prism-apply]";
+
+// Exercise the real cover, preview and explicit action on each change.
+export async function chooseTheme(page: OpenedPage, theme: Theme) {
+	const b = page.browser;
+	if (!(await b.evaluate(shown(tile(theme))))) {
+		if (await b.evaluate(shown(back))) await b.click(back);
+		const shelf = collections.find((c) => c.items.some((item) => item === theme));
+		if (!shelf) throw new Error(`Unknown theme: ${theme}`);
+		await b.click(collection(shelf.id));
+	}
+	await b.click(tile(theme));
+	await b.wait(shown(`[data-prism-apply="${theme}"]`));
+	await b.click((await b.evaluate(`document.querySelector('${apply}').disabled`)) ? back : apply);
+	await b.wait(shown(toggle));
 }

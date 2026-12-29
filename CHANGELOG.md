@@ -5,6 +5,12 @@
 - On desktop (at least 1,024 px wide with a fine, hovering pointer), open external web links in new islands by default while Islands are active. Smaller and touch-first devices keep native links. Right-click to open in the default browser or split right or below the source pane. Keep an external action above each sandboxed preview, including for sites that refuse embedding.
 - Show a browser action and an explanation instead of a blank frame for github.com links. Keep GitHub Pages eligible for previews.
 
+## Unreleased — Collections
+
+- Browse 24 themes in Geometry, Astrology, Cooking and Landscapes. Keep all eight previous landscapes and add sixteen local SVG designs.
+- Preview the artwork and simulated dark or light glass before explicitly enabling or switching themes. Opening a thumbnail no longer changes a live theme.
+- Remember favorites across collections per person in this browser, separately from the active look. Keep existing theme, icon, intensity and layout settings on upgrade.
+
 ## [0.2.1] - 2026-12-29 — Cleaner desktop conversations
 
 - Remove the rectangular fade above the composer when a Prism landscape is active and the conversation is wider than 832 px on a fine-pointer device. Narrow views and touch-first devices keep the native fade.

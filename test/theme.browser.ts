@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
-import { pref, root, route, shot, shown, toggle } from "./page.ts";
+import { chooseTheme, pref, root, route, shot, shown, toggle } from "./page.ts";
 
 const style = `(()=>{const s=getComputedStyle(document.body);return [s.backgroundColor,getComputedStyle(document.querySelector('main')).backgroundImage,s.getPropertyValue('--semantic-color-background-surface'),s.getPropertyValue('--semantic-color-icon-secondary'),s.getPropertyValue('--prism-power')]})()`;
 for (const viewport of [DESKTOP, { width: 820, height: 1180, phone: true }])
@@ -35,7 +35,7 @@ for (const viewport of [DESKTOP, { width: 820, height: 1180, phone: true }])
 					await b.click('[data-prism-level="vivid"]');
 					await b.click("[data-prism-icons]");
 					assert.notEqual((await b.evaluate<string[]>(style))[3], active[3]);
-					// All eight cards fit on desktop; smaller preference windows scroll to the last control.
+					// Smaller preference windows scroll to the last control.
 					await b.settled("[data-prism-icons]");
 					assert.equal(
 						await b.evaluate(
@@ -75,7 +75,7 @@ for (const viewport of [DESKTOP, { width: 820, height: 1180, phone: true }])
 				assert.match((await b.evaluate<string[]>(style))[1], /radial-gradient/);
 				await b.click("[data-account]");
 				await b.click('[data-me-section="prism"]');
-				await b.click('[data-prism-theme="kyoto"]');
+				await chooseTheme(page, "kyoto");
 				await b.click('[data-prism-level="soft"]');
 				await b.click("[data-prism-icons]");
 				await b.reload();

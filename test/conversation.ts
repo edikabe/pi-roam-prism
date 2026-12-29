@@ -3,7 +3,7 @@ import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { ids, type OpenedPage, testModelProvider } from "@earendil-works/pi-roam/v1/testing";
-import { pref, shown, toggle } from "./page.ts";
+import { chooseTheme, pref, shown, toggle } from "./page.ts";
 export async function openConversation(page: OpenedPage, variant: string, link?: string) {
 	const b = page.browser;
 	const grouped = variant === "grouped";
@@ -61,7 +61,7 @@ export async function openConversation(page: OpenedPage, variant: string, link?:
 	await b.wait(shown(toggle));
 	await b.settled(toggle);
 	await b.click(toggle);
-	await b.click('[data-prism-theme="tokyo"]');
+	await chooseTheme(page, "tokyo");
 	await b.click("[data-prism-icons]");
 	if (next) await b.click("[data-prism-keep-rail]");
 	await b.click("[data-me-close]");

@@ -2,17 +2,30 @@
 
 [Français](README.fr.md) · [Roadmap](https://github.com/edikabe/pi-roam-prism/blob/main/ROADMAP.md)
 
-Prism adds eight reversible landscapes to Pi Roam: **Aurora, Espresso Sunset, Tokyo After Dark, Kyoto Garden, Palm Springs, Orbital, Burgundy Club and Riviera 76**. It keeps Pi Roam’s own panes and navigation. Focus and Islands are independent of themes and start off.
+Prism adds **24 themes in four collections** to Pi Roam. It keeps Pi Roam’s own panes and navigation. Focus and Islands work independently of themes. All three start off.
 
 ## Getting started
 
-Prism 0.2.1 for Pi Roam 1.12.0 removes the rectangular fade above the composer in wide desktop conversations. For an existing folder installation, recheck Prism alone under **Plugins**. Tuning is optional.
+For an existing local folder installation, use **Plugins → Prism → Check again**. Requires Pi Roam 1.12.0-compatible APIs. Tuning is optional.
 
-## Try a theme
+## Choose a theme
 
-1. Open **Your preferences → Prism**. Themes start off. Pick a thumbnail to preview it without changing the page.
-2. Use **Enable** with the selected landscape’s name. Picking another thumbnail now switches themes immediately without resetting intensity or icon tint.
-3. Your active landscape, intensity and icon tint are saved for your account in this browser. Turn the theme off to clear those choices and return the preview to Aurora. Focus and Islands settings are unaffected.
+1. Open **Your preferences → Prism** and select a collection cover. Use the arrows to move between collections, or **Collections** to go back.
+2. Open a thumbnail and compare **Artwork**, **Dark** and **Light**. These are local previews, not changes to Pi’s color scheme. Use the arrow buttons or the ← and → keys to browse themes within this collection.
+3. Choose **Enable** or **Switch to** with the theme’s name. Switching preserves intensity and icon tint. Browsing never replaces the active theme.
+
+| Collection | Themes |
+| --- | --- |
+| Geometry | Contretemps, Pupil, Mortise, Ligature, Sierra, Atrium, Fold, Phase |
+| Astrology | Gemini, Aries, Taurus, Pisces |
+| Cooking | Fried egg, Blood orange, Farfalle, Maki |
+| Landscapes | Aurora, Espresso Sunset, Tokyo After Dark, Kyoto Garden, Palm Springs, Orbital, Burgundy Club, Riviera 76 |
+
+Use the heart on a thumbnail or preview to add or remove a theme from **Favorites**, shared across collections for your account in this browser. Removing a favorite does not turn off its theme.
+
+The switch above the gallery turns off the active theme and clears its saved intensity and icon tint. When off, it offers Aurora as a shortcut. Favorites, Focus and Islands settings remain intact. Existing landscape choices carry over. The four split designs in Geometry have a fixed center seam, independent of pane dividers.
+
+[Collections](docs/screenshots/collections-en.png) · [Dark preview](docs/screenshots/preview-en.png)
 
 ## Focus on a pane or island
 
@@ -75,13 +88,13 @@ Choose **Detach this pane** before using Mosaic on a pane in a shared island. To
 
 With a theme or Islands active, a pending Admin request in the conversation stands out on an opaque background with an amber edge. The native decision controls stay unchanged. [Dark preview](docs/screenshots/permissions-dark.png) · [Light preview](docs/screenshots/permissions-light.png).
 
-**Light intensity** offers Soft, Balanced (default) or Vivid. Built-in landscapes and surface tints follow Pi’s light and dark modes. A veil helps keep text readable. Opaque native surfaces can cover the artwork. Themes alone do not add margins or frost the workspace. Themes use no external wallpaper, animation or third-party requests.
+**Light intensity** offers Soft, Balanced (default) or Vivid. Built-in themes and surface tints follow Pi’s light and dark modes. A veil helps keep text readable. Opaque native surfaces can cover the artwork. Themes alone do not add margins or frost the workspace. Themes use no external wallpaper, animation or third-party requests.
 
 **Adaptive icons** is off by default. It tints secondary icons, including access marks, but does not replace drawings, emojis or custom Tuning folder colors. Tuning is optional. Prism recognizes its public preferences section but never takes over navigation. Changes made to Tuning while a theme is on still apply afterwards.
 
 Requires Pi Roam 1.12.0-compatible APIs and CSS `:has()`, `light-dark()` and `color-mix()`. The page effects are suppressed in forced colors or increased contrast.
 
-Test session screenshots (French): [gallery](docs/screenshots/preferences-fr.png) · [Aurora](docs/screenshots/aurora-fr.png) · [Tokyo After Dark](docs/screenshots/tokyo-fr.png) · [Riviera 76](docs/screenshots/riviera-fr.png).
+Test session screenshots (French): [Aurora](docs/screenshots/aurora-fr.png) · [Tokyo After Dark](docs/screenshots/tokyo-fr.png) · [Riviera 76](docs/screenshots/riviera-fr.png).
 
 ## Local development
 

@@ -1,5 +1,5 @@
-export const themes = ["aurora", "espresso", "tokyo", "kyoto", "palm", "orbital", "burgundy", "riviera"] as const;
-export type Theme = (typeof themes)[number];
+import { type Theme, themes } from "./collections.ts";
+export { type Theme, themes };
 export const defaultTheme: Theme = "aurora";
 export const levels = ["soft", "balanced", "vivid"] as const;
 export type Intensity = (typeof levels)[number];

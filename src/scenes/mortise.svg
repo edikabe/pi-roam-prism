@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <clipPath id="right">
+      <rect x="800" width="800" height="900" />
+    </clipPath>
+  </defs>
+  <rect width="1600" height="900" fill="#0A231F" />
+  <g transform="translate(0 0)">
+    <g transform="translate(800 450) rotate(-30)">
+      <path fill="#C2FA37" d="M-1300-850H-335V-180H-125V30H85V240H295V850H-1300Z" />
+      <path fill="#0A231F" d="M-545-180H-335V30H-545Z" />
+      <path fill="#C2FA37" d="M295 30H505V240H295Z" />
+    </g>
+  </g>
+  <g clip-path="url(#right)">
+    <rect width="1600" height="900" fill="#C2FA37" />
+    <g transform="translate(0 -124)">
+      <g transform="translate(800 450) rotate(-30)">
+        <path fill="#0A231F" d="M-1300-850H-335V-180H-125V30H85V240H295V850H-1300Z" />
+        <path fill="#C2FA37" d="M-545-180H-335V30H-545Z" />
+        <path fill="#286750" d="M295 30H505V240H295Z" />
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,63 +1,28 @@
-import {
-	AppsIcon,
-	AutoAwesomeIcon,
-	RowList,
-	SwitchRow,
-	useMessages,
-	useRegistry,
-} from "@earendil-works/pi-roam/v1/web";
+import { AppsIcon, RowList, SwitchRow, useMessages, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { PreferenceSections } from "@earendil-works/pi-roam/v1/web/preferences";
-import { useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { LayoutPanel } from "./focus/panel.tsx";
-import { Gallery } from "./gallery.tsx";
+import { Gallery } from "./gallery/index.tsx";
 import { IslandPanel } from "./islands/panel.tsx";
 import { messages } from "./messages.ts";
 import styles from "./panel.module.css";
 import { useThemeStore } from "./store.ts";
-import { defaultTheme, levels, type Theme, tuningVisible } from "./theme.ts";
-import art from "./themes.module.css";
+import { levels, tuningVisible } from "./theme.ts";
 
 export function Panel() {
 	const store = useThemeStore();
 	const { t } = useMessages(messages);
 	const state = useSyncExternalStore(store.subscribe, store.snapshot);
-	const [preview, setPreview] = useState<Theme>(defaultTheme);
-	const selected = state?.theme ?? preview;
 	const tuning = tuningVisible(useRegistry(PreferenceSections));
 	return (
 		<div className={styles.panel} data-prism-panel="">
-			<div
-				className={`${styles.landscape} ${art.picture}`}
-				data-scene={selected}
-				data-preview={state?.intensity ?? "balanced"}
-			>
-				<div className={styles.glass}>
-					<span>{t(selected)}</span>
-					<span className={styles.swatches} aria-hidden="true">
-						<i />
-						<i />
-						<i />
-					</span>
-				</div>
-			</div>
 			<div className={styles.controls}>
-				<RowList>
-					<SwitchRow
-						data={{ "data-prism-enable": "" }}
-						Icon={AutoAwesomeIcon}
-						label={t("enable", t(selected))}
-						description={t("hint")}
-						checked={!!state}
-						onChange={(enabled) => {
-							store.dispatch({ type: "enable", enabled, theme: selected });
-							setPreview(defaultTheme);
-						}}
-					/>
-				</RowList>
 				<Gallery
-					selected={selected}
-					active={!!state}
-					select={(value) => (state ? store.dispatch({ type: "theme", value }) : setPreview(value))}
+					look={state}
+					enable={(enabled) => store.dispatch({ type: "enable", enabled })}
+					apply={(theme) =>
+						store.dispatch(state ? { type: "theme", value: theme } : { type: "enable", enabled: true, theme })
+					}
 				/>
 				{state && (
 					<>

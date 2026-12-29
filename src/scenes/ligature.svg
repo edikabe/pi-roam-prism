@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <clipPath id="right">
+      <rect x="800" width="800" height="900" />
+    </clipPath>
+  </defs>
+  <rect width="1600" height="900" fill="#FBA7DB" />
+  <g transform="translate(0 0)">
+    <g transform="translate(-24 27) rotate(-27 800 450)" stroke-width="152" fill="none">
+      <rect x="-360" y="185" width="1320" height="530" rx="265" stroke="#491144" />
+      <rect x="640" y="185" width="1320" height="530" rx="265" stroke="#FE6336" transform="rotate(90 904 450)" />
+      <path d="M210 715H695a265 265 0 0 0 265-265" stroke="#491144" />
+    </g>
+  </g>
+  <g clip-path="url(#right)">
+    <rect width="1600" height="900" fill="#491144" />
+    <g transform="translate(0 0)">
+      <g transform="translate(-24 27) rotate(-27 800 450)" stroke-width="152" fill="none">
+        <rect x="-360" y="185" width="1320" height="530" rx="265" stroke="#FE6336" />
+        <rect x="640" y="185" width="1320" height="530" rx="265" stroke="#FFF1D8" transform="rotate(90 904 450)" />
+      </g>
+    </g>
+  </g>
+</svg>

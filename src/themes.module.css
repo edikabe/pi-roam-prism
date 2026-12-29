@@ -79,6 +79,166 @@
 	--prism-glow: #ff954b;
 	--prism-gleam: #fff3ca;
 }
+:root:has(.marker[data-prism="contretemps"]),
+.picture[data-scene="contretemps"] {
+	--prism-image: url("./scenes/contretemps.svg");
+	--prism-base: light-dark(#f7f5ea, #0d1030);
+	--prism-panel: light-dark(#e7e8ff, #1e2558);
+	--prism-ink: light-dark(#293fab, #b6c5ff);
+	--prism-swatch: #172ae0;
+	--prism-glow: #ff582d;
+	--prism-gleam: #f5f0dc;
+}
+:root:has(.marker[data-prism="pupil"]),
+.picture[data-scene="pupil"] {
+	--prism-image: url("./scenes/pupil.svg");
+	--prism-base: light-dark(#fff1e9, #1c0c16);
+	--prism-panel: light-dark(#ffe2d7, #3b1022);
+	--prism-ink: light-dark(#99281b, #ffaf91);
+	--prism-swatch: #ff3d1c;
+	--prism-glow: #ffb390;
+	--prism-gleam: #690d29;
+}
+:root:has(.marker[data-prism="mortise"]),
+.picture[data-scene="mortise"] {
+	--prism-image: url("./scenes/mortise.svg");
+	--prism-base: light-dark(#f5fae7, #071914);
+	--prism-panel: light-dark(#e5f3d9, #14352c);
+	--prism-ink: light-dark(#15533e, #c2fa37);
+	--prism-swatch: #c2fa37;
+	--prism-glow: #286750;
+	--prism-gleam: #0a231f;
+}
+:root:has(.marker[data-prism="ligature"]),
+.picture[data-scene="ligature"] {
+	--prism-image: url("./scenes/ligature.svg");
+	--prism-base: light-dark(#fff1f7, #210c21);
+	--prism-panel: light-dark(#fddfef, #401835);
+	--prism-ink: light-dark(#832452, #fba7db);
+	--prism-swatch: #fba7db;
+	--prism-glow: #fe6336;
+	--prism-gleam: #fff1d8;
+}
+:root:has(.marker[data-prism="sierra"]),
+.picture[data-scene="sierra"] {
+	--prism-image: url("./scenes/sierra.svg");
+	--prism-base: light-dark(#fff3e8, #221122);
+	--prism-panel: light-dark(#f7dedc, #401a2a);
+	--prism-ink: light-dark(#8b2829, #ffab87);
+	--prism-swatch: #ff7b59;
+	--prism-glow: #b3393a;
+	--prism-gleam: #ffe6af;
+}
+:root:has(.marker[data-prism="atrium"]),
+.picture[data-scene="atrium"] {
+	--prism-image: url("./scenes/atrium.svg");
+	--prism-base: light-dark(#fff8ea, #0b1130);
+	--prism-panel: light-dark(#f3e8d5, #1b2854);
+	--prism-ink: light-dark(#243e9e, #9ebcff);
+	--prism-swatch: #396fed;
+	--prism-glow: #e8ab62;
+	--prism-gleam: #fff0c9;
+}
+:root:has(.marker[data-prism="fold"]),
+.picture[data-scene="fold"] {
+	--prism-image: url("./scenes/fold.svg");
+	--prism-base: light-dark(#f6f2ff, #14102d);
+	--prism-panel: light-dark(#e9e1ff, #261b53);
+	--prism-ink: light-dark(#5034a6, #d9c9ff);
+	--prism-swatch: #4231ae;
+	--prism-glow: #865afa;
+	--prism-gleam: #d9c9ff;
+}
+:root:has(.marker[data-prism="phase"]),
+.picture[data-scene="phase"] {
+	--prism-image: url("./scenes/phase.svg");
+	--prism-base: light-dark(#f3fcf4, #071d1d);
+	--prism-panel: light-dark(#def3e6, #123631);
+	--prism-ink: light-dark(#146356, #b9f4b0);
+	--prism-swatch: #146356;
+	--prism-glow: #75c49d;
+	--prism-gleam: #e5fa8f;
+}
+:root:has(.marker[data-prism="gemini"]),
+.picture[data-scene="gemini"] {
+	--prism-image: url("./scenes/gemini.svg");
+	--prism-base: light-dark(#f7f5fe, #0e1731);
+	--prism-panel: light-dark(#e1eaff, #203366);
+	--prism-ink: light-dark(#244e9b, #ffc992);
+	--prism-swatch: #89aded;
+	--prism-glow: #ffc992;
+	--prism-gleam: #ffefbc;
+}
+:root:has(.marker[data-prism="aries"]),
+.picture[data-scene="aries"] {
+	--prism-image: url("./scenes/aries.svg");
+	--prism-base: light-dark(#fff2ea, #220e11);
+	--prism-panel: light-dark(#fcded3, #461a1f);
+	--prism-ink: light-dark(#93221e, #ffa674);
+	--prism-swatch: #991e22;
+	--prism-glow: #ff9a64;
+	--prism-gleam: #ffe9b7;
+}
+:root:has(.marker[data-prism="taurus"]),
+.picture[data-scene="taurus"] {
+	--prism-image: url("./scenes/taurus.svg");
+	--prism-base: light-dark(#f4f8e9, #0b1c16);
+	--prism-panel: light-dark(#e1f1d8, #193a28);
+	--prism-ink: light-dark(#235537, #b0d766);
+	--prism-swatch: #558857;
+	--prism-glow: #b0d766;
+	--prism-gleam: #ffe7a7;
+}
+:root:has(.marker[data-prism="pisces"]),
+.picture[data-scene="pisces"] {
+	--prism-image: url("./scenes/pisces.svg");
+	--prism-base: light-dark(#f0f5ff, #11122c);
+	--prism-panel: light-dark(#e3edfc, #24254e);
+	--prism-ink: light-dark(#46449a, #79ebe4);
+	--prism-swatch: #ab97fe;
+	--prism-glow: #58dad0;
+	--prism-gleam: #161538;
+}
+:root:has(.marker[data-prism="egg"]),
+.picture[data-scene="egg"] {
+	--prism-image: url("./scenes/egg.svg");
+	--prism-base: light-dark(#fff6eb, #11152e);
+	--prism-panel: light-dark(#fde7d8, #202d51);
+	--prism-ink: light-dark(#263d90, #ffce70);
+	--prism-swatch: #1f3297;
+	--prism-glow: #ffc223;
+	--prism-gleam: #ffcebd;
+}
+:root:has(.marker[data-prism="orange"]),
+.picture[data-scene="orange"] {
+	--prism-image: url("./scenes/orange.svg");
+	--prism-base: light-dark(#fff6e9, #0b1c19);
+	--prism-panel: light-dark(#f5edd8, #16372d);
+	--prism-ink: light-dark(#8f3713, #ffaf65);
+	--prism-swatch: #f74623;
+	--prism-glow: #ff8b25;
+	--prism-gleam: #a1c445;
+}
+:root:has(.marker[data-prism="farfalle"]),
+.picture[data-scene="farfalle"] {
+	--prism-image: url("./scenes/farfalle.svg");
+	--prism-base: light-dark(#fff5e7, #230f11);
+	--prism-panel: light-dark(#ffe6cb, #421c1a);
+	--prism-ink: light-dark(#94261d, #ffc43c);
+	--prism-swatch: #ffc43c;
+	--prism-glow: #e86b12;
+	--prism-gleam: #a31b25;
+}
+:root:has(.marker[data-prism="maki"]),
+.picture[data-scene="maki"] {
+	--prism-image: url("./scenes/maki.svg");
+	--prism-base: light-dark(#fff2eb, #101d20);
+	--prism-panel: light-dark(#f9e1d7, #24353b);
+	--prism-ink: light-dark(#235056, #fdbca9);
+	--prism-swatch: #ff4e38;
+	--prism-glow: #a4bd47;
+	--prism-gleam: #fdbca9;
+}
 .picture {
 	background: #111933 var(--prism-image) center / cover no-repeat;
 }

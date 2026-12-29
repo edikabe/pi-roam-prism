@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
 import { openConversation } from "./conversation.ts";
-import { pref, root, shot, shown, stage, toggle } from "./page.ts";
+import { apply, collection, pref, root, shot, shown, stage, toggle } from "./page.ts";
 
 const tuning = process.env.PRISM_TUNING;
 const enable = "[data-prism-island-enable]",
@@ -184,7 +184,7 @@ for (const grouped of [false, true])
 				await configure(toggle);
 				await check("split", true);
 				assert.equal(await b.evaluate(`!!document.querySelector('[data-prism]')`), false);
-				await configure(toggle, '[data-prism-theme="kyoto"]');
+				await configure(toggle, collection("landscapes"), '[data-prism-theme="kyoto"]', apply);
 				await pref(page, "theme", "light");
 				await b.wait(`document.documentElement.dataset.colorScheme==='light'`);
 				await check("split", true);
@@ -256,7 +256,7 @@ for (const grouped of [false, true])
 				await b.click("[data-coding-rail-collapse]");
 				await b.wait(shown("[data-coding-splitter]"));
 				await pref(page, "theme", "dark");
-				await configure('[data-prism-theme="tokyo"]');
+				await configure(collection("landscapes"), '[data-prism-theme="tokyo"]', apply);
 				assert.deepEqual(await read(), before);
 				// An explicit change during Islands belongs to Pi. It must survive the removal of Prism spacing.
 				await configure(enable);

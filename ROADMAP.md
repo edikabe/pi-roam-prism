@@ -13,6 +13,15 @@
 - [x] Reproduce the blank GitHub profile, confirm framing denial and test the explicit browser action for github.com without changing GitHub Pages.
 - [x] Julien tested and approved desktop web links, including the GitHub fallback to the default browser.
 
+## In progress — theme collections (local build, not published)
+
+- [x] Group the 24 designs from Julien’s chosen mockup into Geometry, Astrology, Cooking and Landscapes. Keep the eight original IDs and artwork. Use the mockup’s fixed midpoint for the four split designs.
+- [x] Add covers, browsing, cross-collection favorites, and artwork, light and dark previews. Require an explicit action to change the live theme.
+- [x] Verify existing v1 records on upgrade from 0.2.1. Keep favorites in their own v1 browser slot, independent of deactivation and layout settings.
+- [x] Julien tested and approved the 24-theme gallery in his installation.
+- [ ] Next: add four signs and four food illustrations to reach eight themes per collection (32 in total).
+- [ ] Refresh both manifest descriptions (`package.json` and `plugin.json`) and the French plugin listing together with version metadata. The test build leaves package metadata at 0.2.1 to allow a targeted **Check again** without a global Apply.
+
 ## 0.1.0 — initial scope
 
 - [x] Independent Pi Roam plugin. Aurora is off by default and reversible without restoring stale preferences.

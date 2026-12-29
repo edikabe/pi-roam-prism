@@ -4,58 +4,6 @@
 	gap: 0.8rem;
 	min-inline-size: 0;
 }
-.landscape {
-	border-radius: var(--semantic-dimension-radius-large);
-	color: #fff;
-	padding: 0.85rem;
-	display: flex;
-	align-items: end;
-	min-height: clamp(4.5rem, 10vh, 7rem);
-}
-.landscape[data-preview="soft"] {
-	box-shadow: inset 0 0 0 100vh #0b153648;
-}
-.landscape[data-preview="vivid"] {
-	filter: saturate(130%);
-}
-.glass {
-	display: flex;
-	align-items: center;
-	gap: 0.8rem;
-	font: var(--semantic-typography-ui-primary);
-	font-size: 1.1rem;
-	overflow-wrap: anywhere;
-	flex-wrap: wrap;
-	font-weight: 600;
-	letter-spacing: -0.03em;
-	padding: 0.6rem 0.9rem;
-	border-radius: var(--semantic-dimension-radius-large);
-	border: 1px solid #ffffff47;
-	background: #101839c9;
-}
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-	.glass {
-		background: #091429be;
-		backdrop-filter: blur(var(--semantic-dimension-blur-backdrop));
-		-webkit-backdrop-filter: blur(var(--semantic-dimension-blur-backdrop));
-	}
-}
-.swatches {
-	display: flex;
-	gap: 0.22rem;
-}
-.swatches i {
-	inline-size: 0.72rem;
-	block-size: 0.72rem;
-	border-radius: 50%;
-	background: var(--prism-swatch);
-}
-.swatches i:nth-child(2) {
-	background: var(--prism-glow);
-}
-.swatches i:last-child {
-	background: var(--prism-gleam);
-}
 .controls {
 	display: grid;
 	gap: 0.8rem;
@@ -124,13 +72,5 @@
 	}
 	.levels button[aria-pressed="true"] {
 		text-decoration: underline;
-	}
-}
-/* biome-ignore lint/correctness/noUnknownMediaFeatureName: Media Queries Level 5, reduce transparency on supported devices. */
-@media (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
-	.glass {
-		background: #0c1536;
-		backdrop-filter: none;
-		-webkit-backdrop-filter: none;
 	}
 }

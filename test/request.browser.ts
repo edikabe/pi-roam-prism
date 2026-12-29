@@ -14,7 +14,7 @@ import {
 } from "@earendil-works/pi-roam/v1/testing";
 import { themes } from "../src/theme.ts";
 import { contrast, type Pixel } from "./contrast.ts";
-import { pref, root, shot, shown, toggle } from "./page.ts";
+import { chooseTheme, pref, root, shot, shown, toggle } from "./page.ts";
 
 const beneficiary = "[data-role-request-beneficiary]";
 test("Prism isolates the native permission decision from the landscape", { skip: BROWSER_SKIP }, async () => {
@@ -60,7 +60,7 @@ test("Prism isolates the native permission decision from the landscape", { skip:
 		await b.wait(shown(toggle));
 		await b.settled(toggle);
 		await b.click(toggle);
-		await b.click('[data-prism-theme="riviera"]');
+		await chooseTheme(page, "riviera");
 		await b.click('[data-prism-level="vivid"]');
 		await b.click("[data-prism-island-enable]");
 		await b.click("[data-me-close]");
@@ -120,7 +120,7 @@ test("Prism isolates the native permission decision from the landscape", { skip:
 			await pref(page, "theme", scheme);
 			await b.wait(`document.documentElement.dataset.colorScheme==='${scheme}'`);
 			for (const theme of themes) {
-				await b.click(`[data-prism-theme="${theme}"]`);
+				await chooseTheme(page, theme);
 				await b.wait(`!!document.querySelector('[data-prism="${theme}"]')`);
 				await verify(`${theme} ${scheme}`);
 			}
