@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.1] - 2026-12-29 — Cleaner desktop conversations
+
+- Remove the rectangular fade above the composer when a Prism landscape is active and the conversation is wider than 832 px on a fine-pointer device. Narrow views and touch-first devices keep the native fade.
+
 ## [0.2.0] - 2026-12-29 — Pane and island Focus, unified picker and saved preferences
 
 - Remember the active theme, intensity, icon tint, Focus options and Islands switches per person in this browser across reloads. Turning off the theme clears only the theme settings.

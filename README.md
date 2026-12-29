@@ -6,7 +6,7 @@ Prism adds eight reversible landscapes to Pi Roam: **Aurora, Espresso Sunset, To
 
 ## Getting started
 
-Prism 0.2.0 for Pi Roam 1.12.0 moves Focus from the composer to the tab bar. For an existing folder installation, recheck Prism alone under **Plugins**. Tuning is optional.
+Prism 0.2.1 for Pi Roam 1.12.0 removes the rectangular fade above the composer in wide desktop conversations. For an existing folder installation, recheck Prism alone under **Plugins**. Tuning is optional.
 
 ## Try a theme
 

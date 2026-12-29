@@ -6,7 +6,7 @@ Prism habille Pi Roam avec huit paysages réversibles : **Aurora, Espresso Sunse
 
 ## Démarrage
 
-Prism 0.2.0 pour Pi Roam 1.12.0 déplace le bouton Focus de la zone de saisie vers la barre d’onglets. Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Tuning est facultatif.
+Prism 0.2.1 pour Pi Roam 1.12.0 supprime le dégradé rectangulaire au-dessus de la zone de saisie dans les conversations larges sur ordinateur. Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Tuning est facultatif.
 
 ## Essayer un thème
 
