@@ -21,13 +21,24 @@ test("The four covers open the expected series; each ID is owned exactly once", 
 		collections.map(({ id, items }) => [id, items[0], items.length]),
 		[
 			["geometry", "contretemps", 8],
-			["astrology", "gemini", 4],
-			["cooking", "egg", 4],
+			["astrology", "gemini", 8],
+			["cooking", "egg", 8],
 			["landscapes", defaultTheme, 8],
 		],
 	);
 	assert.deepEqual(collections[3].items, legacy);
-	assert.equal(new Set(themes).size, 24);
+	assert.equal(new Set(themes).size, 32);
+});
+test("The first 24 IDs and covers keep their order and the eight new favorites survive a round trip", () => {
+	const signs = ["leo", "libra", "cancer", "aquarius"];
+	const food = ["cherries", "croissant", "ramen", "pistachio"];
+	assert.deepEqual(collections[1].items, ["gemini", "aries", "taurus", "pisces", ...signs]);
+	assert.deepEqual(collections[2].items, ["egg", "orange", "farfalle", "maki", ...food]);
+	const old = ["phase", "pisces", "maki", "kyoto"];
+	assert.deepEqual(readFavorites(old), old);
+	const saved = readFavorites(["maki", "aries", ...food, ...signs, "leo", "obsolete"]);
+	assert.deepEqual(saved, ["aries", ...signs, "maki", ...food]);
+	assert.deepEqual(readFavorites(JSON.parse(JSON.stringify(saved))), saved);
 });
 test("Each tile, preview and live marker shares a complete local palette and static artwork", () => {
 	const dir = new URL("../src/scenes/", import.meta.url);

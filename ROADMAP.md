@@ -31,13 +31,14 @@
 - [x] Check navigation by keyboard, preview continuity, English/French switching, contrast, direct links and resizing in isolated Chromium. Keep all existing settings and defaults.
 - [x] Julien tested and approved the new preference layout, with Themes and Workspace separated.
 
-## In progress — theme collections (local build, not published)
+## In progress — 0.4.0 · theme collections (local build, not published)
 
 - [x] Group the 24 designs from Julien’s chosen mockup into Geometry, Astrology, Cooking and Landscapes. Keep the eight original IDs and artwork. Use the mockup’s fixed midpoint for the four split designs.
 - [x] Add covers, browsing, cross-collection favorites, and artwork, light and dark previews. Require an explicit action to change the live theme.
 - [x] Verify existing v1 records on upgrade from 0.2.1. Keep favorites in their own v1 browser slot, independent of deactivation and layout settings.
 - [x] Julien tested and approved the 24-theme gallery in his installation.
-- [ ] Next: add four signs and four food illustrations to reach eight themes per collection (32 in total).
+- [x] Add Leo, Libra, Cancer, Aquarius, Cherries, Croissant, Ramen and Pistachio ice cream to reach eight themes per collection (32 in total).
+- [x] Julien tested and approved the eight additions (32 themes in all).
 - [ ] Refresh both manifest descriptions (`package.json` and `plugin.json`) and the French plugin listing together with version metadata.
 
 ## 0.1.0 — initial scope
@@ -110,6 +111,8 @@
 
 ## Unscheduled suggestions
 
+- Complete all twelve zodiac signs, expand Cooking and Geometry, then consider more collections.
+- Explore separately installable collections.
 - Further palettes: Interstellar, Zen and Liquid Glass.
 - Optional icon families where a public contract preserves every existing action and user choice.
 - Explore broader glass effects only if the host offers a suitable surface.

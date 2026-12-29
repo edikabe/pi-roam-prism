@@ -2,7 +2,7 @@
 
 [English](README.md) · [Feuille de route](https://github.com/edikabe/pi-roam-prism/blob/main/ROADMAP.md)
 
-Prism propose **24 thèmes en quatre collections** pour Pi Roam. Les panneaux et la navigation restent ceux de Pi Roam. Les thèmes, Focus et les îlots fonctionnent indépendamment et sont désactivés au départ.
+Prism propose **32 thèmes en quatre collections** pour Pi Roam. Les panneaux et la navigation restent ceux de Pi Roam. Les thèmes, Focus et les îlots fonctionnent indépendamment et sont désactivés au départ.
 
 ## Démarrage
 
@@ -19,8 +19,8 @@ Ouvrez **Vos préférences → Prism**. Vous arrivez dans **Thèmes**. Sur grand
 | Collection | Thèmes |
 | --- | --- |
 | Géométrie | Contretemps, Pupille, Mortaise, Ligature, Sierra, Atrium, Pli, Phase |
-| Astrologie | Gémeaux, Bélier, Taureau, Poissons |
-| Cuisine | Œuf au plat, Orange sanguine, Farfalle, Maki |
+| Astrologie | Gémeaux, Bélier, Taureau, Poissons, Lion, Balance, Cancer, Verseau |
+| Cuisine | Œuf au plat, Orange sanguine, Farfalle, Maki, Cerises, Croissant, Ramen, Glace pistache |
 | Paysages | Aurora, Espresso Sunset, Tokyo After Dark, Kyoto Garden, Palm Springs, Orbital, Burgundy Club, Riviera 76 |
 
 Le cœur sur une vignette ou un aperçu ajoute ou retire un thème des **Favoris**. Cette liste commune aux quatre collections est mémorisée pour votre compte dans ce navigateur. Retirer un favori ne désactive pas le thème.

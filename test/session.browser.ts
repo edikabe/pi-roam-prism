@@ -90,6 +90,8 @@ test(
 				["gemini", "dark"],
 				["egg", "light"],
 				["contretemps", "dark"],
+				["leo", "dark"],
+				["ramen", "light"],
 			] as const) {
 				await pref(page, "theme", mode);
 				await b.wait(`document.documentElement.dataset.colorScheme==='${mode}'`);

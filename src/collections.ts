@@ -2,8 +2,8 @@
 // positions) are the only values stored in the theme and favorites slots.
 export const collections = [
 	{ id: "geometry", items: ["contretemps", "pupil", "mortise", "ligature", "sierra", "atrium", "fold", "phase"] },
-	{ id: "astrology", items: ["gemini", "aries", "taurus", "pisces"] },
-	{ id: "cooking", items: ["egg", "orange", "farfalle", "maki"] },
+	{ id: "astrology", items: ["gemini", "aries", "taurus", "pisces", "leo", "libra", "cancer", "aquarius"] },
+	{ id: "cooking", items: ["egg", "orange", "farfalle", "maki", "cherries", "croissant", "ramen", "pistachio"] },
 	{ id: "landscapes", items: ["aurora", "espresso", "tokyo", "kyoto", "palm", "orbital", "burgundy", "riviera"] },
 ] as const;
 export type Collection = (typeof collections)[number];

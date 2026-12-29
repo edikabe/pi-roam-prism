@@ -2,7 +2,7 @@
 
 [Français](README.fr.md) · [Roadmap](https://github.com/edikabe/pi-roam-prism/blob/main/ROADMAP.md)
 
-Prism adds **24 themes in four collections** to Pi Roam. It keeps Pi Roam’s own panes and navigation. Focus and Islands work independently of themes. All three start off.
+Prism adds **32 themes in four collections** to Pi Roam. It keeps Pi Roam’s own panes and navigation. Focus and Islands work independently of themes. All three start off.
 
 ## Getting started
 
@@ -19,8 +19,8 @@ Open **Your preferences → Prism**. **Themes** opens first. On wide screens, **
 | Collection | Themes |
 | --- | --- |
 | Geometry | Contretemps, Pupil, Mortise, Ligature, Sierra, Atrium, Fold, Phase |
-| Astrology | Gemini, Aries, Taurus, Pisces |
-| Cooking | Fried egg, Blood orange, Farfalle, Maki |
+| Astrology | Gemini, Aries, Taurus, Pisces, Leo, Libra, Cancer, Aquarius |
+| Cooking | Fried egg, Blood orange, Farfalle, Maki, Cherries, Croissant, Ramen, Pistachio ice cream |
 | Landscapes | Aurora, Espresso Sunset, Tokyo After Dark, Kyoto Garden, Palm Springs, Orbital, Burgundy Club, Riviera 76 |
 
 Use the heart on a thumbnail or preview to add or remove a theme from **Favorites**, shared across collections for your account in this browser. Removing a favorite does not turn off its theme.

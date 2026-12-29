@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#052E45" />
+  <circle fill="#19449C" cx="408" cy="381" r="554" />
+  <path fill="none" stroke="#63E8DB" stroke-width="80" d="M754 190 H1044 A408 408 0 0 1 1452 598 V950" />
+  <path fill="none" stroke="#059FAF" stroke-width="80" d="M788 263 H1044 A335 335 0 0 1 1379 598 V950" />
+  <path fill="none" stroke="#70B5FF" stroke-width="80" d="M822 336 H1044 A262 262 0 0 1 1306 598 V950" />
+  <path fill="none" stroke="#2261DD" stroke-width="80" d="M856 409 H1044 A189 189 0 0 1 1233 598 V950" />
+  <g transform="translate(490 439) rotate(65)">
+    <path fill="none" stroke="#FF945C" stroke-width="48" d="M-151-256Q-416-442-322-136L-274-38 M151-256Q416-442 322-136L274-38" />
+    <path fill="#FFE0A6" d="M-168-391H168L137-235C397-138 328 167 119 330L195 407H-195L-119 330C-328 167-397-138-137-235Z" />
+    <path fill="#FF945C" d="M-240-157Q-299-99-299 32H299Q303-90 240-157Z" />
+    <path fill="none" stroke="#C64A46" stroke-width="25" d="M-176-370H176M-127 333H127" />
+    <path fill="#C64A46" d="M-300-68L-197-135L-98-68L2-135L102-68L205-135L299-68V-9L205-76L102-9L2-76L-98-9L-197-76L-300-9Z" />
+  </g>
+  <path fill="#B4F7E5" transform="translate(993 710) scale(1.12)" d="M0-100 Q4-4 86 0 Q4 4 0 100 Q-4 4 -86 0 Q-4-4 0-100Z" />
+</svg>

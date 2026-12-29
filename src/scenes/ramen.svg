@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#17272D" />
+  <circle fill="#FF4830" cx="667" cy="435" r="418" />
+  <path fill="#EDAD66" d="M736 128L1620-10V45L736 152ZM742 198L1650 205V272L742 222Z" />
+  <path fill="none" stroke="#FFDA76" stroke-width="35" d="M620 160 V244 C620 316 710 305 710 379 S620 449 620 521 V653" />
+  <path fill="none" stroke="#FFDA76" stroke-width="35" d="M682 151 V244 C682 316 772 305 772 379 S682 449 682 521 V653" />
+  <path fill="none" stroke="#FFDA76" stroke-width="35" d="M744 142 V244 C744 316 834 305 834 379 S744 449 744 521 V653" />
+  <path fill="none" stroke="#FFDA76" stroke-width="35" d="M806 133 V244 C806 316 896 305 896 379 S806 449 806 521 V653" />
+  <path fill="none" stroke="#FFDA76" stroke-width="35" d="M868 124 V244 C868 316 958 305 958 379 S868 449 868 521 V653" />
+  <path fill="none" stroke="#FFE3A7" stroke-width="30" d="M619 174Q622 109 683 153Q708 102 745 143Q780 90 807 134Q846 74 872 148" />
+  <path fill="#FFF3CA" d="M228 527H1372Q1326 786 968 871V936H632V871Q274 786 228 527Z" />
+  <path fill="#64BEAC" d="M228 527H679Q686 776 968 871H632Q274 786 228 527Z" />
+  <path fill="none" stroke="#183444" stroke-width="29" d="M239 573H1361M264 642H1336" />
+  <circle fill="#FFF3CA" cx="829" cy="661" r="113" />
+  <path fill="#FF4830" d="M916 675 884 689 891 723 857 716 843 748 819 722 789 739 785 705 751 701 768 671 742 647 774 633 767 599 801 606 815 574 839 600 869 583 873 617 907 621 890 651Z" />
+</svg>

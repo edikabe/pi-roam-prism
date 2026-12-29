@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#183E34" />
+  <circle fill="#F08EA3" cx="802" cy="414" r="521" />
+  <g transform="translate(816 468) rotate(14)">
+    <path fill="#EF8138" d="M-264 74H264L-32 720Z" />
+    <path fill="#FFC06D" d="M-264 74H264L-32 720L22 123Z" />
+    <defs><clipPath id="wafer"><path d="M-264 74H264L-32 720Z" /></clipPath></defs>
+    <g clip-path="url(#wafer)"><path fill="none" stroke="#AD4E30" stroke-width="19" d="M-304 228L96 636M-280 82L140 484M-88 88L220 380M166 104L-190 431M292 172L-181 609M219 422L-157 754" /></g>
+    <path fill="#ACD04A" d="M-205 96Q-376 72-258-72Q-298-168-163-230Q-202-295-80-352Q-9-376-44-438Q199-410 177-248Q288-207 238-113Q369 28 225 96Z" />
+    <path fill="#E1EF96" d="M-80-352Q-9-376-44-438Q86-383 41-338Q-16-275-163-230Q-202-295-80-352ZM-258-72Q-298-168-163-230Q25-213 177-248Q119-138-258-72ZM-205 96Q-376 72-258-72Q97-51 238-113Q181 8-205 96Z" />
+    <path fill="#FFC06D" d="M-281 78H281V134H-281Z" />
+  </g>
+</svg>

@@ -12,7 +12,7 @@
 
 ## Unreleased — Collections
 
-- Browse 24 themes in Geometry, Astrology, Cooking and Landscapes. Keep all eight previous landscapes and add sixteen local SVG designs.
+- Browse 32 themes, eight each in Geometry, Astrology, Cooking and Landscapes. Keep all eight previous landscapes and add 24 local SVG designs.
 - Preview the artwork and simulated dark or light glass before explicitly enabling or switching themes. Opening a thumbnail no longer changes a live theme.
 - Remember favorites across collections per person in this browser, separately from the active look. Keep existing theme, icon, intensity and layout settings on upgrade.
 

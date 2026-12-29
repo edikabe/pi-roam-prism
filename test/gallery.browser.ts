@@ -50,7 +50,7 @@ for (const viewport of [DESKTOP, { width: 390, height: 844, phone: true }])
 			for (const c of collections) {
 				await b.click(collection(c.id));
 				assert.equal(await b.evaluate(`document.querySelectorAll('[data-prism-theme]').length`), c.items.length);
-				if (c.id === "cooking") await shot(page, `cooking-${viewport.width}`);
+				if (c.id === "cooking" || c.id === "astrology") await shot(page, `${c.id}-${viewport.width}`);
 				for (const theme of c.items) {
 					const current = await b.evaluate(effect);
 					await b.click(tile(theme));
@@ -128,8 +128,8 @@ test(
 				`getComputedStyle(document.querySelector('[data-preview]')).colorScheme==='light'&&document.documentElement.dataset.colorScheme==='dark'`,
 			);
 			await b.click('[data-prism-previous="theme"]');
-			await b.wait(panelText("4 / 4"));
-			await b.wait(panelText("Activer Poissons"));
+			await b.wait(panelText("8 / 8"));
+			await b.wait(panelText("Activer Verseau"));
 			for (const type of ["keyDown", "keyUp"])
 				await b.call("Input.dispatchKeyEvent", {
 					type,
@@ -137,7 +137,7 @@ test(
 					code: "ArrowRight",
 					windowsVirtualKeyCode: 39,
 				});
-			await b.wait(panelText("1 / 4"));
+			await b.wait(panelText("1 / 8"));
 			await b.wait(panelText("Activer Gémeaux"));
 			await pref(page, "language", "en");
 			await b.wait(panelText("Enable Gemini"));
@@ -149,6 +149,9 @@ test(
 			await b.click('[data-prism-next="collection"]');
 			await b.click(tile("egg"));
 			await b.click(favorite("egg"));
+			await b.click(back);
+			await b.click(favorite("ramen"));
+			await b.click(tile("egg"));
 			assert.equal(await b.evaluate(`!!document.querySelector('[data-prism]')`), false);
 			await b.click(apply);
 			await b.click('[data-prism-level="soft"]');
@@ -161,6 +164,9 @@ test(
 			await b.click(favorites);
 			await b.wait(shown(tile("gemini")));
 			assert.ok(await b.evaluate(shown(tile("egg"))));
+			assert.ok(await b.evaluate(shown(tile("ramen"))));
+			await b.click(favorite("ramen"));
+			assert.equal(await b.evaluate(shown(tile("ramen"))), false);
 			await b.click(tile("gemini"));
 			await b.click('[data-prism-mode="light"]');
 			assert.deepEqual(await b.evaluate(effect), before);
