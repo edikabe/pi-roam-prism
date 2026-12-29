@@ -1,9 +1,9 @@
 {
 	"name": "@edikabe/prism",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"author": "Edikabe",
 	"private": true,
-	"description": "Customize Pi Roam with eight landscape themes, pane and island Focus and resizable islands with nested splits and Mosaic.",
+	"description": "Browse 32 themes, create designs from photos locally and organize Pi Roam with Focus, resizable islands, nested splits and Mosaic.",
 	"keywords": [
 		"pi-roam-plugin"
 	],

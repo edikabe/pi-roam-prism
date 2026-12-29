@@ -19,7 +19,7 @@ export default defineFacet((host, self) => {
 			plugins: {
 				"edikabe.prism": {
 					description:
-						"Personnalisez Pi Roam avec huit paysages, le Focus par panneau ou par îlot, les divisions imbriquées avec Split et la Mosaïque.",
+						"Explorez 32 thèmes, créez des motifs à partir de photos en local et organisez Pi Roam avec Focus, les îlots redimensionnables, les divisions imbriquées et la Mosaïque.",
 				},
 			},
 		},

@@ -25,13 +25,13 @@
 - [x] Julien tested and approved the optional Vite integration.
 - [x] Julien tested and approved desktop web links, including the GitHub fallback to the default browser.
 
-## In progress — simpler preferences (local build, not published)
+## In progress — 0.4.0 · simpler preferences
 
 - [x] Put Themes first, with compact covers and a separate Workspace for Islands and Focus. Show instructions and shortcuts on demand. Skip unavailable workspace controls on narrow screens.
 - [x] Check navigation by keyboard, preview continuity, English/French switching, contrast, direct links and resizing in isolated Chromium. Keep all existing settings and defaults.
 - [x] Julien tested and approved the new preference layout, with Themes and Workspace separated.
 
-## In progress — 0.4.0 · theme collections (local build, not published)
+## In progress — 0.4.0 · theme collections
 
 - [x] Group the 24 designs from Julien’s chosen mockup into Geometry, Astrology, Cooking and Landscapes. Keep the eight original IDs and artwork. Use the mockup’s fixed midpoint for the four split designs.
 - [x] Add covers, browsing, cross-collection favorites, and artwork, light and dark previews. Require an explicit action to change the live theme.
@@ -39,7 +39,7 @@
 - [x] Julien tested and approved the 24-theme gallery in his installation.
 - [x] Add Leo, Libra, Cancer, Aquarius, Cherries, Croissant, Ramen and Pistachio ice cream to reach eight themes per collection (32 in total).
 - [x] Julien tested and approved the eight additions (32 themes in all).
-- [ ] Refresh both manifest descriptions (`package.json` and `plugin.json`) and the French plugin listing together with version metadata.
+- [x] Refresh both manifest descriptions (`package.json` and `plugin.json`) and the French plugin listing together with version metadata.
 
 ## 0.1.0 — initial scope
 
@@ -103,9 +103,9 @@
 
 - [ ] Check physical iPad and touch interactions, VoiceOver, and Pulse shortcuts and reading reminders on Focus exit. Repeat the two-level workflow in macOS WebKit. Check small windows and real-world embedded views. Fix confirmed regressions as needed.
 
-## 0.5.0 — Photo workshop (target, in progress)
+## In progress — 0.4.0 · Photo workshop
 
-Provisional minor target after the links and collections/preferences milestones. Branch: `feat/photo-workshop`. No version bump or release yet.
+Included with collections and preferences in the same minor release.
 
 - [x] Julien approved the standalone [photo workshop](docs/research/photo-themes.md) concept: Photo, Estampe and Géométrie, then requested integration.
 - [x] Add My creations inside Themes, with local import, five colors, framing and explicit previews and activation.
