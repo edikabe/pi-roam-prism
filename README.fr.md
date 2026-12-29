@@ -6,7 +6,7 @@ Prism habille Pi Roam avec huit paysages réversibles : **Aurora, Espresso Sunse
 
 ## Démarrage
 
-Prism 0.2.1 pour Pi Roam 1.12.0 supprime le dégradé rectangulaire au-dessus de la zone de saisie dans les conversations larges sur ordinateur. Pour une installation locale existante, utilisez **Plugins → Prism → Vérifier à nouveau**. Tuning est facultatif.
+Installez `git:github.com/edikabe/pi-roam-prism` dans **Plugins**. Prism 0.3.0 pour Pi Roam 1.12.0 permet d’[ouvrir les liens web dans des îlots](#ouvrir-un-lien-web) sur ordinateur. Après la mise à jour, rechargez la page de Pi. Vos réglages sont conservés. Tuning et Vite Dev Server sont facultatifs.
 
 ## Essayer un thème
 
@@ -57,7 +57,7 @@ Sur ordinateur, cette fonction nécessite les **îlots actifs**, une fenêtre d�
 
 Cliquez sur un lien HTTP ou HTTPS externe dans un panneau Coding pour ouvrir un **nouvel îlot**. Chaque clic crée une vue distincte, même pour la même adresse. Un clic droit propose **Ouvrir dans le navigateur par défaut**, **Split · à droite** ou **Split · dessous**. La division part du panneau qui contient le lien. Maj + clic droit conserve le menu natif si le navigateur le permet. Les clics avec une touche de modification, les téléchargements, les liens internes de Pi et les adresses de courriel gardent leur fonctionnement habituel. Focus et le zoom natif suspendent cette fonction.
 
-Avec une version compatible de [Vite Dev Server](https://github.com/edikabe/pi-roam-vite), les liens locaux de l’aperçu et du tableau de bord ouvrent une vue Vite plutôt qu’un aperçu web générique. Prism gère le placement. Vite conserve le serveur et le rechargement à chaud. Les liens réseau restent externes.
+Avec [Vite Dev Server](https://github.com/edikabe/pi-roam-vite) 1.2.0 ou une version ultérieure, les liens locaux de l’aperçu et du tableau de bord ouvrent une vue Vite plutôt qu’un aperçu web générique. Prism gère le placement. Vite conserve le serveur et le rechargement à chaud. Les liens réseau restent externes.
 
 GitHub (`github.com`) interdit l’intégration. Son îlot affiche la destination et le bouton **Ouvrir dans le navigateur par défaut** plutôt qu’une page blanche. Ce traitement ne concerne pas GitHub Pages (`github.io`).
 

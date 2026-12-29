@@ -1,10 +1,13 @@
 # Prism roadmap
 
-## Shipped
+## Versions
 
+- [0.3.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.3.0) · 2026-12-29 — Desktop web links and optional Vite placement.
+- [0.2.1](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.2.1) · 2026-12-29 — Clear the composer backdrop in wide desktop conversations.
+- [0.2.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.2.0) · 2026-12-29 — Pane and island Focus, unified picker and saved preferences.
 - [0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) · 2026-12-28 — Eight themes, Focus, frosted Islands, nested splits and Mosaic placement.
 
-## In progress — 0.3.0 · web links in Islands (local build, not published)
+## 0.3.0 — web links in Islands
 
 - [x] Open a new island for each external web link. Offer the default browser and right/below splits relative to the source pane. Leave Pi navigation, modified clicks and suspended layouts alone.
 - [x] Desktop only at Julien’s request: hide the hint and suspend link handling below 1,024 px or without a primary fine, hovering pointer. Verify live resizing and emulated tablet and phone input without changing the general Islands rules.
@@ -56,7 +59,7 @@
 - [x] Start with Sharp landscape off for frosted glass. Keep the existing switch and rendering modes.
 - [x] Julien approved the initial release and deferred physical iPad, VoiceOver and Pulse checks.
 
-## 0.2.0 — local release candidate, not published
+## 0.2.0 — Focus, unified picker and saved preferences
 
 - [x] Local build of Julien’s variant B: replace the composer button with a pane action in every top-level Coding tab bar. Offer a level picker only in shared islands. Keep pane Focus independent of themes and Islands.
 - [x] Project a whole island with its nested splits and shares. Preserve the host tree, zoom, links, sidebar, content mounts and logical visibility. Allow direct switching, repeat to restore, and keep an exit with single-tab bars hidden.
@@ -72,8 +75,6 @@
 - [x] Restore the active landscape, intensity and icon tint per person in this browser on reload. Turning the theme off clears the saved look.
 - [x] Julien confirmed theme persistence. Save both Focus switches and both Islands switches independently of the theme.
 - [x] Julien verified that all four layout settings survive a reload.
-
-- [ ] Publish 0.2.0 after approval and verify the tag and release before listing it as shipped.
 
 ## Follow-up validation
 

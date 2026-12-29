@@ -1,6 +1,6 @@
 {
 	"name": "@edikabe/prism",
-	"version": "0.2.1",
+	"version": "0.3.0",
 	"author": "Edikabe",
 	"private": true,
 	"description": "Customize Pi Roam with eight landscape themes, pane and island Focus and resizable islands with nested splits and Mosaic.",
