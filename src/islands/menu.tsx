@@ -4,6 +4,7 @@ import {
 	Popover,
 	useKindIcon,
 	useMessages,
+	usePageView,
 	usePopup,
 	ViewAgendaIcon,
 	ViewColumn2Icon,
@@ -13,7 +14,9 @@ import { useState } from "react";
 import { messages } from "../messages.ts";
 import { Chooser } from "../mosaic/chooser.tsx";
 import { useMosaic } from "../mosaic/use-mosaic.ts";
-import { type Choice, menuState } from "./creation.ts";
+import { type Choice, menuState, sessionPlace } from "./creation.ts";
+import type { Panel } from "./inherited.ts";
+import { InheritedPanels } from "./inherited-panels.tsx";
 import styles from "./menu.module.css";
 import type { Placement } from "./placement.ts";
 import type { Controls } from "./use-composition.ts";
@@ -48,6 +51,18 @@ export function IslandMenu({
 		{ t } = useMessages(messages);
 	const [placement, setPlacement] = useState<(typeof choices)[number][0]>("island");
 	const iconOf = useKindIcon();
+	const page = usePageView();
+	const path = page.kind === "app" ? page.path : [];
+	const workspace = sessionPlace(path.at(-1));
+	function renderPanel({ thing, name, kind }: Panel) {
+		const Icon = iconOf(kind);
+		return (
+			<button type="button" key={thing} title={name} data-prism-thing={thing} {...row({ kind: "thing", thing })}>
+				<Icon />
+				{name}
+			</button>
+		);
+	}
 	const { things, entries } = tabs;
 	const { unopened, empty, mayMake } = menuState(things, entries.length, tabs.make);
 	const label = t(unopened ? "composeUnopened" : "compose");
@@ -148,33 +163,28 @@ export function IslandMenu({
 									{title}
 								</button>
 							))}
-							{things.kind === "ready" &&
-								things.rows.map(({ thing, name, kind }) => {
-									const Icon = iconOf(kind);
-									return (
-										<button
-											type="button"
-											key={thing}
-											title={name}
-											data-prism-thing={thing}
-											{...row({ kind: "thing", thing })}
-										>
-											<Icon />
-											{name}
-										</button>
-									);
-								})}
+							{things.kind === "ready" && things.rows.map(renderPanel)}
 							{things.kind === "failed" && (
 								<p aria-live="polite">
 									{t("listFailed")} {things.error}
 								</p>
 							)}
-							{empty && <p>{t("noViews")}</p>}
+							{!workspace && empty && <p>{t("noViews")}</p>}
 							{mayMake && (
 								<button type="button" data-prism-new="" {...row({ kind: "new" })}>
 									<AddIcon />
 									{t("newThing")}
 								</button>
+							)}
+							{workspace && popup.open && (
+								<InheritedPanels
+									key={workspace}
+									workspace={workspace}
+									ancestors={path.slice(0, -1)}
+									tabs={tabs}
+									renderPanel={renderPanel}
+									empty={empty}
+								/>
 							)}
 						</div>
 					</Popover.Popup>

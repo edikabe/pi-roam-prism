@@ -68,6 +68,8 @@ Activez **Vos préférences → Prism → Espace de travail → Îlots → Activ
 
 Un [point sur le bouton](docs/screenshots/unopened-fr.png) signale les éléments de la session qui ne sont pas ouverts. Ils figurent sous les vues. Si vous avez le droit de créer un élément, **＋ Nouveau…** ouvre la fenêtre de création de Pi. Le nouvel élément s’ouvre à la destination choisie, y compris en **Mosaïque**. Annuler ne modifie pas la disposition. Si la destination disparaît, Pi choisit où ouvrir l’élément.
 
+Sous les éléments de la session, les rubriques **Depuis …** regroupent les panneaux disponibles par projet parent, espace ou Global. Choisissez une destination (y compris Mosaïque), puis le panneau. Vous ouvrez la même instance sans la déplacer ni changer les accès. Fermez son onglet pour le retrouver dans le menu.
+
 **Détacher ce panneau** donne au panneau choisi et à tous ses onglets leur propre cadre, sans les déplacer. Les panneaux qui restent en contact gardent leur cadre commun. [Exemple à trois panneaux](docs/screenshots/split-nested-fr.png).
 
 Pour réunir deux îlots à un seul panneau qui partagent un bord entier, choisissez **Associer au panneau** dans la direction du voisin. Pi gère les glissements, redimensionnements, ouvertures et déplacements d’onglets. Ces changements restent en place à la désactivation des îlots. Prism ne garde les associations que tant que la grille reste affichée et les panneaux voisins compatibles. Focus suspend l’habillage et les commandes de composition, mais conserve les associations. Quand la composition est désactivée ou suspendue (Focus ou zoom natif, par exemple), le **+** de Pi reprend sa place dans les barres visibles.

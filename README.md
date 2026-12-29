@@ -68,6 +68,8 @@ Turn on **Your preferences → Prism → Workspace → Islands → Enable island
 
 A [dot on the button](docs/screenshots/unopened-fr.png) marks unopened session items. Find them below the views. If you have permission to create an item, **＋ New…** opens Pi’s creation dialog. The item opens at the chosen destination, including in **Mosaic**. Cancelling leaves the layout unchanged. If the destination disappears, Pi chooses where to open the item.
 
+Below the session items, **From …** groups available panels by parent project, space or Global. Pick a destination (including Mosaic), then the panel. This opens the same instance without moving it or changing access. Close its tab to offer it here again.
+
 **Detach this pane** gives the selected pane and all its tabs their own frame without moving them. Remaining panes that still touch keep their shared frame. [Three-pane example](docs/screenshots/split-nested-fr.png).
 
 To group two existing single-pane islands that share a full edge, choose **Group with** and the neighbouring pane. Pi manages dragging, resizing, opening and moving tabs. Those changes survive turning off Islands. Prism only remembers these links while the grid stays mounted and neighbours remain eligible. Focus pauses island styling and arrangement, not the links between panes. When arrangement is off or paused (for example during Focus or native zoom), Pi’s **+** returns to visible tab bars.

@@ -1,5 +1,11 @@
 # Prism roadmap
 
+## In progress — 0.5.0 · inherited panels
+
+- [x] Offer visible, openable ancestor panels by source in Arrange this island, reusing existing instances and placements.
+- [x] Test access filters, hidden and open items, English/French switching and all placements with an isolated Global document.
+- [x] Julien tested and approved inherited panels in his local installation.
+
 ## Versions
 
 - [0.3.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.3.0) · 2026-12-29 — Desktop web links and optional Vite placement.

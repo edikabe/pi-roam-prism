@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as ctx, Workspace } from "@earendil-works/pi-roam/v1";
+import { Things } from "@earendil-works/pi-roam/v1/server";
+import { BROWSER_SKIP, ids, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
 import { openConversation } from "./conversation.ts";
 import { pref, root, shot, shown, workSection } from "./page.ts";
 
@@ -84,6 +85,55 @@ test("Single picker: native creation, cancellation, placement and unopened items
 		await b.wait(shown(`${chatGroup} ${doc}`));
 		assert.equal(await b.evaluate(`document.querySelectorAll('${picker}').length`), 2);
 		assert.equal(await b.evaluate(`document.querySelectorAll('${chatGroup} [data-pane-tab]').length`), 2);
+		// An existing Global document is opened by id, not copied into the session.
+		const workspace = await page.server.host.root(async (host) => (await host.get(Things, {})).pi({}, host), ctx);
+		const client = await page.server.client(page.as, ctx);
+		const { thing } = await client.root(async (host) => {
+			const place = await host.get(Workspace, { workspace });
+			assert.ok(place.makeThing);
+			return place.makeThing(
+				{
+					kind: ids.kind("pi.markdown-documents.document"),
+					name: "Shared panel",
+					input: { markdown: "Shared fixture" },
+				},
+				host,
+			);
+		}, ctx);
+		const source = `[data-prism-source="${workspace}"]`,
+			item = `${source} [data-prism-thing="${thing}"]`;
+		await b.click(picker);
+		await b.wait(shown(item));
+		await b.wait(`document.querySelector('${source} p').textContent.startsWith('Depuis ')`);
+		await pref(page, "language", "en");
+		await b.wait(`document.querySelector('${source} p').textContent.startsWith('From ')`);
+		await b.evaluate(`document.querySelector('${item}').scrollIntoView({block:'nearest'})`);
+		await b.click(item);
+		const shared = `[data-pane-body][data-pane="thing:${thing}"] ${doc}`;
+		await b.wait(shown(shared));
+		await b.wait(`document.querySelectorAll('${picker}').length===3`);
+		await b.click(picker);
+		await b.wait(shown("[data-prism-composer]"));
+		await b.settled("[data-prism-composer]");
+		assert.equal(await b.evaluate(`!!document.querySelector('${item}')`), false);
+		await b.escape();
+		for (const placement of ["right", "bottom", "tab", "mosaic"]) {
+			await b.click(`[data-pane-close="thing:${thing}"]`);
+			await b.wait(`!document.querySelector('${shared}')`);
+			await b.click(`${chatGroup} > [data-pane-tabs] ${picker}`);
+			await b.click(`[data-prism-place="${placement}"]`);
+			if (placement === "mosaic") await b.click('[data-prism-zone="left"]');
+			await b.wait(shown(item));
+			await b.evaluate(`document.querySelector('${item}').scrollIntoView({block:'nearest'})`);
+			await b.click(item);
+			await b.wait(shown(shared));
+			await b.settled(shared);
+			assert.equal(await b.evaluate(`document.querySelectorAll('${picker}').length`), placement === "tab" ? 2 : 3);
+			assert.equal(
+				await b.evaluate(`document.querySelectorAll('[data-prism-seam]').length`),
+				["right", "bottom"].includes(placement) ? 2 : 0,
+			);
+		}
 		assert.deepEqual(b.errors, []);
 		assert.deepEqual(page.server.errors, []);
 	} finally {
