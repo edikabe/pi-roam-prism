@@ -10,10 +10,12 @@ import {
 } from "@earendil-works/pi-roam/v1/web";
 import { useSessionSide } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import { isDesktop } from "../islands/environment.ts";
 import type { Controls } from "../islands/use-composition.ts";
 import { messages } from "../messages.ts";
+import { launchers } from "./context.ts";
 import { webPane } from "./pane.tsx";
-import { action, destination, type LinkPlacement } from "./policy.ts";
+import { action, currentLink, destination, type LinkPlacement } from "./policy.ts";
 import { visits } from "./visits.ts";
 
 const choices = [
@@ -34,8 +36,13 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 	const { t } = useMessages(messages);
 	const popup = usePopup();
 	const [target, setTarget] = useState<Target>();
-	function open(url: URL, placement: LinkPlacement) {
+	function open(link: HTMLAnchorElement, url: URL, placement: LinkPlacement) {
 		if (!side || me?.kind !== "person") return false;
+		const launch = launchers.resolve(link);
+		if (launch) {
+			controls.open(placement, { kind: "part", launch });
+			return true;
+		}
 		const id = visits(me.person, session).add(url);
 		if (!id) return false;
 		controls.open(placement, { kind: "part", launch: () => side.open(webPane, id) });
@@ -43,7 +50,8 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 	}
 	const handle = useEffectEvent((e: MouseEvent) => {
 		const group = marker.current?.closest("[data-pane-tabs]")?.parentElement;
-		if (!group || !side || me?.kind !== "person") return;
+		// Pointer changes can precede React unmounting this listener.
+		if (!group || !side || me?.kind !== "person" || !isDesktop()) return;
 		const intent = action(e);
 		if (!intent || !(e.target instanceof Element)) return;
 		const link = e.target.closest("a[href]");
@@ -64,7 +72,7 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 				anchor: { getBoundingClientRect: () => (point.x || point.y ? point : link.getBoundingClientRect()) },
 			});
 			popup.onOpenChange(true, { event: e });
-		} else if (!open(url, intent)) return;
+		} else if (!open(link, url, intent)) return;
 		e.preventDefault();
 	});
 	useLayoutEffect(() => {
@@ -91,7 +99,8 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 										icon={<Icon />}
 										data-prism-link={key}
 										onClick={() => {
-											if (key === "external" || !open(target.url, key))
+											if (!isDesktop() || !currentLink(target.link, target.url)) return;
+											if (key === "external" || !open(target.link, target.url, key))
 												window.open(target.url.href, "_blank", "noopener,noreferrer");
 										}}
 									>

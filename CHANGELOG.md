@@ -3,6 +3,7 @@
 ## Unreleased — Web links
 
 - On desktop (at least 1,024 px wide with a fine, hovering pointer), open external web links in new islands by default while Islands are active. Smaller and touch-first devices keep native links. Right-click to open in the default browser or split right or below the source pane. Keep an external action above each sandboxed preview, including for sites that refuse embedding.
+- Let compatible plugins such as Vite Dev Server use the same placements with their own live previews. No plugin dependency is required.
 - Show a browser action and an explanation instead of a blank frame for github.com links. Keep GitHub Pages eligible for previews.
 
 ## [0.2.1] - 2026-12-29 — Cleaner desktop conversations

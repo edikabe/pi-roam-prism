@@ -57,6 +57,8 @@ On desktop, this feature requires **Islands**, a window at least **1,024 px wide
 
 Click an external HTTP or HTTPS link in a Coding pane to open it in a **new island**. Each click creates a separate view, even for the same address. Right-click for **Open in default browser**, **Split right** or **Split below**. Splits start at the pane containing the link. Shift-right-click keeps the native menu where available. Modified clicks, downloads, Pi links and mail links keep their normal behavior. Focus and native zoom pause this feature.
 
+With a compatible [Vite Dev Server](https://github.com/edikabe/pi-roam-vite), local project links in the preview and dashboard open a live Vite view, not a generic web frame. Prism chooses the placement. Vite keeps the same server and hot updates. Network links stay external.
+
 GitHub (`github.com`) does not allow embedding. Its island shows the destination and **Open in default browser** instead of a blank page. This does not affect GitHub Pages (`github.io`).
 
 The preview loads the site directly in a sandbox. Some sites block embedding or require capabilities the preview does not grant. Use **Browser** above the preview to open the original link externally (a new tab when using Pi in a browser). Links inside a site belong to that site. Pi’s address contains only a random visit ID. The original URL stays in this tab’s session storage, scoped to your account and session. If the tab loses that storage, reopen the link from its source.

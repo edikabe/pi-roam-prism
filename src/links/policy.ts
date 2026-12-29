@@ -26,3 +26,8 @@ export function refusesPreview(url: URL) {
 	const host = url.hostname.replace(/\.$/, "");
 	return host === "github.com" || host === "www.github.com";
 }
+
+// A menu can outlive a project link when its server stops or changes ports.
+export function currentLink(link: Pick<HTMLAnchorElement, "isConnected" | "href">, url: URL) {
+	return link.isConnected && link.href === url.href;
+}
