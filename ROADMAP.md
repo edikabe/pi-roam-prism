@@ -7,6 +7,13 @@
 - [0.2.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.2.0) · 2026-12-29 — Pane and island Focus, unified picker and saved preferences.
 - [0.1.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.1.0) · 2026-12-28 — Eight themes, Focus, frosted Islands, nested splits and Mosaic placement.
 
+## In progress — 0.4.0 · default browser action
+
+- [x] Fix the desktop context menu’s browser action and put it first, without changing primary-click placement.
+- [x] Add Command-click to open the browser directly for eligible links on Mac.
+- [x] Check ordinary links, Vite, keyboard access and stale links. Verify a separate document loads even when scripted popups are blocked.
+- [x] Julien tested and approved the default browser action in Pi Roam on Mac.
+
 ## 0.3.0 — web links in Islands
 
 - [x] Open a new island for each external web link. Offer the default browser and right/below splits relative to the source pane. Leave Pi navigation, modified clicks and suspended layouts alone.

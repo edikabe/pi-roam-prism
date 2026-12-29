@@ -13,8 +13,9 @@ export function destination(raw: string | null, origin: string) {
 }
 
 type Gesture = Pick<MouseEvent, "type" | "button" | "defaultPrevented" | "metaKey" | "ctrlKey" | "altKey" | "shiftKey">;
-export function action(e: Gesture) {
-	if (e.defaultPrevented || e.metaKey || e.altKey || e.shiftKey) return;
+export function action(e: Gesture, mac: boolean) {
+	if (e.defaultPrevented || e.altKey || e.shiftKey) return;
+	if (e.metaKey) return mac && e.type === "click" && e.button === 0 && !e.ctrlKey ? "external" : undefined;
 	if (e.type === "contextmenu") return "menu"; // Includes macOS Control-click.
 	if (e.type === "click" && e.button === 0 && !e.ctrlKey) return "island";
 }

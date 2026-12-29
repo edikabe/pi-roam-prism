@@ -14,13 +14,13 @@ import { isDesktop } from "../islands/environment.ts";
 import type { Controls } from "../islands/use-composition.ts";
 import { messages } from "../messages.ts";
 import { launchers } from "./context.ts";
+import { browserLink, openBrowser } from "./external.ts";
 import { webPane } from "./pane.tsx";
 import { action, currentLink, destination, type LinkPlacement } from "./policy.ts";
 import { visits } from "./visits.ts";
 
 const choices = [
 	["island", AppsIcon],
-	["external", OpenInNewIcon],
 	["right", ViewColumn2Icon],
 	["bottom", ViewAgendaIcon],
 ] as const;
@@ -52,7 +52,7 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 		const group = marker.current?.closest("[data-pane-tabs]")?.parentElement;
 		// Pointer changes can precede React unmounting this listener.
 		if (!group || !side || me?.kind !== "person" || !isDesktop()) return;
-		const intent = action(e);
+		const intent = action(e, navigator.platform.startsWith("Mac"));
 		if (!intent || !(e.target instanceof Element)) return;
 		const link = e.target.closest("a[href]");
 		if (
@@ -64,6 +64,11 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 			return;
 		const url = destination(link.getAttribute("href"), location.origin);
 		if (!url) return;
+		if (intent === "external") {
+			e.preventDefault();
+			openBrowser(url);
+			return;
+		}
 		if (intent === "menu") {
 			const point = new DOMRect(e.clientX, e.clientY);
 			setTarget({
@@ -93,6 +98,18 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 					<Menu.Portal>
 						<Menu.Positioner anchor={target.anchor} align="start" sideOffset={3}>
 							<Menu.Popup data-prism-links="" aria-label={t("web")} finalFocus={() => target.link}>
+								<Menu.LinkItem
+									closeOnClick
+									icon={<OpenInNewIcon />}
+									data-prism-link="external"
+									data-prism-external=""
+									{...browserLink(target.url)}
+									onClick={(e) => {
+										if (!isDesktop() || !currentLink(target.link, target.url)) e.preventDefault();
+									}}
+								>
+									{t("external")}
+								</Menu.LinkItem>
 								{choices.map(([key, Icon]) => (
 									<Menu.Item
 										key={key}
@@ -100,8 +117,7 @@ export function WebLinks({ session, controls }: { session: string; controls: Con
 										data-prism-link={key}
 										onClick={() => {
 											if (!isDesktop() || !currentLink(target.link, target.url)) return;
-											if (key === "external" || !open(target.link, target.url, key))
-												window.open(target.url.href, "_blank", "noopener,noreferrer");
+											if (!open(target.link, target.url, key)) openBrowser(target.url);
 										}}
 									>
 										{t(key)}

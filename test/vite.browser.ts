@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, openPage, owner, TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing";
+import { commandClick } from "./command-click.ts";
 import { openConversation } from "./conversation.ts";
 import { pref, root, shot, shown } from "./page.ts";
 
@@ -42,6 +43,13 @@ test(
 			const island = "[data-vite-island] iframe";
 			await b.wait(shown(local));
 			await b.evaluate("(window.original=document.querySelector('iframe[title*=Alto]'),true)");
+			await commandClick(page, local);
+			assert.equal(
+				await b.evaluate(
+					`document.querySelectorAll('[data-prism-links],[data-prism-web],[data-vite-island]').length`,
+				),
+				0,
+			);
 			await b.click(local);
 			await b.wait(shown(island));
 			await b.settled(island);
@@ -74,6 +82,12 @@ test(
 			await b.wait(shown(row));
 			await b.evaluate(
 				`document.querySelector('${row}').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))`,
+			);
+			await b.wait(shown("[data-prism-links]"));
+			assert.ok(
+				await b.evaluate(
+					`(()=>{const item=document.querySelector('[data-prism-link]');return item.dataset.prismLink==='external' && item.href===document.querySelector('${row}').href && item.target==='_blank'})()`,
+				),
 			);
 			await b.click('[data-prism-link="bottom"]');
 			await b.wait(`document.querySelectorAll('${island}').length===2`);

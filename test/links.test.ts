@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createLanguage } from "@earendil-works/pi-roam/v1";
+import { browserLink, openBrowser } from "../src/links/external.ts";
 import { previewPort, ready } from "../src/links/frame.ts";
 import { action, destination, refusesPreview } from "../src/links/policy.ts";
 import { preview } from "../src/links/preview.ts";
@@ -40,16 +41,41 @@ test("Primary clicks and context menus only, including Mac Control-click and key
 		shiftKey: false,
 		defaultPrevented: false,
 	};
-	assert.equal(action(click), "island");
-	for (const key of ["ctrlKey", "metaKey", "altKey", "shiftKey", "defaultPrevented"])
-		assert.equal(action({ ...click, [key]: true }), undefined, key);
-	for (const button of [1, 2]) assert.equal(action({ ...click, button }), undefined);
-	assert.equal(action({ ...click, type: "auxclick" }), undefined);
+	const mac = (gesture: typeof click) => action(gesture, true);
+	assert.equal(mac(click), "island");
+	assert.equal(action(click, false), "island");
+	const cmd = { ...click, metaKey: true };
+	assert.equal(mac(cmd), "external");
+	assert.equal(action(cmd, false), undefined);
+	for (const key of ["ctrlKey", "altKey", "shiftKey", "defaultPrevented"]) {
+		assert.equal(mac({ ...click, [key]: true }), undefined, key);
+		assert.equal(mac({ ...cmd, [key]: true }), undefined, key);
+	}
+	for (const e of [click, cmd]) {
+		for (const button of [1, 2]) assert.equal(mac({ ...e, button }), undefined);
+		assert.equal(mac({ ...e, type: "auxclick" }), undefined);
+	}
 	const menu = { ...click, type: "contextmenu" };
-	assert.equal(action(menu), "menu");
-	assert.equal(action({ ...menu, button: 2, ctrlKey: true }), "menu");
-	assert.equal(action({ ...menu, shiftKey: true }), undefined);
-	assert.equal(action({ ...menu, defaultPrevented: true }), undefined);
+	assert.equal(mac(menu), "menu");
+	assert.equal(mac({ ...menu, button: 2, ctrlKey: true }), "menu");
+	assert.equal(mac({ ...menu, metaKey: true }), undefined);
+	assert.equal(mac({ ...menu, shiftKey: true }), undefined);
+	assert.equal(mac({ ...menu, defaultPrevented: true }), undefined);
+});
+test("Browser handoff activates one link immediately with the full URL and no opener or referrer", () => {
+	const expected = { href: url.href, target: "_blank", rel: "noopener noreferrer" };
+	assert.deepEqual(browserLink(url), expected);
+	let clicks = 0;
+	openBrowser(url, () => ({
+		href: "",
+		target: "",
+		rel: "",
+		click() {
+			clicks++;
+			assert.deepEqual({ href: this.href, target: this.target, rel: this.rel }, expected);
+		},
+	}));
+	assert.equal(clicks, 1);
 });
 test("Repeated visits have distinct opaque routes, scoped to the reader and session; refuse invalid or lost targets", () => {
 	const map = new Map<string, string>();

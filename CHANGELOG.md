@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — default browser
+
+- **English:** Put **Open in default browser** first in the link menu and use a real link instead of a scripted popup. On Mac, ⌘-click opens the browser directly. Plain clicks still create islands, including for Vite projects.
+- **Français :** **Ouvrir dans le navigateur par défaut** passe en tête du menu et utilise un lien natif à la place d’une fenêtre ouverte par script. Sur Mac, ⌘ + clic ouvre directement le navigateur. Un clic simple crée toujours un îlot, y compris pour les projets Vite.
+
 ## [0.3.0] - 2026-12-29 — Web links in desktop islands
 
 ### English
