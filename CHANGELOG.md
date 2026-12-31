@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.0] - 2026-12-31 — Sidebar Focus
+
+### English
+
+- Use the four corners in the expanded desktop sidebar to give the navigation tree the full workspace, with or without Islands. Click again, press **Escape** or switch sessions to return to the previous sidebar width.
+- Focus is temporary. No new settings or data migration are required.
+
+### Français
+
+- Sur grand écran, cliquez sur les quatre coins de la barre latérale dépliée pour agrandir l’arborescence, avec ou sans îlots. Cliquez à nouveau, appuyez sur **Échap** ou changez de session pour retrouver la largeur précédente.
+- Le Focus est temporaire. Aucun nouveau réglage ni aucune migration de données ne sont nécessaires.
+
 ## [0.5.0] - 2026-12-29 — Inherited panels in islands
 
 ### English

@@ -51,8 +51,11 @@ for (const variant of [
 				await cp(root, dest, { recursive: true });
 				await page.server.apply(ctx);
 				const { session, next } = await openConversation(page, variant);
-				if (next) await switchSessions(page, session, next);
-				else if (variant === "existing provider" || variant === "incoming provider") await conflict(page, variant);
+				if (next) {
+					await sidebar(page);
+					await switchSessions(page, session, next);
+				} else if (variant === "existing provider" || variant === "incoming provider")
+					await conflict(page, variant);
 				else await exercise(page, variant, dest, width);
 
 				assert.deepEqual(page.browser.errors, []);
@@ -87,6 +90,8 @@ async function switchSessions(page: OpenedPage, session: string, next: string) {
 	await b.wait(`!document.querySelector('[data-composer-stop]')`);
 	assert.equal(await b.evaluate(shown('[data-prism-focus="on"]')), true);
 	assert.equal(await b.evaluate(`document.querySelectorAll('[data-transcript-markdown] li').length`), 0);
+	await b.click("[data-prism-sidebar-focus]");
+	await b.wait(shown('[data-prism-sidebar-focus="on"]'));
 	await go(session);
 	await b.wait(`document.querySelector('[data-message]').textContent.includes('randonnées')`);
 	assert.equal(await b.evaluate(`document.querySelectorAll('[data-transcript-markdown] li').length`), 80);
@@ -379,4 +384,29 @@ async function exercise(page: OpenedPage, variant: string, dest: string, width: 
 	await page.server.apply(ctx);
 	await b.wait(shown('[data-prism-focus="off"]'));
 	await reload(true);
+}
+async function sidebar(page: OpenedPage) {
+	const b = page.browser;
+	const button = "[data-prism-sidebar-focus]";
+	const width = `${query("[data-coding-sidebar]")}.getBoundingClientRect().width`;
+	const original = await b.evaluate(width);
+	await b.wait(shown(button));
+	assert.equal(await b.evaluate(`${query(button)}.ariaLabel`), "Agrandir la barre latérale");
+	await b.click(button);
+	await b.wait(shown('[data-prism-sidebar-focus="on"]'));
+	assert.equal(await b.evaluate(shown("aside + [role=separator] + main")), false);
+	assert.equal(await b.evaluate(`${width}>innerWidth*0.9`), true);
+	await pref(page, "language", "en");
+	await b.wait(`${query(button)}.ariaLabel==='Exit focus'`);
+	await b.click(button);
+	await b.wait(shown("[data-message]"));
+	assert.equal(await b.evaluate(width), original);
+	await pref(page, "language", "fr");
+	await b.wait(`${query(button)}.ariaLabel==='Agrandir la barre latérale'`);
+	await b.click(button);
+	await b.wait(shown('[data-prism-sidebar-focus="on"]'));
+	for (const type of ["keyDown", "keyUp"])
+		await b.call("Input.dispatchKeyEvent", { type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+	await b.wait(shown("[data-message]"));
+	assert.equal(await b.evaluate(width), original);
 }

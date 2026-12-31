@@ -15,6 +15,7 @@ import {
 	useHeld,
 	useRegistry,
 } from "@earendil-works/pi-roam/v1/web";
+import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
 import { PaneLayout } from "@earendil-works/pi-roam/v1/web/layout";
 import { useLayoutEffect, useRef } from "react";
 import { prism } from "../plugin.ts";
@@ -22,6 +23,7 @@ import { decorate, isDelegate } from "./grid.tsx";
 import { nativeProvider, registration } from "./policy.ts";
 import { publishLayout } from "./publish.ts";
 import { toggleFocus, toggleIsland } from "./shortcut.ts";
+import { SidebarFocus } from "./sidebar.tsx";
 
 type Entries = readonly ReturnType<typeof componentOf>[];
 const scripts = ["scripts"] as const;
@@ -61,6 +63,9 @@ export function registerFocus(host: FacetHost<PiRoamPrincipal>, self: FacetSelf)
 		live.contribute(Components, out);
 		pageHold(live, () => <Gate out={out} />);
 	});
+	self.contribute(CodingRailSections, [
+		{ slot: "header", part: prism.id("sidebar-focus"), order: 1, component: SidebarFocus },
+	]);
 	command(self, toggleFocus);
 	command(self, toggleIsland);
 }

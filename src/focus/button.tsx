@@ -5,7 +5,7 @@ import styles from "./lens.module.css";
 import { toggleFocus, toggleIsland } from "./shortcut.ts";
 import type { Level } from "./target.ts";
 
-function Corners({ restore = false }: { restore?: boolean }) {
+export function Corners({ restore = false }: { restore?: boolean }) {
 	return (
 		<svg
 			width="18"

@@ -1,11 +1,8 @@
-export function allowsFocus(state: {
-	coding: boolean;
-	hosted: boolean;
-	narrow: boolean;
-	session: boolean;
-	supported: boolean;
-}) {
-	return state.coding && !state.hosted && !state.narrow && state.session && state.supported;
+export function allowsSidebarFocus(state: { hosted: boolean; narrow: boolean; session: boolean; supported: boolean }) {
+	return !state.hosted && !state.narrow && state.session && state.supported;
+}
+export function allowsFocus(state: Parameters<typeof allowsSidebarFocus>[0] & { coding: boolean }) {
+	return state.coding && allowsSidebarFocus(state);
 }
 export function dismiss(
 	e: Pick<

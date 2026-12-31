@@ -98,6 +98,15 @@ for (const grouped of [false, true])
 				assert.ok(first.same);
 				await checkAlignment(false);
 				await shot(page, `single-${grouped}`);
+				await b.click('[data-prism-sidebar-focus="off"]');
+				await b.wait(shown('[data-prism-sidebar-focus="on"]'));
+				assert.ok(await b.evaluate(`document.querySelector('aside').getBoundingClientRect().width>innerWidth*0.9`));
+				await b.settled('[data-prism-sidebar-focus="on"]');
+				await b.click('[data-prism-sidebar-focus="on"]');
+				const restored = await read();
+				assert.deepEqual(restored.rail, first.rail);
+				assert.equal(restored.draft, first.draft);
+				assert.ok(restored.same);
 				await b.click("[data-account]");
 				await b.click('[data-me-section="prism"]');
 				await b.click(workSection);

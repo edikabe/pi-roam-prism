@@ -45,6 +45,8 @@ Vous pouvez garder jusqu’à 24 motifs pour votre compte dans ce navigateur, in
 
 Dans une fenêtre large de Coding, utilisez les **quatre coins** à droite de la barre d’onglets de n’importe quel panneau, y compris Discussion. Aucun thème ni îlot requis. Le bouton agrandit ce panneau avec ses onglets, même si vous écriviez ailleurs. Cliquez à nouveau pour revenir.
 
+Dans la **barre latérale** dépliée, cliquez sur les quatre coins en haut à droite pour agrandir l’arborescence. Cliquez à nouveau, appuyez sur **Échap** ou changez de session pour revenir. La barre retrouve sa largeur initiale.
+
 Quand plusieurs panneaux partagent un îlot, la flèche **▾** accolée propose **Ce panneau seul** ou **Tout l’îlot**. Le second choix conserve les divisions internes et leurs proportions. Passez directement d’un niveau à l’autre ou sélectionnez **Quitter le focus** à la place du niveau actif. À la sortie, vous retrouvez la grille, le zoom préalable, la barre latérale et les associations. Les modifications explicites, comme le déplacement d’un séparateur, restent appliquées. Changer de session quitte Focus.
 
 | Commandes configurables dans Raccourcis clavier | Mac | Autres plateformes |

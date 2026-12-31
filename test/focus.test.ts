@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { type PaneEdit, parsePaneTree, zoomedGroup, zoomPane } from "@earendil-works/pi-roam/v1/web/layout";
-import { allowsFocus, dismiss, nativeProvider, presentation, registration, sessionGrid } from "../src/focus/policy.ts";
+import {
+	allowsFocus,
+	allowsSidebarFocus,
+	dismiss,
+	nativeProvider,
+	presentation,
+	registration,
+	sessionGrid,
+} from "../src/focus/policy.ts";
 import { project } from "../src/focus/projection.ts";
 import { defaults } from "../src/focus/settings.ts";
 import { optionStore } from "../src/options.ts";
@@ -178,4 +186,11 @@ test("Focus alignment uses the public band and pushes only the complete control 
 	assert.match(css, /\[data-pane-tabs\] > :has\(> \.controls\)\s*\{[^}]*flex-grow:\s*1;/);
 	assert.match(css, /\n\.controls\s*\{[^}]*margin-inline:\s*auto\s+[\d.]+rem;/);
 	assert.doesNotMatch(css, /data-pane-group-(end|menu)/);
+});
+
+test("Sidebar Focus requires a supported full desktop session", () => {
+	const ok = { session: true, narrow: false, hosted: false, supported: true };
+	assert.ok(allowsSidebarFocus(ok));
+	for (const key of Object.keys(ok) as (keyof typeof ok)[])
+		assert.equal(allowsSidebarFocus({ ...ok, [key]: !ok[key] }), false, key);
 });
