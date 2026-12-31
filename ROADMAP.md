@@ -1,9 +1,10 @@
 # Prism roadmap
 
-## 0.6.0 — Sidebar Focus (in progress)
+## 0.6.0 — Sidebar Focus (validated locally)
 
 - [x] Pi (`feat/sidebar-focus`): expand the existing desktop sidebar, restore on exit or session change. Unit and isolated browser checks passed with native and grouped navigation.
-- [ ] Next: Julien’s local trial on `integration`. Pi retains the mission worktree pending validation.
+- [x] Julien tested and approved Sidebar Focus on `integration` (`27eeea6`).
+- [ ] Pi: retain the mission worktree pending authorization for the final local commit on `main`.
 
 ## 0.5.0 — inherited panels
 
@@ -134,6 +135,14 @@ Included with collections and preferences in the same minor release.
 - [ ] Explore a scrolling Ribbon, then saved spaces.
 
 ## Unscheduled suggestions
+
+### Sidebar Focus — deferred by Julien, outside 0.6.0
+
+- [ ] Add a configurable keyboard shortcut after checking for conflicts (candidate: ⌘⇧S).
+- [ ] Explore an optional Explorer view. Keep the current simple Focus as the default. Check which native actions and data Pi Roam exposes before designing resizable, sortable columns for model, last activity and agent status. Prism could handle presentation while Tuning supplies optional metadata and filters.
+- [ ] Other ideas to revisit: half-width mode, expand/collapse all, filtering that preserves ancestor rows, and staying in Focus across session changes.
+
+### Other ideas
 
 - **Julien’s follow-up, separate from the photo workshop:** improve how a theme looks in context before the user confirms it. Explore a more faithful preview of the applied interface, with an explicit confirm action and cancellation that leaves the active theme and settings untouched.
 
