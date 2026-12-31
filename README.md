@@ -45,6 +45,8 @@ Up to 24 designs are stored for your account in this browser, separately from fa
 
 In a wide Coding session, use the **four corners** on the right of any pane’s tab bar, including the conversation. You don’t need a theme or Islands. The button enlarges this pane with its tabs, even if you were typing elsewhere. Press it again to return.
 
+In the expanded **sidebar**, use the same four corners beside **New** to fill the workspace with the tree. Click again, press **Escape** or switch sessions to return. The sidebar keeps its previous width.
+
 When panes share an island, use the attached **▾** to choose **This pane only** or **Whole island**. The second keeps the internal splits and their proportions. Switch levels directly or select **Exit focus** in place of the active level. The native grid, previous zoom, sidebar and island links return on exit. Explicit changes such as resizing a divider still apply. Switching sessions ends Focus.
 
 | Configurable under Keyboard shortcuts | Mac | Other platforms |

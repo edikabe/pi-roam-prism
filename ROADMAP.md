@@ -1,5 +1,10 @@
 # Prism roadmap
 
+## 0.6.0 — Sidebar Focus (in progress)
+
+- [x] Pi (`feat/sidebar-focus`): expand the existing desktop sidebar, restore on exit or session change. Unit and isolated browser checks passed with native and grouped navigation.
+- [ ] Next: Julien’s local trial on `integration`. Pi retains the mission worktree pending validation.
+
 ## 0.5.0 — inherited panels
 
 - [x] Offer visible, openable ancestor panels by source in Arrange this island, reusing existing instances and placements.
@@ -8,6 +13,7 @@
 
 ## Versions
 
+- [0.5.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.5.0) · 2026-12-29 — Inherited panels in the island composer.
 - [0.4.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.4.0) · 2026-12-29 — Theme collections, photo workshop, simpler preferences and default browser action.
 - [0.3.0](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.3.0) · 2026-12-29 — Desktop web links and optional Vite placement.
 - [0.2.1](https://github.com/edikabe/pi-roam-prism/releases/tag/v0.2.1) · 2026-12-29 — Clear the composer backdrop in wide desktop conversations.

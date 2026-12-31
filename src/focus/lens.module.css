@@ -108,3 +108,41 @@ aside[aria-label]:only-of-type:has(nav)
 aside[aria-label]:only-of-type:has(nav):has(+ main:only-of-type .controls[data-hide-rail]) {
 	display: none;
 }
+
+/* Use the public header slot. Reserve room beside New only when Pi offers it. */
+.sidebar {
+	display: none;
+}
+aside[aria-label]:only-of-type:not([data-collapsed]):has(
+		+ [role="separator"][aria-orientation="vertical"] + main:only-of-type
+	)
+	nav
+	[data-coding-rail-actions]:has(> .sidebar) {
+	position: relative;
+	> .sidebar {
+		display: inline-flex;
+		align-self: flex-end;
+		margin: 0;
+	}
+	> :has(> [data-coding-new]) {
+		margin-inline-end: 2rem;
+	}
+	&:has(> * > [data-coding-new]) > .sidebar {
+		position: absolute;
+		inset-inline-end: 0;
+		inset-block-start: 0.125rem;
+	}
+}
+aside[aria-label]:only-of-type:not([data-collapsed]):has(nav .sidebar [data-prism-sidebar-focus="on"]):has(
+		+ [role="separator"][aria-orientation="vertical"] + main:only-of-type
+	) {
+	flex: 1;
+	max-inline-size: none;
+	/* Reserve the chrome row immediately, before Pi measures the expanded rail. */
+	--title-row-block-size: inherit;
+	margin-inline-end: var(--isle-gap, 0px);
+	& + [role="separator"],
+	& + [role="separator"] + main {
+		display: none;
+	}
+}
