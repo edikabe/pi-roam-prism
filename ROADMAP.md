@@ -4,7 +4,7 @@
 
 - [x] Pi (`feat/sidebar-focus`): expand the existing desktop sidebar, restore on exit or session change. Unit and isolated browser checks passed with native and grouped navigation.
 - [x] Julien tested and approved Sidebar Focus on `integration` (`27eeea6`).
-- [ ] Pi: retain the mission worktree pending authorization for the final local commit on `main`.
+- [x] Julien authorized the final local commit on `main`. Publication requires separate approval.
 
 ## 0.5.0 — inherited panels
 
